@@ -8,7 +8,7 @@
                     <div class="count-icon">
                         <i class="fa fa-sitemap"></i>
                     </div>
-                    <h2 class="counter-number plus">1200</h2>
+                    <h2 class="counter-number plus">{{ $stats->units }}</h2>
                     <h4 class="counter-desc">@lang('lang.units')</h4>
                 </div>
             </div>
@@ -19,7 +19,7 @@
                     <div class="count-icon">
                         <i class="fa fa-users"></i>
                     </div>
-                    <h2 class="counter-number plus">40</h2>
+                    <h2 class="counter-number plus">{{ $stats->members }}</h2>
                     <h4 class="counter-desc">@lang('lang.members')</h4>
                 </div>
             </div>
@@ -30,7 +30,7 @@
                     <div class="count-icon">
                         <i class="fa fa-clipboard"></i>
                     </div>
-                    <h2 class="counter-number plus">120</h2>
+                    <h2 class="counter-number plus">{{ $stats->training }}</h2>
                     <h4 class="counter-desc">@lang('lang.training')</h4>
                 </div>
             </div>
@@ -41,7 +41,7 @@
                     <div class="count-icon">
                         <i class="fa fa-calendar-check-o"></i>
                     </div>
-                    <h2 class="counter-number plus">375</h2>
+                    <h2 class="counter-number plus">{{ $stats->events }}</h2>
                     <h4 class="counter-desc">@lang('lang.events')</h4>
                 </div>
             </div>
