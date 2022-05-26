@@ -87,9 +87,9 @@
                             @hasLocale('en')
                             <div class="form-group">
                                 <label>Description (English)</label>
-                                <textarea name="about_vission_en"
-                                    class="form-control">{{ $about->about_vission_en ?? '' }}</textarea>
-                                <x-has-error error="about_vission_en" />
+                                <textarea name="about_desc_en"
+                                    class="form-control">{{ $about->about_desc_en ?? '' }}</textarea>
+                                <x-has-error error="about_desc_en" />
                             </div>
                             @endhasLocale
 
