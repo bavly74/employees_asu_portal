@@ -24,7 +24,7 @@
 @if($sliders->count() > 0)
 @include('includes.home.slider')
 @endif
-
+@include('includes.home.units')
 @if($about)
 @include('includes.home.about')
 @endif
