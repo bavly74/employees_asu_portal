@@ -3,6 +3,18 @@
 <link rel="stylesheet" href="{{ asset(mix('/css/custom.css')) }}">
 <link rel="stylesheet" href="{{ asset(mix('/css/app.css')) }}">
 <link rel="stylesheet" href="{{ asset('/css/swiper-bundle.min.css') }}">
+<style>
+    #home-slider img {
+        height: 550px !important;
+        object-fit: cover;
+    }
+
+    @media (max-width:768px) {
+        #home-slider img {
+            height: auto !important;
+        }
+    }
+</style>
 @endsection
 @section('title' , __('lang.home'))
 @section('content')
