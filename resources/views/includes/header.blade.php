@@ -81,7 +81,7 @@
                         </div>
                     </div>
                     <div class="col-lg-3 col-md-12 align-self-center">
-                        <div class="row ar:justify-end">
+                        <div class="row justify-end">
                             <div class="col-sm-4">
                                 <div class="header-contact">
                                     <div id="info-details" class="widget-text">
