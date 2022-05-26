@@ -87,16 +87,17 @@
                             @hasLocale('en')
                             <div class="form-group">
                                 <label>Description (English)</label>
-                                <textarea name="about_desc_en"
+                                <textarea name="about_desc_en" cols="10" rows="10"
                                     class="form-control">{{ $about->about_desc_en ?? '' }}</textarea>
                                 <x-has-error error="about_desc_en" />
                             </div>
                             @endhasLocale
 
+
                             @hasLocale('ar')
                             <div class="form-group">
                                 <label>Description (Arabic)</label>
-                                <textarea name="about_desc_ar"
+                                <textarea name="about_desc_ar" cols="10" rows="10"
                                     class="form-control">{{ $about->about_desc_ar ?? '' }}</textarea>
                                 <x-has-error error="about_desc_ar" />
                             </div>

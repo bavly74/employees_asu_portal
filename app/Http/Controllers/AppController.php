@@ -93,7 +93,6 @@ class AppController extends Controller
         $this->service = $service;
 
         $this->sideMenu = $pageSideMenu;
-
     }
 
     public function index()
@@ -108,7 +107,8 @@ class AppController extends Controller
             'services' => $this->service->getHomeService(1),
             'block' => Block::where('type', 1)->where('published', 1)->first(),
             'banner' => Block::where('type', 2)->where('published', 1)->first(),
-            'popUp' => Block::where('type' , 3)->where('published' , 1)->first()
+            'popUp' => Block::where('type', 3)->where('published', 1)->first(),
+            'stats' => $this->statistics->find(1)
         ]);
     }
 
@@ -133,7 +133,6 @@ class AppController extends Controller
 
     public function event($id, $slug = null)
     {
-
         $event = $this->event->getEvent($id);
 
         if (!$event) {
@@ -228,6 +227,5 @@ class AppController extends Controller
         ]);
 
         return redirect()->back()->with('success', 'Message Submitted Successfully');
-
     }
 }

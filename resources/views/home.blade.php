@@ -24,8 +24,13 @@
 @if($sliders->count() > 0)
 @include('includes.home.slider')
 @endif
+
 @if($about)
 @include('includes.home.about')
+@endif
+
+@if($stats)
+@include('includes.home.stats')
 @endif
 
 @if($news->count() > 0 || $events->count() > 0 || $announcements->count() > 0)

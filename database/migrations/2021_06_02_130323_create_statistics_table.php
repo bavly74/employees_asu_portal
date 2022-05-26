@@ -15,10 +15,10 @@ class CreateStatisticsTable extends Migration
     {
         Schema::create('statistics', function (Blueprint $table) {
             $table->id();
-            $table->unsignedBigInteger('students_count')->nullable();
-            $table->unsignedBigInteger('postgraduate_count')->nullable();
-            $table->unsignedBigInteger('international_count')->nullable();
-            $table->unsignedBigInteger('employees_count')->nullable();
+            $table->unsignedBigInteger('units')->nullable();
+            $table->unsignedBigInteger('members')->nullable();
+            $table->unsignedBigInteger('training')->nullable();
+            $table->unsignedBigInteger('events')->nullable();
             $table->unsignedBigInteger('centers_count')->nullable();
             $table->unsignedBigInteger('staff_count')->nullable();
             $table->timestamps();
