@@ -33,7 +33,7 @@ return [
     'employees_count' => 'Employees',
     'staff_count' => 'Staff',
     'gallery' => 'Gallery',
-    'copyright' => 'All Rights Reserved Ain Shams University',
+    'copyright' => 'All Rights Reserved Ain Shams University - Electronic Portal',
     'share' => 'Share',
     'studentAffairs' => 'Student Affairs Sector',
     'readMore' => 'Read More',
@@ -43,4 +43,5 @@ return [
     'postgraduateAffairs' => 'Postgradate Affairs Sector',
     'communitySector' => 'Community & Environmental Sector',
     'more' => 'More',
+    'asu' => 'Ain Shams University'
 ];

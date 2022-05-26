@@ -14,10 +14,10 @@ class SettingsRequest extends FormRequest
     public function rules()
     {
         $rules = [
-            'image' => 'nullable|image|dimensions:max_width=100,max_height=100|max:2000', // 1000 kb == 1MB
+            'image' => 'nullable|image|max:2000', // 1000 kb == 1MB
             'theme_color' => 'required',
             'email' => 'required|email',
-            'phone' => 'required|min:11|max:11'
+            // 'phone' => 'required|min:11|max:11'
         ];
 
         $langs = config('supported.langs');

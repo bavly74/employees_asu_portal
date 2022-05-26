@@ -9,7 +9,7 @@
                             <i class="fa fa-bank"></i>
                             <a href="https://www.asu.edu.eg">
                                 <span class="text-capitalize">
-                                    جامعة عين شمس
+                                    @lang('lang.asu')
                                 </span>
                             </a>
                         </div>
@@ -61,31 +61,27 @@
         <div class="rs-header-top">
             <div class="container">
                 <div class="row">
-                    <div class="col-lg-4 col-md-12 align-self-center ar:text-right">
+                    <div class="col-lg-9 col-md-12 align-self-center ar:text-right">
                         <div class="logo-area">
                             <a href="{{ route('homePage') }}">
+                                @if(lang() == 'ar')
                                 <span class="font-bold ar:pr-4">
                                     {{ app('settings')->{localized('name')} }}
                                 </span>
                                 <img src="{{ asset('/storage/' . app('settings')->logo) }}" alt="logo"
-                                    class="inline-block"></a>
+                                    class="inline-block">
+                                @else
+                                <img src="{{ asset('/storage/' . app('settings')->logo) }}" alt="logo"
+                                    class="inline-block">
+                                <span class="font-bold en:pl-4 ar:pr-4">
+                                    {{ app('settings')->{localized('name')} }}
+                                </span>
+                                @endif
+                            </a>
                         </div>
                     </div>
-                    <div class="col-lg-8 col-md-12 align-self-center">
+                    <div class="col-lg-3 col-md-12 align-self-center">
                         <div class="row ar:justify-end">
-                            <div class="col-sm-4">
-                                <div class="header-contact">
-                                    <div id="phone-details" class="widget-text">
-                                        <i class="fa fa-phone"></i>
-                                        <div class="info-text">
-                                            <a href="tel:{{ app('settings')->phone }}">
-                                                <span>@lang('lang.callus')</span>
-                                                {{ app('settings')->phone }}
-                                            </a>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
                             <div class="col-sm-4">
                                 <div class="header-contact">
                                     <div id="info-details" class="widget-text">
