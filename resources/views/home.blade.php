@@ -25,9 +25,7 @@
 @include('includes.home.slider')
 @endif
 @if($about)
-@if($about->{localized('about_mission')} && $about->{localized('about_vission')} && $about->image)
 @include('includes.home.about')
-@endif
 @endif
 
 @if($news->count() > 0 || $events->count() > 0 || $announcements->count() > 0)
