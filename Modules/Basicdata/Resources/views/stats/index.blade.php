@@ -45,7 +45,7 @@
     <div class="container-fluid container-fullw bg-white">
         <div class="row">
             <div class="col-md-12">
-                <form action="{{ route('stats.store') }}" method="POST">
+                <form action="{{ route('stats.store') }}" method="POST" enctype="multipart/form-data">
                     @csrf
                     <div class="row">
                         <div class="form-group col-lg-6">
@@ -75,10 +75,10 @@
                         </div>
                     </div>
                     <div class="row">
-                        <div class="form-group">
+                        <div class="form-group col-lg-12">
                             <x-image-modal image="{{ $stats->image  ?? ''}}" />
                         </div>
-                        <div class="form-group">
+                        <div class="form-group col-lg-12">
                             <label>Image (1920 * 1080)</label>
                             <input type="file" class="dropify" accept=".png,.jpg,.jpeg" name="image">
                             <x-has-error error="image" />
