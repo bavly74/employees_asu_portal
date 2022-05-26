@@ -383,7 +383,7 @@
                     </ul>
                 </li>
                 @endcheckfor
-                {{-- @checkfor(['root' , 'stats_view'])
+                @checkfor(['root' , 'stats_view'])
                 <li>
                     <a href="javascript:void(0)">
                         <div class="item-content">
@@ -403,7 +403,7 @@
                         </li>
                     </ul>
                 </li>
-                @endcheckfor --}}
+                @endcheckfor
                 {{-- @checkfor(['root' , 'leaders_view'])
                 <li>
                     <a href="javascript:void(0)">
