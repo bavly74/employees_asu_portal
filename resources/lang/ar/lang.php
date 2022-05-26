@@ -43,4 +43,7 @@ return [
     'communitySector' => 'قطاع شئون خدمة المجتمع والبيئة',
     'more' => 'المزيد',
     'leaders' => 'قادتنا',
+    'units' => 'الوحدات',
+    'members' => 'الاعضاء',
+    'training' => 'التدريب'
 ];

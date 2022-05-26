@@ -43,5 +43,8 @@ return [
     'postgraduateAffairs' => 'Postgradate Affairs Sector',
     'communitySector' => 'Community & Environmental Sector',
     'more' => 'More',
-    'asu' => 'Ain Shams University'
+    'asu' => 'Ain Shams University',
+    'units' => 'Units',
+    'members' => 'Members',
+    'training' => 'Training'
 ];
