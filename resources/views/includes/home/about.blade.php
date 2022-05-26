@@ -8,7 +8,7 @@
                 <div class="choose-desc text-justify {{ lang() == 'en' ? 'dir-ltr' : 'dir-rtl' }}">
                     {{ $about->{localized('about_desc')} }}
                 </div>
-                @if($about->{localized('link')})
+                @if($about->{localized('link')} != '#')
                 <div class="view-btn tw-text-center lg:ar:text-right lg:en:text-left">
                     <a href="{{ $about->{localized('link')} }}" class="mt-3">
                         @lang('lang.more')
