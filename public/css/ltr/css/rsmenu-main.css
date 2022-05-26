@@ -240,12 +240,18 @@ Haitham
 	text-align: left;
 }
 
-.home2 .rs-menu > ul > li:first-child > a{
-	padding-left: 40px;
+.home2 .rs-menu > ul > li:first-child > a {
+    padding-left: 45px;
 }
-.home2 .rs-menu > ul > li{
-	padding-right: 40px;
+
+/* .home2 .rs-menu > ul > li:first-child {
+    padding-left: 45px;
+} */
+
+.home2 .rs-menu > ul > li {
+    padding-right: 45px;
 }
+
 .home2 .rs-menu > ul > li > a {
 	padding: 0px;
 }

@@ -112,7 +112,7 @@
                                 @lang('lang.menu')
                             </a>
                             <nav class="rs-menu rs-menu-close" style="height: 0px;">
-                                <ul class="nav-menu">
+                                <ul class="nav-menu text-center">
                                     @foreach($menu as $row)
                                     @if($row->getChildrenItems->count() == 0)
                                     <li>
