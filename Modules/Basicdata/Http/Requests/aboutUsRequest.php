@@ -19,36 +19,24 @@ class aboutUsRequest extends FormRequest
 
         $langs = config('supported.langs');
 
-        $type = app('types')->getTypes(\request()->type);
         if ($langs->contains('en')) {
             $rules['about_title_en'] = 'required';
-            if ($type == 1) {
-                $rules['about_vission_en'] = 'required';
-                $rules['about_mission_en'] = 'required';
+            $rules['about_desc_en'] = 'required';
+            if ($this->request->get('link_en') == '#') {
+                $rules['link_en'] = 'required';
             } else {
-                $rules['about_desc_en'] = 'required';
-                if ($this->request->get('link_en') == '#') {
-                    $rules['link_en'] = 'required';
-                } else {
-                    $rules['link_en'] = 'required:url';
-                }
+                $rules['link_en'] = 'required:url';
             }
         }
 
         if ($langs->contains('ar')) {
             $rules['about_title_ar'] = 'required';
-            if ($type == 1) {
-                $rules['about_vission_ar'] = 'required';
-                $rules['about_mission_ar'] = 'required';
+            $rules['about_desc_ar'] = 'required';
+            if ($this->request->get('link_ar') == '#') {
+                $rules['link_ar'] = 'required';
             } else {
-                $rules['about_desc_ar'] = 'required';
-                if ($this->request->get('link_ar') == '#') {
-                    $rules['link_ar'] = 'required';
-                } else {
-                    $rules['link_ar'] = 'required|url';
-                }
+                $rules['link_ar'] = 'required|url';
             }
-
         }
         return $rules;
     }

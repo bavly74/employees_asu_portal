@@ -84,53 +84,11 @@
                                 </div>
                                 @endhasLocale
                             </div>
-                            @if(request()->type == 'main')
-                            @hasLocale('en')
-                            <div class="form-group">
-                                <label>Vision (English)</label>
-                                <textarea name="about_vission_en" class="form-control">
-                                    {{ $about->about_vission_en ?? '' }}
-                            </textarea>
-                                <x-has-error error="about_vission_en" />
-                            </div>
-                            @endhasLocale
-                            @hasLocale('ar')
-                            <div class="form-group">
-                                <label>Vision (Arabic)</label>
-                                <textarea name="about_vission_ar" class="form-control">
-                                    {{ $about->about_vission_ar ?? '' }}
-                                </textarea>
-                                <x-has-error error="about_vission_ar" />
-                            </div>
-                            @endhasLocale
-                            @hasLocale('en')
-                            <div class="form-group">
-                                <label>Mission (English)</label>
-                                <textarea name="about_mission_en" class="form-control">
-                                    {{ $about->about_mission_en ?? '' }}
-                            </textarea>
-                                <x-has-error error="about_mission_en" />
-                            </div>
-                            @endhasLocale
-                            @hasLocale('ar')
-                            <div class="form-group">
-                                <label>Mission (Arabic)</label>
-                                <textarea name="about_mission_ar" class="form-control">
-                                    {{ $about->about_mission_ar ?? '' }}
-                            </textarea>
-                                <x-has-error error="about_mission_ar" />
-                            </div>
-                            @endhasLocale
-                            @endif
-
-
-                            @if(request()->type != 'main')
                             @hasLocale('en')
                             <div class="form-group">
                                 <label>Description (English)</label>
-                                <textarea name="about_vission_en" class="form-control">
-                                    {{ $about->about_vission_en ?? '' }}
-                            </textarea>
+                                <textarea name="about_vission_en"
+                                    class="form-control">{{ $about->about_vission_en ?? '' }}</textarea>
                                 <x-has-error error="about_vission_en" />
                             </div>
                             @endhasLocale
@@ -138,9 +96,8 @@
                             @hasLocale('ar')
                             <div class="form-group">
                                 <label>Description (Arabic)</label>
-                                <textarea name="about_desc_ar" class="form-control">
-                                    {{ $about->about_desc_ar ?? '' }}
-                            </textarea>
+                                <textarea name="about_desc_ar"
+                                    class="form-control">{{ $about->about_desc_ar ?? '' }}</textarea>
                                 <x-has-error error="about_desc_ar" />
                             </div>
                             @endhasLocale
@@ -159,7 +116,6 @@
                                 <x-has-error error="link_ar" />
                             </div>
                             @endhasLocale
-                            @endif
 
                             <div class="form-group">
                                 <x-image-modal image="{{ $about->image  ?? ''}}" />
