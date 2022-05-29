@@ -1,4 +1,4 @@
-<div class="rs-counter rs-counter-style2 pt-100 pb-70 bg3"
+<div class="rs-counter rs-counter-style2 pt-100 pb-70 bg3 mb-50"
     style="background-image: url({{ str_contains($stats->image  , 'pic') ? asset($stats->image) : asset('/storage/' . $stats->image) }})">
     <div class="container">
         <div class="row">
