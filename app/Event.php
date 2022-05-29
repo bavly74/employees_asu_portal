@@ -20,8 +20,9 @@ class Event extends Model
 
     public function getHomeEvents()
     {
-
-        return $this->where('is_published', self::published)->orderBy('created_at', 'DESC')->take(4);
+        return $this->where('is_published', self::published)
+        ->orderBy('start_at', 'DESC')
+        ->take(4);
     }
 
     public function getCreatedAtAttribute($value)
@@ -31,7 +32,6 @@ class Event extends Model
 
     public function createdBy()
     {
-
         return $this->belongsTo(User::class, 'created_by', 'id');
     }
 

@@ -99,10 +99,8 @@ class AppController extends Controller
     {
         return view('home', [
             'sliders' => $this->slider->getHomeSliders(),
-            'news' => $this->news->getHomeNews()->get(),
             'events' => $this->event->getHomeEvents()->get(),
             'about' => $this->aboutUs->find(1),
-            'announcements' => $this->announcements->getHomeAnnouncements()->get(),
             'centers' => $this->centerAndUnit->get(),
             'services' => $this->service->getHomeService(1),
             'block' => Block::where('type', 1)->where('published', 1)->first(),

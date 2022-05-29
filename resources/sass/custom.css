@@ -257,3 +257,14 @@
 .e_services a:hover {
     color: var(--main--color) !important;
 }
+.event-card .overlay {
+    transition: .3s;
+}
+.event-card:hover .overlay{
+    background-color: var(--main--color);
+    transition: .3s;
+}
+
+.events-slider .swiper-wrapper {
+    margin-bottom: 20px;
+}

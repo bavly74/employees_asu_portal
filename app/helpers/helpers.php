@@ -1,5 +1,6 @@
 <?php
 
+use Carbon\Carbon;
 use Illuminate\Support\Str;
 
 if (!function_exists('json')) {
@@ -26,7 +27,6 @@ if (!function_exists('localized')) {
 if (!function_exists('slug')) {
     function slug($string, $separator = '-')
     {
-
         if (is_null($string)) {
             return "";
         }
@@ -45,13 +45,13 @@ if (!function_exists('slug')) {
     }
 }
 
-if (!function_exists('tags')){
-    function tags($data) {
+if (!function_exists('tags')) {
+    function tags($data)
+    {
         // create tags
         $tags = "";
         $tagsToArray = json_decode($data);
         foreach ($tagsToArray as $key => $tag) {
-
             if ($key + 1 !== count($tagsToArray)) {
                 $tags .= $tag->value . ',';
             } else {
@@ -63,9 +63,9 @@ if (!function_exists('tags')){
     }
 }
 
-if(!function_exists('image_upload')) {
-
-    function image_upload($upload , $folder) {
+if (!function_exists('image_upload')) {
+    function image_upload($upload, $folder)
+    {
         $file = $upload;
 
         $extension = $file->getClientOriginalExtension();
@@ -79,5 +79,12 @@ if(!function_exists('image_upload')) {
         $file->storeAs("public/uploads/{$currentYear}/{$currentMonth}/{$folder}", $fileName);
 
         return "/uploads/{$currentYear}/{$currentMonth}/{$folder}/{$fileName}";
+    }
+}
+
+if (!function_exists('carbon')) {
+    function carbon($date)
+    {
+        return Carbon::parse($date);
     }
 }

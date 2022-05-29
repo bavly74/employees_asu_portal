@@ -29,13 +29,15 @@
 @include('includes.home.about')
 @endif
 
+{{--
 @if($stats)
 @include('includes.home.stats')
-@endif
+@endif --}}
 
-@if($news->count() > 0 || $events->count() > 0 || $announcements->count() > 0)
+@if($events->count() > 0)
 @include('includes.home.news&events')
 @endif
+
 @if($services->count() > 0)
 @include('includes.home.services')
 @endif

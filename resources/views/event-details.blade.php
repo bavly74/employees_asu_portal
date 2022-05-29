@@ -31,7 +31,7 @@
 <div class="rs-event-details pt-100 pb-70">
     <div class="container">
         <div class="row">
-            <div class="col-lg-8 col-md-12">
+            <div class="col-lg-12 col-md-12">
                 <div class="event-details-content">
                     <h3 class="event-title"><a href="#">{{ $event->{localized('title')} }}</a></h3>
                     <div class="event-meta">
@@ -50,7 +50,7 @@
                         <p class="font-bold"><i class="fa fa-share"></i> @lang('lang.share'):</p>
                     </div>
                     <div id="share-buttons" class="flex ar:flex-row-reverse ar:justify-start">
-                        <a href="mailto:?Body={{ route('news-details' , ['id' => $event->id]) }}" title="Mail">
+                        <a href="mailto:?Body={{ route('event' , ['id' => $event->id]) }}" title="Mail">
                             <i class="fa fa-envelope fa-2x text-gray-500 ml-2"></i>
                         </a>
                         <a href="javascript:;" onclick="window.print()" title="Print">
@@ -71,26 +71,6 @@
                     </div>
                 </div>
             </div>
-            @if($news->count() > 0)
-            <div class="col-lg-4 col-md-12">
-                <div class="sidebar-area">
-                    <div class="cate-box">
-                        <h3 class="title">@lang('lang.latest_news')</h3>
-                        <ul>
-                            @foreach($news as $row)
-                            <li>
-                                <i class="fa fa-angle-right rotateY180" aria-hidden="true"></i>
-                                <a
-                                    href="{{ route('news-details', ['id' => $row->id ,'slug' => $row->{localized('slug')}]) }}">
-                                    {{ $row->{localized('title')} }}
-                                </a>
-                            </li>
-                            @endforeach
-                        </ul>
-                    </div>
-                </div>
-            </div>
-            @endif
         </div>
     </div>
 </div>

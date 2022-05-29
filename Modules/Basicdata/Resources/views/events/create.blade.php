@@ -91,6 +91,24 @@
                                 </div>
                                 @endhasLocale
                             </div>
+                            <div class="row">
+                                @hasLocale('en')
+                                <div class="form-group">
+                                    <label>Location (English)</label>
+                                    <input class="form-control" type="text" name="location_en" required
+                                        value="{{ old('location_en') }}">
+                                    <x-has-error error="location_en" />
+                                </div>
+                                @endhasLocale
+                                @hasLocale('ar')
+                                <div class="form-group">
+                                    <label>Location (Arabic)</label>
+                                    <input class="form-control" type="text" name="location_ar" required
+                                        value="{{ old('location_ar') }}">
+                                    <x-has-error error="location_ar" />
+                                </div>
+                                @endhasLocale
+                            </div>
                             <div class="form-group">
                                 <label>Published:</label>
                                 <div class="form-group">

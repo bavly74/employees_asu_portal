@@ -57,6 +57,7 @@
                             <th class="text-center">Title (Arabic)</th>
                             <th class="text-center">Status</th>
                             <th class="text-center">Created By</th>
+                            <th class="text-center">Created At</th>
                             <th class="text-center">Actions</th>
                         </tr>
                     </thead>
@@ -75,10 +76,13 @@
                                 </p>
                             </td>
                             <td class="text-center">
-                                {{ $row->is_published ? 'Published' : 'Not Published'  }}
+                                {{ $row->is_published ? 'Published' : 'Not Published' }}
                             </td>
                             <td class="text-center">
                                 {{ $row->createdBy->name ?? 'User Deleted' }}
+                            </td>
+                            <td class="text-center">
+                                {{ $row->created_at }}
                             </td>
                             <td class="text-center">
                                 @checkfor(['root' , 'events_edit'])

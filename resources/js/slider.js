@@ -28,6 +28,40 @@ const newsSlider = new Swiper(".news-slider", {
     },
 });
 
+new Swiper(".events-slider", {
+    pagination: {
+        el: '.swiper-pagination',
+        type: 'bullets',
+        clickable: true
+    },
+    slidesPerView: 3,
+    spaceBetween: 30,
+    autoplay: {
+        delay: 5000,
+    },
+    speed: 2000,
+    breakpoints: {
+        0: {
+            slidesPerView: 1,
+        },
+        400: {
+            slidesPerView: 1,
+        },
+        650: {
+            slidesPerView: 1,
+        },
+        990: {
+            slidesPerView: 2,
+        },
+        1024: {
+            slidesPerView: 2,
+        },
+        1201: {
+            slidesPerView: 3
+        }
+    },
+});
+
 const serviceSlider = new Swiper(".service-slider", {
     pagination: {
         el: '.swiper-pagination',
