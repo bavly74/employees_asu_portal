@@ -19,7 +19,7 @@
                                     </div>
                                 </div>
                                 <img src="{{ asset('/storage/' . $row->image) }}" alt="Event-Image-{{ $row->id }}"
-                                    class="w-full h-full">
+                                    class="w-full h-full object-cover">
                                 <div class="bg-black absolute left-0 top-0 w-full h-full opacity-30 overlay rounded-md">
                                 </div>
                                 <div class="event-details absolute bottom-8 z-50 w-full p-4">
