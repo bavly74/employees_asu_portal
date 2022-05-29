@@ -170,6 +170,18 @@
                                 <td class="text-center">----</td>
                             </tr>
                             <tr>
+                                <td class="text-center text-capitalize">Achievements</td>
+                                <td class="text-center">
+                                    <input type="checkbox" value="achievements_view" name="permissions[]" {{
+                                        $user->hasPermission('achievements_view') ? 'checked' : ''}}>
+                                </td>
+                                <td class="text-center">
+                                    ------
+                                </td>
+                                <td class="text-center">----</td>
+                                <td class="text-center">----</td>
+                            </tr>
+                            <tr>
                                 <td class="text-center text-capitalize">Menu</td>
                                 <td class="text-center">
                                     <input type="checkbox" value="menu_view" name="permissions[]" {{
