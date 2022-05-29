@@ -179,6 +179,27 @@
                     </ul>
                 </li>
                 @endcheckfor
+                @checkfor(['root' , 'achievements_view'])
+                <li>
+                    <a href="javascript:void(0)">
+                        <div class="item-content">
+                            <div class="item-media">
+                                <i class="fa fa-photo" aria-hidden="true"></i>
+                            </div>
+                            <div class="item-inner" style="padding-left: 9px;">
+                                <span class="title"> Achievements </span><i class="icon-arrow"></i>
+                            </div>
+                        </div>
+                    </a>
+                    <ul class="sub-menu">
+                        <li>
+                            <a href="{{ route('achievements.create') }}">
+                                View Achievements
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+                @endcheckfor
                 @checkfor(['root' , 'menu_view'])
                 <li>
                     <a href="javascript:void(0)">

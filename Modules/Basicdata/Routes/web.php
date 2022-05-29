@@ -16,7 +16,6 @@ use Illuminate\Support\Facades\Route;
 Route::get('/dashboard', 'BasicdataController@index')->name('dashboard')->middleware('auth');
 
 Route::group(['prefix' => 'dashboard', 'middleware' => ['auth', 'permission']], function () {
-
     Route::prefix('slider')->group(function () {
         // slider CRUD
         Route::group(['has' => ['root', 'slider_add']], function () {
@@ -107,6 +106,14 @@ Route::group(['prefix' => 'dashboard', 'middleware' => ['auth', 'permission']], 
         });
     });
 
+    Route::prefix('achievements')->group(function () {
+        Route::group(['has' => ['root', 'gallery_view']], function () {
+            Route::get('/create', 'AchievementController@create')->name('achievements.create');
+            Route::post('/store', 'AchievementController@store')->name('achievements.store');
+            Route::get('/getImages', 'AchievementController@getImages')->name('achievements.getImages');
+        });
+    });
+
     Route::prefix('uploads')->group(function () {
         Route::group(['has' => ['root', 'uploads_view']], function () {
             Route::get('/create', 'UploadsController@create')->name('uploads.create');
@@ -138,11 +145,9 @@ Route::group(['prefix' => 'dashboard', 'middleware' => ['auth', 'permission']], 
         Route::group(['has' => ['root', 'menu_delete']], function () {
             Route::post('/delete/{id}/{type}', 'MenuController@destroy')->where('id', '[0-9]+')->name('menu.delete');
         });
-        
     });
 
     Route::prefix('pages')->group(function () {
-
         Route::group(['has' => ['root', 'page_add']], function () {
             Route::get('/create/{type}', 'PageController@create')->name('pages.create');
             Route::post('/store/{type}', 'PageController@store')->name('pages.store');

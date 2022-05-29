@@ -46,5 +46,6 @@ return [
     'asu' => 'Ain Shams University',
     'units' => 'Units',
     'members' => 'Members',
-    'training' => 'Training'
+    'training' => 'Training',
+    'ACHIEVEMENTS' => 'ACHIEVEMENTS'
 ];

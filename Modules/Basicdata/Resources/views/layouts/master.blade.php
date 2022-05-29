@@ -268,7 +268,7 @@
     <?php echo app('Tightenco\Ziggy\BladeRouteGenerator')->generate(); ?>
     <script src="{{ asset('/js/dashboard/jquery.min.js') }}"></script>
     @if(Route::current()->getName() !== 'settings.index')
-    <script src="{{ asset(mix('/js/basicdata.js')) }}"></script>
+    <script src="{{ asset('/js/basicdata.js') }}"></script>
     @endif
     @yield('js')
     <script src="{{ asset('/js/dashboard/bootstrap.min.js') }}"></script>

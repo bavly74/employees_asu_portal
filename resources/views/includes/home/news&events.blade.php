@@ -39,6 +39,11 @@
                 <div class="swiper-pagination !left-2/4 mt-5 !relative"></div>
             </div>
         </div>
+        <div class="view-btn text-center">
+            <a href="{{ route('events') }}" class="text-white">
+                @lang('lang.View All')
+            </a>
+        </div>
     </div>
 </div>
 </div>

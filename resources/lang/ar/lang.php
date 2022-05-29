@@ -45,5 +45,6 @@ return [
     'leaders' => 'قادتنا',
     'units' => 'الوحدات',
     'members' => 'الاعضاء',
-    'training' => 'التدريب'
+    'training' => 'التدريب',
+    'ACHIEVEMENTS' => 'الإنجازات'
 ];

@@ -38,6 +38,10 @@
 @include('includes.home.news&events')
 @endif
 
+@if($achievements->count() > 0)
+@include('includes.home.achievements')
+@endif
+
 @if($services->count() > 0)
 @include('includes.home.services')
 @endif

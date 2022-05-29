@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\aboutUs;
+use App\Achievement;
 use App\Admission;
 use App\announcement;
 use App\Block;
@@ -106,7 +107,8 @@ class AppController extends Controller
             'block' => Block::where('type', 1)->where('published', 1)->first(),
             'banner' => Block::where('type', 2)->where('published', 1)->first(),
             'popUp' => Block::where('type', 3)->where('published', 1)->first(),
-            'stats' => $this->statistics->find(1)
+            'stats' => $this->statistics->find(1),
+            'achievements' => Achievement::get()
         ]);
     }
 
