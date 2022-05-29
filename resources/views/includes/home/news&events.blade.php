@@ -7,7 +7,7 @@
             <div class="swiper-container events-slider pb-5" dir="{{ lang() == 'en' ? 'ltr' : 'rtl' }}">
                 <div class="swiper-wrapper">
                     @foreach ($events as $row)
-                    @php $date = carbon($row->created_at); @endphp
+                    @php $date = carbon($row->start_at); @endphp
                     <div class="swiper-slide">
                         <a href="{{ route('event' , ['id' => $row->id]) }}" class="z-50">
                             <div class="event-card relative" style="height: 450px;">
