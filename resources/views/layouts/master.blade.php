@@ -32,7 +32,7 @@
             opacity: .8 !important;
         }
 
-        ..rs-testimonial .owl-stage-outer {
+        .rs-testimonial .owl-stage-outer {
             padding-top: 0 !important;
         }
     </style>
