@@ -1,6 +1,6 @@
 <div id="rs-testimonial" class="rs-testimonial mt-70 mb-70">
     <div class="container">
-        <div class="sec-title mb-50 text-center">
+        <div class="sec-title mb-0 text-center">
             <h2>@lang('lang.leaders')</h2>
         </div>
         <div class="row">

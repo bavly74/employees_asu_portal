@@ -31,6 +31,10 @@
         .home2 .modal-backdrop {
             opacity: .8 !important;
         }
+
+        ..rs-testimonial .owl-stage-outer {
+            padding-top: 0 !important;
+        }
     </style>
 </head>
 
