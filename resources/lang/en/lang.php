@@ -39,7 +39,7 @@ return [
     'readMore' => 'Read More',
     'sectorLeader' => 'Sector Vice Speech',
     'View All' => 'View All',
-    'leaders' => 'Our Leaders',
+    'leaders' => 'ESA Team',
     'postgraduateAffairs' => 'Postgradate Affairs Sector',
     'communitySector' => 'Community & Environmental Sector',
     'more' => 'More',
