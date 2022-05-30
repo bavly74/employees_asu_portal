@@ -16,7 +16,7 @@ class testimonialRequest extends FormRequest
     public function rules()
     {
         $rules = [
-            'image' => 'required|image|max:1000|dimensions:max_width=352,max_height=325', // 1000 kb == 1MB
+            'image' => 'required|image|max:1000', // 1000 kb == 1MB
         ];
 
         $langs = config('supported.langs');
