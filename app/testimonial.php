@@ -12,4 +12,9 @@ class testimonial extends Model
     protected static $logUnguarded = true;
     
     protected $guarded = [];
+
+    public function SocialLinks()
+    {
+        return $this->hasMany(TeamLink::class, 'leader_id');
+    }
 }

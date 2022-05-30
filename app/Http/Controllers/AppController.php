@@ -108,7 +108,17 @@ class AppController extends Controller
             'banner' => Block::where('type', 2)->where('published', 1)->first(),
             'popUp' => Block::where('type', 3)->where('published', 1)->first(),
             'stats' => $this->statistics->find(1),
-            'achievements' => Achievement::get()
+            'achievements' => Achievement::get(),
+            'team' => testimonial::with('SocialLinks')->get(),
+            'platforms' =>  [
+                1 => 'fa fa-facebook',
+                2 => 'fa fa-instagram',
+                3 => 'fa fa-youtube',
+                4 => 'fa fa-twitter',
+                5 => 'fa fa-linkedin',
+                6 => 'fab fa-telegram',
+                'mail' => 'fa fa-envelope'
+            ]
         ]);
     }
 

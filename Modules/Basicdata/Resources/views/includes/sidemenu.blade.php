@@ -425,7 +425,7 @@
                     </ul>
                 </li>
                 @endcheckfor
-                {{-- @checkfor(['root' , 'leaders_view'])
+                @checkfor(['root' , 'leaders_view'])
                 <li>
                     <a href="javascript:void(0)">
                         <div class="item-content">
@@ -433,19 +433,22 @@
                                 <i class="fa fa-cubes" aria-hidden="true"></i>
                             </div>
                             <div class="item-inner" style="padding-left: 9px;">
-                                <span class="title">Leaders Speech <i class="icon-arrow"></i></span>
+                                <span class="title">ESA Team <i class="icon-arrow"></i></span>
                             </div>
                         </div>
                     </a>
                     <ul class="sub-menu">
                         <li>
-                            <a href="{{ route('testmonial.index' , ['type' => 'main']) }}">
+                            <a href="{{ route('testmonial.index') }}">
                                 View
+                            </a>
+                            <a href="{{ route('testmonial.create') }}">
+                                Add
                             </a>
                         </li>
                     </ul>
                 </li>
-                @endcheckfor --}}
+                @endcheckfor
                 @checkfor(['root' , 'footer_view'])
                 <li>
                     <a href="javascript:void(0)">

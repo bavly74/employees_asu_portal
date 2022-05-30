@@ -249,8 +249,12 @@ Route::group(['prefix' => 'dashboard', 'middleware' => ['auth', 'permission']], 
 
     Route::prefix('leaders')->group(function () {
         Route::group(['has' => ['root', 'leaders_view']], function () {
-            Route::get('/index/{type}', 'TestmonialController@index')->name('testmonial.index');
-            Route::post('/store/{type}', 'TestmonialController@store')->name('testmonial.store');
+            Route::get('/index', 'TestmonialController@index')->name('testmonial.index');
+            Route::get('/edit/{id}', 'TestmonialController@edit')->name('testmonial.edit');
+            Route::get('/create', 'TestmonialController@create')->name('testmonial.create');
+            Route::post('/store', 'TestmonialController@store')->name('testmonial.store');
+            Route::post('/update/{id}', 'TestmonialController@update')->name('testmonial.update');
+            Route::post('/delete/{id}', 'TestmonialController@delete')->name('testmonial.delete');
         });
     });
 

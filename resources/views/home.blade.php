@@ -34,6 +34,10 @@
 @include('includes.home.stats')
 @endif
 
+@if($team->count() > 0)
+@include('includes.home.testmonials')
+@endif
+
 @if($events->count() > 0)
 @include('includes.home.news&events')
 @endif

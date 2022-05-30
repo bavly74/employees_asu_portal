@@ -27,6 +27,11 @@
     @else
     <link rel="stylesheet" href="{{ asset(mix('css/theme-ar.css')) }}">
     @endif
+    <style>
+        .home2 .modal-backdrop {
+            opacity: .8 !important;
+        }
+    </style>
 </head>
 
 <body class="home2" style="--main--color: {{ app('settings')->theme_color }}">
