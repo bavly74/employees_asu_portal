@@ -16,11 +16,11 @@
                         <a href="#" data-target="#teamModal-{{ $row->id }}" data-toggle="modal">
                             <div class="img">
                                 <img src="{{ asset('/storage/' . $row->image) }}" alt="Team-{{ $row->id }}"
-                                    loading="lazy" class="w-30 h-30 rounded-full border-8 border-white shadow-lg">
+                                    loading="lazy" class="w-32 h-32 rounded-full border-8 border-white shadow-lg">
                             </div>
                             <div class="text-center mt-4">
                                 <h4 class="capitalize">{{ $row->{localized('name')} }}</h4>
-                                <p class="line-clamp-2 italic capitalize" style="color: var(--main--color)">{{
+                                <p class="line-clamp-3 italic capitalize" style="color: var(--main--color)">{{
                                     $row->{localized('position')} }}</p>
                                 @if($row->SocialLinks->count() > 0)
                                 <div class="icons">
