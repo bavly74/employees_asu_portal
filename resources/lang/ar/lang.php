@@ -46,5 +46,8 @@ return [
     'units' => 'الوحدات',
     'members' => 'الاعضاء',
     'training' => 'التدريب',
-    'ACHIEVEMENTS' => 'الإنجازات'
+    'ACHIEVEMENTS' => 'الإنجازات',
+    'about_unit' => 'عن الوحدة',
+    'OUR OBJECTIVES' => 'اهداف الوحدة',
+    'activities'=> 'انشطة الوحدة'
 ];

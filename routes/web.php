@@ -19,6 +19,8 @@ Route::group(['prefix' => LaravelLocalization::setLocale(), 'middleware' => ['lo
     Route::get('/events', 'AppController@events')->name('events');
     Route::get('/event/{id}/{slug?}', 'AppController@event')->name('event');
     Route::get('/page/{id}/{slug?}', 'AppController@page')->name('page');
+    Route::get('/unit/{slug}', 'AppController@unit')->name('unit');
+    Route::get('/activity/{id}', 'AppController@activity')->name('activity');
 });
 
 Route::prefix('dashboard')->group(function () {

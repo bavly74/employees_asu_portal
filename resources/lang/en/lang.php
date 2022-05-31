@@ -47,5 +47,8 @@ return [
     'units' => 'Units',
     'members' => 'Members',
     'training' => 'Training',
-    'ACHIEVEMENTS' => 'ACHIEVEMENTS'
+    'ACHIEVEMENTS' => 'ACHIEVEMENTS',
+    'about_unit' => 'About The Unit',
+    'OUR OBJECTIVES' => 'OUR OBJECTIVES',
+    'activities' => 'Activities'
 ];

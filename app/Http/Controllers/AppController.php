@@ -18,6 +18,7 @@ use App\service;
 use App\Slider;
 use App\statistics;
 use App\testimonial;
+use App\Unit;
 use Illuminate\Http\Request;
 
 class AppController extends Controller
@@ -118,7 +119,8 @@ class AppController extends Controller
                 5 => 'fa fa-linkedin',
                 6 => 'fab fa-telegram',
                 'mail' => 'fa fa-envelope'
-            ]
+            ],
+            'units' => Unit::take(6)->get()
         ]);
     }
 
@@ -237,5 +239,14 @@ class AppController extends Controller
         ]);
 
         return redirect()->back()->with('success', 'Message Submitted Successfully');
+    }
+
+    public function unit($slug)
+    {
+        $unit = Unit::with('activity')->where('small_name', $slug)->firstOrFail();
+
+        return view('unit', [
+            'unit' => $unit
+        ]);
     }
 }

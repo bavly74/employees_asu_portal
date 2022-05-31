@@ -17,4 +17,9 @@ class Unit extends Model
     {
         return $this->belongsTo(User::class, 'created_by');
     }
+
+    public function activity()
+    {
+        return $this->hasMany(UnitActivity::class, 'unit_id');
+    }
 }
