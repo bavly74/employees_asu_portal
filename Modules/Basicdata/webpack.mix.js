@@ -1,6 +1,9 @@
 const mix = require("laravel-mix");
 
-mix.setPublicPath('../../public');
+
+require('laravel-mix-merge-manifest');
+
+mix.setPublicPath('../../public').mergeManifest();
 
 mix.js(__dirname + "/Resources/assets/js/app.js", "js/basicdata.js")
     .vue()

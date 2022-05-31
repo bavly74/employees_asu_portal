@@ -4,11 +4,13 @@ import vuetytable from "vuetytable";
 import menusorting from "./components/menusorting";
 import templateMaker from "./components/templateMaker";
 import store from "./store";
+import units from "./components/units"
 createApp({
     components: {
         vuetytable,
         "menu-sorting": menusorting,
         "template-maker": templateMaker,
+        units
     },
     data() {
         return {

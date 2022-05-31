@@ -258,6 +258,26 @@ Route::group(['prefix' => 'dashboard', 'middleware' => ['auth', 'permission']], 
         });
     });
 
+    Route::prefix('units')->group(function () {
+        Route::group(['has' => ['root', 'units_view']], function () {
+            Route::get('/index', 'UnitController@index')->name('units.index');
+            Route::get('/create/{id?}', 'UnitController@create')->name('units.create');
+            Route::post('/store', 'UnitController@store')->name('units.store');
+            Route::post('/delete/{id}', 'UnitController@delete')->name('units.delete');
+        });
+    });
+
+    Route::prefix('unitsActivity')->group(function () {
+        Route::group(['has' => ['root', 'leaders_view']], function () {
+            Route::get('/index', 'UnitActivityController@index')->name('activity.index');
+            Route::get('/edit/{id}', 'UnitActivityController@edit')->name('activity.edit');
+            Route::get('/create', 'UnitActivityController@create')->name('activity.create');
+            Route::post('/store', 'UnitActivityController@store')->name('activity.store');
+            Route::post('/update/{id}', 'UnitActivityController@update')->name('activity.update');
+            Route::post('/delete/{id}', 'UnitActivityController@delete')->name('activity.delete');
+        });
+    });
+
     Route::prefix('footer')->group(function () {
         //footer CRUD
         Route::group(['has' => ['root', 'footer_add']], function () {
