@@ -401,12 +401,15 @@ export default {
                         .querySelector("#cke_structure_en iframe")
                         .contentWindow.document.querySelector("body").innerHTML
                 );
-                form.append(
-                    "structure_ar",
-                    strcPage
-                        .querySelector("#cke_structure_ar iframe")
-                        .contentWindow.document.querySelector("body").innerHTML
-                );
+                if (this.locale.includes("ar")) {
+                    form.append(
+                        "structure_ar",
+                        strcPage
+                            .querySelector("#cke_structure_ar iframe")
+                            .contentWindow.document.querySelector("body")
+                            .innerHTML
+                    );
+                }
 
                 form.append("vision_en", this.vision_en);
                 form.append("vision_ar", this.vision_ar);
@@ -427,13 +430,15 @@ export default {
                         .querySelector("#cke_objectives_en iframe")
                         .contentWindow.document.querySelector("body").innerHTML
                 );
-
-                form.append(
-                    "objectives_ar",
-                    objPage
-                        .querySelector("#cke_objectives_ar iframe")
-                        .contentWindow.document.querySelector("body").innerHTML
-                );
+                if (this.locale.includes("ar")) {
+                    form.append(
+                        "objectives_ar",
+                        objPage
+                            .querySelector("#cke_objectives_ar iframe")
+                            .contentWindow.document.querySelector("body")
+                            .innerHTML
+                    );
+                }
 
                 if (document.querySelector(".obj_img").files.length > 0) {
                     form.append(
@@ -523,14 +528,15 @@ export default {
             const strcPage = document.querySelector(`.page[data-page="3"]`);
             const objPage = document.querySelector(`.page[data-page="6"]`);
             this.$nextTick(() => {
-                if (strcPage.querySelector("#cke_structure_ar iframe")) {
-                    strcPage
-                        .querySelector("#cke_structure_ar iframe")
-                        .contentWindow.document.querySelector(
-                            "body"
-                        ).innerHTML = this.unit.structure_ar;
+                if (this.locale.includes("ar")) {
+                    if (strcPage.querySelector("#cke_structure_ar iframe")) {
+                        strcPage
+                            .querySelector("#cke_structure_ar iframe")
+                            .contentWindow.document.querySelector(
+                                "body"
+                            ).innerHTML = this.unit.structure_ar;
+                    }
                 }
-
                 if (strcPage.querySelector("#cke_structure_en iframe")) {
                     strcPage
                         .querySelector("#cke_structure_en iframe")
@@ -546,13 +552,14 @@ export default {
                             "body"
                         ).innerHTML = this.unit.objectives_en;
                 }
-
-                if (objPage.querySelector("#cke_objectives_ar iframe")) {
-                    objPage
-                        .querySelector("#cke_objectives_ar iframe")
-                        .contentWindow.document.querySelector(
-                            "body"
-                        ).innerHTML = this.unit.objectives_ar;
+                if (this.locale.includes("ar")) {
+                    if (objPage.querySelector("#cke_objectives_ar iframe")) {
+                        objPage
+                            .querySelector("#cke_objectives_ar iframe")
+                            .contentWindow.document.querySelector(
+                                "body"
+                            ).innerHTML = this.unit.objectives_ar;
+                    }
                 }
             });
         }
