@@ -530,19 +530,33 @@ export default {
             this.$nextTick(() => {
                 if (this.locale.includes("ar")) {
                     if (strcPage.querySelector("#cke_structure_ar iframe")) {
-                        strcPage
-                            .querySelector("#cke_structure_ar iframe")
-                            .contentWindow.document.querySelector(
-                                "body"
-                            ).innerHTML = this.unit.structure_ar;
+                        if (
+                            strcPage
+                                .querySelector("#cke_structure_ar iframe")
+                                .contentWindow.document.querySelector("body")
+                                .innerHTML !== "<p><br></p>"
+                        ) {
+                            strcPage
+                                .querySelector("#cke_structure_ar iframe")
+                                .contentWindow.document.querySelector(
+                                    "body"
+                                ).innerHTML = this.unit.structure_ar;
+                        }
                     }
                 }
                 if (strcPage.querySelector("#cke_structure_en iframe")) {
-                    strcPage
-                        .querySelector("#cke_structure_en iframe")
-                        .contentWindow.document.querySelector(
-                            "body"
-                        ).innerHTML = this.unit.structure_en;
+                    if (
+                        strcPage
+                            .querySelector("#cke_structure_en iframe")
+                            .contentWindow.document.querySelector("body")
+                            .innerHTML !== "<p><br></p>"
+                    ) {
+                        strcPage
+                            .querySelector("#cke_structure_en iframe")
+                            .contentWindow.document.querySelector(
+                                "body"
+                            ).innerHTML = this.unit.structure_en;
+                    }
                 }
 
                 if (objPage.querySelector("#cke_objectives_en iframe")) {
