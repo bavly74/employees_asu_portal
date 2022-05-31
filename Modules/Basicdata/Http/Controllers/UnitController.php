@@ -41,8 +41,7 @@ class UnitController extends Controller
      */
     public function store(Request $request)
     {
-        $data = $request->all();
-
+        $data = [];
         if (!$request->unit) {
             $request->validate([
                 'about_img' => 'required|image',
@@ -64,16 +63,40 @@ class UnitController extends Controller
             $objImage = image_upload($request->file('obj_image'), 'units');
             $data['objectives_img'] = $objImage;
         }
-
-        unset($data['obj_image']);
-        $data['created_by'] = auth()->id();
         if (!$request->unit) {
-            unset($data['unit']);
-            Unit::create($data);
+            Unit::create(array_merge([
+                'name_en' => $request->name_en,
+                'name_ar' => $request->name_ar,
+                'small_name' => $request->small_name,
+                'about_en' => $request->about_en,
+                'about_ar' => $request->about_ar,
+                'structure_en' => $request->structure_en,
+                'structure_ar' => $request->structure_ar ?? null,
+                'vision_en' => $request->vision_en,
+                'vision_ar' => $request->vision_ar,
+                'mission_en' => $request->mission_en,
+                'mission_ar' => $request->mission_ar,
+                'objectives_en' => $request->objectives_en,
+                'objectives_ar' => $request->objectives_ar ?? null,
+                'created_by' => auth()->id()
+            ], $data));
         } else {
-            unset($data['unit']);
             Unit::find($request->unit)
-            ->update($data);
+            ->update(array_merge([
+                'name_en' => $request->name_en,
+                'name_ar' => $request->name_ar,
+                'small_name' => $request->small_name,
+                'about_en' => $request->about_en,
+                'about_ar' => $request->about_ar,
+                'structure_en' => $request->structure_en,
+                'structure_ar' => $request->structure_ar ?? null,
+                'vision_en' => $request->vision_en,
+                'vision_ar' => $request->vision_ar,
+                'mission_en' => $request->mission_en,
+                'mission_ar' => $request->mission_ar,
+                'objectives_en' => $request->objectives_en,
+                'objectives_ar' => $request->objectives_ar ?? null,
+            ], $data));
         }
 
         return response()->json([

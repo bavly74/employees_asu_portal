@@ -386,7 +386,7 @@ export default {
                 form.append("name_ar", this.name_ar);
                 form.append("small_name", this.small_name);
                 form.append("about_en", this.about_en);
-                form.append("about_ar", this.about_er);
+                form.append("about_ar", this.about_ar);
 
                 if (document.querySelector(".about_img").files.length > 0) {
                     form.append(
@@ -512,10 +512,10 @@ export default {
 
             this.about_en = this.unit.about_en;
             this.about_ar = this.unit.about_ar;
-            this.about_img = "/esa" + this.unit.about_img;
+            this.about_img = "/esa/storage" + this.unit.about_img;
 
-            this.obj_img = "/esa" + this.unit.objectives_img;
-            this.vision_img = "/esa" + this.unit.vision_img;
+            this.obj_img = "/esa/storage" + this.unit.objectives_img;
+            this.vision_img = "/esa/storage" + this.unit.vision_img;
             this.vision_en = this.unit.vision_en;
             this.vision_ar = this.unit.vision_ar;
 
