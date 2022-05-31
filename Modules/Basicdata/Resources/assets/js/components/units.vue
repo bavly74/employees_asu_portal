@@ -260,7 +260,6 @@ export default {
     name: "units",
     props: {
         unit: {
-            type: Object,
             required: false,
         },
         locale: {
