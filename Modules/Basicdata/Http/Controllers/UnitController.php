@@ -30,7 +30,7 @@ class UnitController extends Controller
     public function create($id = null)
     {
         return view('basicdata::units.create', [
-            'unit' => $id ? Unit::findOrFail($id) : null
+            'unit' => $id ? Unit::findOrFail($id) : false
         ]);
     }
 
