@@ -19,7 +19,7 @@
         </div>
     </div>
 </div>
-<div class="mt-30 mb-30" style="min-height: 250px;">
+<div class="my-5" style="min-height: 250px;">
     <div class="container">
         <div class="rs-why-choose py-20">
             <div class="container">
@@ -42,7 +42,7 @@
             </div>
         </div>
     </div>
-    <div class="sec-color">
+    <div class="mt-5">
         {!! $unit->{localized('structure')} !!}
     </div>
     <div id="rs-calltoaction" class="rs-calltoaction sec-spacer bg4 mt-50 mb-50 relative"
