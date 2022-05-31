@@ -76,7 +76,7 @@
             <div class="sec-title mb-4 text-center">
                 <h2 class="white-color">@lang('lang.OUR OBJECTIVES')</h2>
             </div>
-            <p class="white-color relative">{{ $unit->{localized('objectives')} }}</p>
+            <p class="white-color relative">{!! $unit->{localized('objectives')} !!}</p>
         </div>
     </div>
 </div>
