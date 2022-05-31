@@ -269,11 +269,11 @@ Route::group(['prefix' => 'dashboard', 'middleware' => ['auth', 'permission']], 
 
     Route::prefix('unitsActivity')->group(function () {
         Route::group(['has' => ['root', 'leaders_view']], function () {
-            Route::get('/index', 'UnitActivityController@index')->name('activity.index');
-            Route::get('/edit/{id}', 'UnitActivityController@edit')->name('activity.edit');
-            Route::get('/create', 'UnitActivityController@create')->name('activity.create');
-            Route::post('/store', 'UnitActivityController@store')->name('activity.store');
-            Route::post('/update/{id}', 'UnitActivityController@update')->name('activity.update');
+            Route::get('/index/{id}', 'UnitActivityController@index')->name('activity.index');
+            Route::get('/edit/{id}/{unit}', 'UnitActivityController@edit')->name('activity.edit');
+            Route::get('/create/{id}', 'UnitActivityController@create')->name('activity.create');
+            Route::post('/store/{id}', 'UnitActivityController@store')->name('activity.store');
+            Route::post('/update/{id}/{unit}', 'UnitActivityController@update')->name('activity.update');
             Route::post('/delete/{id}', 'UnitActivityController@delete')->name('activity.delete');
         });
     });

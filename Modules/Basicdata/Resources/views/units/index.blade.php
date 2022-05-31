@@ -80,6 +80,9 @@
                             </td>
                             <td class="text-center">{{ $row->created_at }}</td>
                             <td class="text-center">
+                                <a href="{{ route('activity.index' , ['id' => $row->id]) }}" class="mr-2">
+                                    <button class="btn btn-info">Activites</button>
+                                </a>
                                 <a href="{{ route('units.create' , ['id' => $row->id]) }}" class="mr-2">
                                     <button class="btn btn-info">Edit</button>
                                 </a>

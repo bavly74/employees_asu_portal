@@ -12,4 +12,9 @@ class UnitActivity extends Model
     protected static $logUnguarded = true;
     
     protected $guarded = [];
+
+    public function createdBy()
+    {
+        return $this->belongsTo(User::class, 'created_by');
+    }
 }

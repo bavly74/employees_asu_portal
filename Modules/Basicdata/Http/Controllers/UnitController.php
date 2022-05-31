@@ -3,6 +3,7 @@
 namespace Modules\Basicdata\Http\Controllers;
 
 use App\Unit;
+use App\UnitActivity;
 use Carbon\Traits\Units;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
@@ -123,7 +124,7 @@ class UnitController extends Controller
         Storage::delete('/public' . $row->about_img);
         Storage::delete('/public' . $row->vision_img);
         Storage::delete('/public' . $row->objectives_img);
-
+        UnitActivity::where('unit_id', $id)->delete();
         $row->delete();
 
         return redirect()->back()->with('error', 'Unit Was Deleted');
