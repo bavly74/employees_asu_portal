@@ -43,7 +43,9 @@
         </div>
     </div>
     <div class="mt-5">
-        {!! $unit->{localized('structure')} !!}
+        <div class="container">
+            {!! $unit->{localized('structure')} !!}
+        </div>
     </div>
     <div id="rs-calltoaction" class="rs-calltoaction sec-spacer bg4 mt-50 mb-50 relative"
         style="background-image: url({{ asset('/storage/' . $unit->vision_img) }})">
