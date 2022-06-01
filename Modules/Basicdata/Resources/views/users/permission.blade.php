@@ -318,6 +318,18 @@
                                 <td class="text-center">----</td>
                             </tr>
                             <tr>
+                                <td class="text-center text-capitalize">Units</td>
+                                <td class="text-center">
+                                    <input type="checkbox" value="units_view" name="permissions[]" {{
+                                        $user->hasPermission('units_view') ? 'checked' : ''}}>
+                                </td>
+                                <td class="text-center">----</td>
+                                <td class="text-center">
+                                    ----
+                                </td>
+                                <td class="text-center">----</td>
+                            </tr>
+                            <tr>
                                 <td class="text-center text-capitalize">Footer Links</td>
                                 <td class="text-center">
                                     <input type="checkbox" value="footer_view" name="permissions[]" {{

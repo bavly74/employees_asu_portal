@@ -289,6 +289,7 @@ export default {
             about_img: "",
             vision_img: "",
             obj_img: "",
+            updateStructure: false,
         };
     },
     methods: {
@@ -318,6 +319,7 @@ export default {
             return { hasErrors };
         },
         next() {
+            this.updateStructure = false;
             // validate this step
             const { hasErrors } = this.getStepElements(this.page);
             if (!hasErrors) {
@@ -328,6 +330,7 @@ export default {
                 this.page++;
                 if (this.page == 3) {
                     this.hasSubmit = true;
+                    this.updateStructure = true;
                 }
                 // get next step
                 const [nextElement] = this.getElement(this.page);
@@ -352,6 +355,7 @@ export default {
             );
         },
         prev() {
+            this.updateStructure = false;
             // show next button
             this.hasNext = false;
             this.hasSubmit = false;
@@ -530,12 +534,7 @@ export default {
             this.$nextTick(() => {
                 if (this.locale.includes("ar")) {
                     if (strcPage.querySelector("#cke_structure_ar iframe")) {
-                        if (
-                            strcPage
-                                .querySelector("#cke_structure_ar iframe")
-                                .contentWindow.document.querySelector("body")
-                                .innerHTML !== "<p><br></p>"
-                        ) {
+                        if (this.updateStructure) {
                             strcPage
                                 .querySelector("#cke_structure_ar iframe")
                                 .contentWindow.document.querySelector(
@@ -545,12 +544,7 @@ export default {
                     }
                 }
                 if (strcPage.querySelector("#cke_structure_en iframe")) {
-                    if (
-                        strcPage
-                            .querySelector("#cke_structure_en iframe")
-                            .contentWindow.document.querySelector("body")
-                            .innerHTML !== "<p><br></p>"
-                    ) {
+                    if (this.updateStructure) {
                         strcPage
                             .querySelector("#cke_structure_en iframe")
                             .contentWindow.document.querySelector(
