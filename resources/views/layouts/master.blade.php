@@ -94,6 +94,7 @@
     <script src="{{ asset('/js/rs-main.js') }}"></script>
     <script src="{{ asset('/js/plugins.js') }}"></script>
     <script src="{{ asset('/js/main.js') }}"></script>
+    <script src="{{ asset('js/counter.js') }}"></script>
     @yield('js')
 </body>
 

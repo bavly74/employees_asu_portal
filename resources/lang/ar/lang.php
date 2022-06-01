@@ -49,5 +49,6 @@ return [
     'ACHIEVEMENTS' => 'الإنجازات',
     'about_unit' => 'عن الوحدة',
     'OUR OBJECTIVES' => 'اهداف الوحدة',
-    'activities'=> 'انشطة الوحدة'
+    'activities'=> 'انشطة الوحدة',
+    'visitors' => 'الزائرين'
 ];

@@ -50,5 +50,6 @@ return [
     'ACHIEVEMENTS' => 'ACHIEVEMENTS',
     'about_unit' => 'About The Unit',
     'OUR OBJECTIVES' => 'OUR OBJECTIVES',
-    'activities' => 'Activities'
+    'activities' => 'Activities',
+    'visitors' => 'Visitors'
 ];

@@ -2,18 +2,19 @@
 
 namespace App\Providers;
 
-use App\FooterLink;
-use App\Gallery;
-use App\helpers\Modules;
-use App\langs;
 use App\Menu;
+use App\langs;
+use App\Visits;
+use App\Gallery;
 use App\Settings;
+use App\FooterLink;
+use App\helpers\Modules;
 use App\SocialMediaLink;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Blade;
-use Illuminate\Support\Facades\View;
-use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Str;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\View;
+use Illuminate\Support\Facades\Blade;
+use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -39,7 +40,7 @@ class AppServiceProvider extends ServiceProvider
             return SocialMediaLink::get();
         });
 
-        $this->app->bind('settings' , function(){
+        $this->app->bind('settings', function () {
             return Settings::find(1);
         });
     }
@@ -94,6 +95,10 @@ class AppServiceProvider extends ServiceProvider
 
         View::composer(['home', 'studentsSectors.index', 'postgraduateSectors.index', 'CESectors.index'], function ($view) {
             $view->with('gallery', Gallery::get());
+        });
+
+        View::composer(['layouts.master'], function ($view) {
+            $view->with('visits', Visits::IsNewvisitor());
         });
     }
 }

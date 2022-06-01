@@ -5,10 +5,11 @@ namespace Modules\Basicdata\Http\Controllers;
 use App\Unit;
 use App\UnitActivity;
 use Carbon\Traits\Units;
+use Illuminate\Support\Str;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
-use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Contracts\Support\Renderable;
 
 class UnitController extends Controller
 {
@@ -67,7 +68,7 @@ class UnitController extends Controller
             Unit::create(array_merge([
                 'name_en' => $request->name_en,
                 'name_ar' => $request->name_ar,
-                'small_name' => $request->small_name,
+                'small_name' => Str::slug($request->small_name),
                 'about_en' => $request->about_en,
                 'about_ar' => $request->about_ar,
                 'structure_en' => $request->structure_en,
