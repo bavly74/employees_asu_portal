@@ -86,7 +86,7 @@ class UnitController extends Controller
             ->update(array_merge([
                 'name_en' => $request->name_en,
                 'name_ar' => $request->name_ar,
-                'small_name' => $request->small_name,
+                'small_name' => Str::slug($request->small_name),
                 'about_en' => $request->about_en,
                 'about_ar' => $request->about_ar,
                 'structure_en' => $request->structure_en,
