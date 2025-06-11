@@ -5,7 +5,7 @@
 <link rel="stylesheet" href="{{ asset('/css/swiper-bundle.min.css') }}">
 <style>
     #home-slider img {
-        height: 550px !important;
+        height: 800px !important;
         object-fit: cover;
     }
 
@@ -30,28 +30,35 @@
 @endif
 
 
-@if($stats)
-@include('includes.home.stats')
+@if($achievements->count() > 0)
+@include('includes.home.achievements')
 @endif
+
 
 @if($team->count() > 0)
 @include('includes.home.testmonials')
 @endif
 
+@include('includes.home.membership')
+
+
+@if($stats)
+@include('includes.home.stats')
+@endif
+
+
+
 @if($events->count() > 0)
 @include('includes.home.news&events')
 @endif
 
-@if($achievements->count() > 0)
-@include('includes.home.achievements')
-@endif
+
 
 @if($services->count() > 0)
 @include('includes.home.services')
 @endif
 
 @if($block)
-
 @if($block->{localized('title')} && $block->{localized('body')} && $block->image)
 @include('includes.home.block')
 @endif

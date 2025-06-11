@@ -22,14 +22,11 @@ class testimonialRequest extends FormRequest
         $langs = config('supported.langs');
 
         if ($langs->contains('en')) {
-            $rules['body_en'] = 'required';
+           
             $rules['name_en'] = 'required|unique:testimonials';
-            $rules['position_en'] = 'required';
         }
 
         if ($langs->contains('ar')) {
-            $rules['body_ar'] = 'required';
-            $rules['position_ar'] = 'required';
             $rules['name_ar'] = 'required|unique:testimonials';
         }
 
