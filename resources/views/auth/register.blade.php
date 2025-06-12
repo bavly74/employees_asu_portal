@@ -25,7 +25,7 @@
                         <div class="card-body">
                             <img src="{{ asset('images/logo.png') }}" style="margin: auto;display:block">
                             <h2 class="card-title text-center">Welcome Back</h2>
-                            <form method="POST" action="{{ route('register') }}" enctype="multipart/form-data" >
+                            <form method="POST" action="{{ route('student.register') }}" enctype="multipart/form-data" >
                                 @csrf
 
                                 <div class="form-group row">
@@ -130,7 +130,7 @@
                                 </div>
 
                                 <div class="form-group row">
-                                    <label for="profile_pic" class="col-md-4 col-form-label text-md-right">Organization</label>
+                                    <label for="profile_pic" class="col-md-4 col-form-label text-md-right">Profile Image</label>
                                     <div class="col-md-6">
                                         <input accept="image/*" id="profile_pic" type="file" class="form-control @error('profile_pic') is-invalid @enderror" name="profile_pic" value="{{ old('profile_pic') }}" required autocomplete="profile_pic">
                                         @error('profile_pic')

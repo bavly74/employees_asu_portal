@@ -13005,3 +13005,12 @@ td.small-width {
 [date-picker] .disabled.now {
   color: #ffffff !important;
 }
+
+.profile-img{
+  border: 2px solid #838383;
+  padding: 1px;
+}
+
+.profile-info{
+  font-size: 22px;
+}

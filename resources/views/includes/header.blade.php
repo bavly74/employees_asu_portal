@@ -66,7 +66,7 @@
     <header id="rs-header" class="rs-header">
         <!-- Header Top Start -->
         <div class="rs-header-top">
-            <div class="container">
+            <div class="container-fluid">
                 <div class="row" style="justify-content: center;">
                     <div class="col-lg-1 col-md-12 align-self-center ar:text-right">
 
@@ -93,7 +93,7 @@
 
                     </div>
 
-                    <div class="col-lg-10 col-md-12 align-self-center ar:text-right">
+                    <div class="col-lg-6 col-md-12 align-self-center ar:text-right">
                         {{-- <div class="main-menu">
                             <div class="row">
                                 <div class="col-sm-12"> --}}
@@ -178,7 +178,7 @@
                         </div> --}}
                     </div>
 
-                    <div class="col-lg-1 col-md-12 align-self-center">
+                    <div class="col-lg-2 col-md-12 align-self-center">
                         <!-- <div class="row " style="justify-content:space-around;"> -->
 
                             <!--
@@ -198,6 +198,8 @@
                                                         -->
 
                             <!-- <div class="col-sm-4"> -->
+                            <a href="{{route('student.login')}}" class="btn btn-primary" style="background-color:#354b9f">Login</a>
+
                                 <div class="header-contact">
                                     <div id="info-details" class="widget-text">
                                         <i class="fa fa-envelope"></i>
@@ -209,6 +211,7 @@
                                         </div>
                                     </div>
                                 </div>
+
                             <!-- </div> -->
 
                         <!-- </div> -->

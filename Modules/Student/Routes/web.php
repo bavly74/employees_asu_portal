@@ -10,7 +10,8 @@
 | contains the "web" middleware group. Now create something great!
 |
 */
-Route::group(['prefix' => 'student', 'middleware' => ['auth', 'permission']], function () {
-    Route::get('/', 'StudentController@index');
-
+Route::group(['prefix' => 'student', 'middleware' => ['auth','role:2']  ], function () {
+    Route::get('/', 'StudentController@index')->name('student.index');
+    Route::get('show/{student}', 'StudentController@show')->name('student.show');
 });
+// Auth::routes() ;

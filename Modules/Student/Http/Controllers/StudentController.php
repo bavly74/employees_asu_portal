@@ -5,15 +5,20 @@ namespace Modules\Student\Http\Controllers;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use App\Student ;
+use App\User ;
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 
 class StudentController extends Controller
 {
+    use AuthorizesRequests;
     /**
      * Display a listing of the resource.
      * @return Renderable
      */
     public function index()
     {
+    
         return view('student::index');
     }
 
@@ -41,9 +46,13 @@ class StudentController extends Controller
      * @param int $id
      * @return Renderable
      */
-    public function show($id)
+    public function show(Student $student)
     {
-        return view('student::show');
+        $this->authorize('view', $student);
+    
+        $student->load('user', 'faculty'); 
+    
+        return view('student::profile.show', compact('student'));
     }
 
     /**

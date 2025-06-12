@@ -30,7 +30,7 @@ class RegisterController extends Controller
      *
      * @var string
      */
-    protected $redirectTo = RouteServiceProvider::HOME;
+    // protected $redirectTo = RouteServiceProvider::HOME;
 
     /**
      * Create a new controller instance.
@@ -40,6 +40,14 @@ class RegisterController extends Controller
     public function __construct()
     {
         $this->middleware('guest');
+    }
+
+    protected function redirectTo()
+    {
+        if (auth()->user()->role == 2) {
+            return RouteServiceProvider::STUDENT;
+        }
+        return RouteServiceProvider::HOME;
     }
 
     /**
@@ -53,7 +61,7 @@ class RegisterController extends Controller
         return Validator::make($data, [
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
-            'national_id' => ['required', 'digits:14'],
+            'national_id' => ['required', 'digits:14','unique:students'],
             'faculty' => ['required', 'numeric'] ,
             'graduation_year' => ['required', 'digits:4'],
             'current_job' => ['required', 'string'] ,
@@ -84,22 +92,25 @@ class RegisterController extends Controller
         if ($data['national_id_pic']) {
             $file = $data['national_id_pic'];
             $extension = $file->getClientOriginalExtension();
-            $fileName = $data['national_id'] . '.' . $extension;
-            $national_id_pic_path = $file->storeAs("public/uploads/students/national_id", $fileName);
+            $fileName = $data['national_id'].  '_national_id_pic'  . '.' . $extension;
+            $file->storeAs("public/uploads/students/national_id", $fileName);
+            $national_id_pic_path = "/uploads/students/national_id/" . $fileName;
         }
 
         if ($data['profile_pic']) {
             $file = $data['profile_pic'];
             $extension = $file->getClientOriginalExtension();
-            $fileName = $data['national_id'] . '_profile.' . $extension; 
-            $profile_pic_path = $file->storeAs("public/uploads/students/profile_pic", $fileName);
+            $fileName = $data['national_id']. '_profile_pic' . '.' . $extension; 
+            $file->storeAs("public/uploads/students/profile_pic", $fileName);
+            $profile_pic_path = "/uploads/students/profile_pic/" . $fileName;
         }
 
         if ($data['cv']) {
             $file = $data['cv'];
             $extension = $file->getClientOriginalExtension();
-            $fileName = $data['national_id'] . '_cv.' . $extension; 
-            $cv_path = $file->storeAs("public/uploads/students/cv", $fileName);
+            $fileName = $data['national_id'].'_cv'. '.' . $extension; 
+            $file->storeAs("public/uploads/students/cv", $fileName);
+            $cv_path = "/uploads/students/cv/" . $fileName;
         }
         
         Student::create([
@@ -113,5 +124,7 @@ class RegisterController extends Controller
             'profile_pic'=> $profile_pic_path ,
             'cv'=> $cv_path ,
         ]);
+
+        return $user;
     }
 }

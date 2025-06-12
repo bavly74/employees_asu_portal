@@ -6,7 +6,7 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Facades\DB;
 use Spatie\Activitylog\Traits\LogsActivity;
-
+use App\Student ;
 class User extends Authenticatable
 {
     use Notifiable, LogsActivity;
@@ -89,5 +89,9 @@ class User extends Authenticatable
         }
 
         return false;
+    }
+
+    public function student(){
+        return $this->hasOne(Student::class,'user_id') ;
     }
 }

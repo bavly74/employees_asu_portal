@@ -22,16 +22,18 @@ Route::group(['prefix' => LaravelLocalization::setLocale(), 'middleware' => ['lo
     Route::get('/page/{id}/{slug?}', 'AppController@page')->name('page');
     Route::get('/unit/{slug}', 'AppController@unit')->name('unit');
     Route::get('/activity/{id}', 'AppController@activity')->name('activity');
-
     Route::view('/front', 'postgraduate-front');
-    Auth::routes();
+
     Route::get('CareerEducation',function(){return view('CareerEducation');});
 });
 
+// Auth::routes() ;
 Route::prefix('dashboard')->group(function () {
-    Auth::routes(['register' => 'false']);
+    Auth::routes(['register' => false]);
 });
 
-
+Route::prefix('student')->name('student.')->group(function () {
+    Auth::routes();
+});
 
 // Route::get('/home', 'HomeController@index')->name('home');
