@@ -16,9 +16,9 @@ class CreateStudentsTable extends Migration
         Schema::create('students', function (Blueprint $table) {
             $table->id();
             $table->foreignId('user_id')->constrained('users');
-            $table->foreignId('faculty_id')->constrained('faculties');
+            $table->integer('faculty_id');
             $table->integer('graduation_year');
-            $table->integer('national_id');
+            $table->string('national_id');
             $table->string('current_job')->nullable();
             $table->string('organization')->nullable();
             $table->string('national_id_pic')->nullable();

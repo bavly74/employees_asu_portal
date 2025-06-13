@@ -46,7 +46,7 @@
                                     @if(App::getLocale() == 'en')
                                     <a id="language-url" title="ar"
                                         href="{{ LaravelLocalization::getLocalizedURL('ar') }}">عربي</a>
-                                        
+
                                     @else
                                     <a id="language-url" title="en"
                                         href="{{ LaravelLocalization::getLocalizedURL('en') }}">English</a>
@@ -93,7 +93,7 @@
 
                     </div>
 
-                    <div class="col-lg-6 col-md-12 align-self-center ar:text-right">
+                    <div class="col-lg-7 col-md-12 align-self-center ar:text-right">
                         {{-- <div class="main-menu">
                             <div class="row">
                                 <div class="col-sm-12"> --}}
@@ -117,13 +117,13 @@
                                                 @foreach ($row->getChildrenItems as $link)
                                                     @if ($link->getSubMenuChildren()->count() > 0)
                                                         <li class="menu-item-has-children">
-                                                            <a 
+                                                            <a
                                                                 href="{{ $link->{localized('link')} }}"
                                                                 target="{{ $link->link_target }}">{{ $link->{localized('title')} }}</a>
                                                             <ul class="sub-menu">
                                                                 @foreach ($link->getSubMenuChildren as $v)
                                                                     <li>
-                                                                        <a 
+                                                                        <a
                                                                             href="{{ $v->{localized('link')} }}"
                                                                             target="{{ $v->link_target }}">{{ $v->{localized('title')} }}</a>
                                                                     </li>
@@ -131,7 +131,7 @@
                                                             </ul>
                                                         </li>
                                                     @else
-                                                        <li><a 
+                                                        <li><a
                                                                 href="{{ $link->{localized('link')} }}"
                                                                 target="{{ $link->link_target }}">{{ $link->{localized('title')} }}</a>
                                                         </li>
@@ -154,7 +154,7 @@
                                                                 <ul class="sub-menu">
                                                                     @foreach ($value as $key)
                                                                         <li>
-                                                                            <a 
+                                                                            <a
                                                                                 href="{{ $key->{localized('link')} }}"
                                                                                 target="{{ $key->link_target }}">
                                                                                 {{ $key->{localized('title')} }}
@@ -178,7 +178,7 @@
                         </div> --}}
                     </div>
 
-                    <div class="col-lg-2 col-md-12 align-self-center">
+                    <div class="col-lg-3 col-md-12 align-self-center">
                         <!-- <div class="row " style="justify-content:space-around;"> -->
 
                             <!--
@@ -222,7 +222,7 @@
                                         <i class="fa fa-search"></i>
                                     </a>
                         </div>-->
-                    
+
                 </div>
 
             </div>

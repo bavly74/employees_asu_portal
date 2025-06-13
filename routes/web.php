@@ -27,7 +27,6 @@ Route::group(['prefix' => LaravelLocalization::setLocale(), 'middleware' => ['lo
     Route::get('CareerEducation',function(){return view('CareerEducation');});
 });
 
-// Auth::routes() ;
 Route::prefix('dashboard')->group(function () {
     Auth::routes(['register' => false]);
 });

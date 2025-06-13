@@ -8,17 +8,19 @@ use Illuminate\Routing\Controller;
 use App\Student ;
 use App\User ;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
-
+use Modules\Student\Http\Requests\UpdateStudentProfileRequest ;
+use Illuminate\Support\Facades\DB;
+use App\Traits\UploadStudentImageTrait ;
+use Modules\Student\Services\StudentService;
 class StudentController extends Controller
 {
-    use AuthorizesRequests;
+    use AuthorizesRequests , UploadStudentImageTrait;
     /**
      * Display a listing of the resource.
      * @return Renderable
      */
     public function index()
     {
-    
         return view('student::index');
     }
 
@@ -49,9 +51,9 @@ class StudentController extends Controller
     public function show(Student $student)
     {
         $this->authorize('view', $student);
-    
-        $student->load('user', 'faculty'); 
-    
+
+        $student->load('user', 'faculty');
+
         return view('student::profile.show', compact('student'));
     }
 
@@ -60,9 +62,12 @@ class StudentController extends Controller
      * @param int $id
      * @return Renderable
      */
-    public function edit($id)
+    public function edit(Student $student)
     {
-        return view('student::edit');
+        $faculties = DB::table('faculties')->get();
+        $this->authorize('edit',$student);
+        $student->load('user','faculty') ;
+        return view('student::profile.edit',compact('student','faculties'));
     }
 
     /**
@@ -71,9 +76,13 @@ class StudentController extends Controller
      * @param int $id
      * @return Renderable
      */
-    public function update(Request $request, $id)
+    public function update(UpdateStudentProfileRequest $request, Student $student, StudentService $studentService)
     {
-        //
+        $data = $request->validated();
+        $this->authorize('edit',$student);
+        $student->load('user','faculty') ;
+        return $studentService->updateStudent($student, $request , $data);
+
     }
 
     /**

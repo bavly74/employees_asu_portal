@@ -2,7 +2,7 @@
 @section('title','My Profile')
 
 @section('content')
-<div class="wrap-content container" id="container">
+<div class="container wrap-content" id="container">
     <!-- start: PAGE TITLE -->
     <section id="page-title" class="padding-top-15 padding-bottom-15" style="padding-bottom: 0px !important;">
         <div class="row">
@@ -36,18 +36,18 @@
     <!-- end: PAGE TITLE -->
 
     <div class="container mt-5">
-        <!-- <div class="card shadow-lg p-4"> -->
+        <!-- <div class="p-4 shadow-lg card"> -->
             <div class="row" style="display:flex;justify-content:center">
                 <!-- Profile Image -->
-                <div class="col-md-3 text-center mb-3 mb-md-0">
-                    <img src="{{ asset('storage/' . $student->profile_pic) }}" 
-                        alt="Profile Picture" 
-                        class="img-fluid rounded-circle shadow" 
+                <div class="mb-3 text-center col-md-3 mb-md-0">
+                    <img src="{{ asset('storage/' . $student->profile_pic) }}"
+                        alt="Profile Picture"
+                        class="shadow img-fluid rounded-circle"
                         style="width: 100%; height: 100%; object-fit: cover;">
                         <strong>{{$student->user->name}}</strong>
-                        
+
                 </div>
-                
+
                 <!-- Profile Info -->
                 <div class="col-md-6">
                     <h4 class="mb-3 text-primary">Student Profile</h4>
@@ -61,13 +61,17 @@
                     </ul>
 
                     <div class="mt-4">
-                        <a href="{{ asset('storage/' . $student->national_id_pic) }}" 
+                        <a href="{{ asset('storage/' . $student->national_id_pic) }}"
                         class="btn btn-primary me-2" target="_blank">
                         View National ID
                         </a>
-                        <a href="{{ asset('storage/' . $student->cv) }}" 
-                        class="btn btn-primary ml-2" target="_blank">
+                        <a href="{{ asset('storage/' . $student->cv) }}"
+                        class="ml-2 btn btn-primary" target="_blank">
                         View CV
+                        </a>
+                        <a href="{{ route('student.edit',['student'=>auth()->user()->student->id]) }}"
+                        class="ml-2 btn btn-primary" >
+                            Edit Profile
                         </a>
                     </div>
                 </div>

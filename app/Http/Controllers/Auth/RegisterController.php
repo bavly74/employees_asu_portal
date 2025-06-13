@@ -9,7 +9,8 @@ use App\User;
 use Illuminate\Foundation\Auth\RegistersUsers;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
-
+use Illuminate\Support\Facades\DB;
+use App\Traits\UploadStudentImageTrait ;
 class RegisterController extends Controller
 {
     /*
@@ -23,7 +24,7 @@ class RegisterController extends Controller
     |
     */
 
-    use RegistersUsers;
+    use RegistersUsers, UploadStudentImageTrait;
 
     /**
      * Where to redirect users after registration.
@@ -61,7 +62,7 @@ class RegisterController extends Controller
         return Validator::make($data, [
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
-            'national_id' => ['required', 'digits:14','unique:students'],
+            'national_id' => ['required', 'max:14','unique:students'],
             'faculty' => ['required', 'numeric'] ,
             'graduation_year' => ['required', 'digits:4'],
             'current_job' => ['required', 'string'] ,
@@ -82,49 +83,45 @@ class RegisterController extends Controller
      */
     protected function create(array $data)
     {
-        $user = User::create([
-            'name' => $data['name'],
-            'email' => $data['email'],
-            'role'=> 2,
-            'password' => Hash::make($data['password']),
-        ]);
+        try{
+            DB::beginTransaction() ;
+            $user = User::create([
+                'name' => $data['name'],
+                'email' => $data['email'],
+                'role'=> 2,
+                'password' => Hash::make($data['password']),
+            ]);
 
-        if ($data['national_id_pic']) {
-            $file = $data['national_id_pic'];
-            $extension = $file->getClientOriginalExtension();
-            $fileName = $data['national_id'].  '_national_id_pic'  . '.' . $extension;
-            $file->storeAs("public/uploads/students/national_id", $fileName);
-            $national_id_pic_path = "/uploads/students/national_id/" . $fileName;
+            if ($data['national_id_pic']) {
+
+                $national_id_pic_path = $this->uploadStudentImage($data['national_id_pic'], $data['national_id'], 'national_id') ;
+            }
+
+            if ($data['profile_pic']) {
+
+                $profile_pic_path = $this->uploadStudentImage($data['profile_pic'], $data['national_id'], 'profile_pic') ;
+            }
+
+            if ($data['cv']) {
+
+                $cv_path = $this->uploadStudentImage($data['cv'], $data['national_id'], 'cv') ;
+            }
+            Student::create([
+                'user_id' => $user->id ,
+                'faculty_id' => $data['faculty'] ,
+                'graduation_year' => $data['graduation_year'] ,
+                'national_id' => $data['national_id'] ,
+                'current_job' => $data['current_job'] ,
+                'organization' => $data['organization'] ,
+                'national_id_pic' => $national_id_pic_path ,
+                'profile_pic'=> $profile_pic_path ,
+                'cv'=> $cv_path ,
+            ]);
+            DB::commit();
+            return $user;
+        }catch(\Exception $e){
+            DB::rollBack() ;
+           throw $e ;
         }
-
-        if ($data['profile_pic']) {
-            $file = $data['profile_pic'];
-            $extension = $file->getClientOriginalExtension();
-            $fileName = $data['national_id']. '_profile_pic' . '.' . $extension; 
-            $file->storeAs("public/uploads/students/profile_pic", $fileName);
-            $profile_pic_path = "/uploads/students/profile_pic/" . $fileName;
-        }
-
-        if ($data['cv']) {
-            $file = $data['cv'];
-            $extension = $file->getClientOriginalExtension();
-            $fileName = $data['national_id'].'_cv'. '.' . $extension; 
-            $file->storeAs("public/uploads/students/cv", $fileName);
-            $cv_path = "/uploads/students/cv/" . $fileName;
-        }
-        
-        Student::create([
-            'user_id' => $user->id ,
-            'faculty_id' => $data['faculty'] ,
-            'graduation_year' => $data['graduation_year'] ,
-            'national_id' => $data['national_id'] ,
-            'current_job' => $data['current_job'] ,
-            'organization' => $data['organization'] ,
-            'national_id_pic' => $national_id_pic_path ,
-            'profile_pic'=> $profile_pic_path ,
-            'cv'=> $cv_path ,
-        ]);
-
-        return $user;
     }
 }

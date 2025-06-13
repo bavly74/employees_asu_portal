@@ -51,9 +51,14 @@ class StudentPolicy
      * @param  \App\Student  $student
      * @return mixed
      */
+    public function edit(User $user, Student $student)
+    {
+        return $user->id == $student->user_id ;
+    }
+
     public function update(User $user, Student $student)
     {
-        //
+        return $user->id == $student->user_id ;
     }
 
     /**

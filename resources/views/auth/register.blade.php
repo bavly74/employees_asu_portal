@@ -21,10 +21,10 @@
             <div class="row">
                 <div class="col-md-12"
                     style="display: flex;justify-content:center;position:absolute;left:50%;top:50%;transform:translate(-50% , -50%)">
-                    <div class="card card-signin my-5 col-lg-4">
+                    <div class="my-5 card card-signin col-lg-4">
                         <div class="card-body">
                             <img src="{{ asset('images/logo.png') }}" style="margin: auto;display:block">
-                            <h2 class="card-title text-center">Welcome Back</h2>
+                            <h2 class="text-center card-title">Welcome Back</h2>
                             <form method="POST" action="{{ route('student.register') }}" enctype="multipart/form-data" >
                                 @csrf
 
@@ -38,13 +38,13 @@
                                                 <strong>{{ $message }}</strong>
                                             </span>
                                         @enderror
-                                    </div>                                    
+                                    </div>
                                 </div>
 
                                 <div class="form-group row">
                                         <label for="national_id" class="col-md-4 col-form-label text-md-right">national ID</label>
                                         <div class="col-md-6">
-                                            <input id="national_id" type="number" class="form-control @error('national_id') is-invalid @enderror" name="national_id" value="{{ old('national_id') }}" required autocomplete="national_id" autofocus>
+                                            <input id="national_id" type="text" class="form-control @error('national_id') is-invalid @enderror" name="national_id" value="{{ old('national_id') }}" required autocomplete="national_id" autofocus>
                                             @error('national_id')
                                                 <span class="invalid-feedback" role="alert">
                                                     <strong>{{ $message }}</strong>
@@ -175,7 +175,7 @@
                                     </div>
                                 </div>
 
-                                <div class="form-group row mb-0">
+                                <div class="mb-0 form-group row">
                                     <div class="col-md-6 offset-md-4">
                                         <button type="submit" class="btn btn-primary">
                                             {{ __('Register') }}
