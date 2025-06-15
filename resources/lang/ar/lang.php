@@ -62,5 +62,6 @@ return [
     'with experts to learn about the best career opportunities in various fields.'=>'مع الخبراء للتعرف على أفضل الفرص الوظيفية في مختلف المجالات.',
     'Join Now'=>'انضم الأن' ,
     'Welcome to ASU alumni Portal'=> 'مرحبا بك في بوابة خريجي جامعة عين شمس' ,
-    'Login' => 'تسجيل الدخول'
+    'Login' => 'تسجيل الدخول' ,
+    'Dashboard'=>'لوحة التحكم'
 ];

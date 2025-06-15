@@ -221,6 +221,16 @@
                     <div class="col-lg-1 col-md-12 align-self-center">
                             <a href="{{route('student.login')}}" class="btn btn-primary" style="background-color:#354b9f">@lang('lang.Login')</a>
                     </div>
+                    @else
+                    <div class="col-lg-1 col-md-12 align-self-center">
+                            <a href="{{route('student.index')}}" class="btn btn-primary" style="background-color:#354b9f">@lang('lang.Dashboard')</a>
+                    </div>
+                    <div class="col-lg-1 col-md-12 align-self-center">
+                            <form action="{{ route('logout') }}" method="POST">
+                            {{ csrf_field() }}
+                            <input type="submit" style="background-color:#354b9f;color: #fff;border:none;text-decoration:none" class="btn btn-link" value="Log Out" />
+                            </form>
+                    </div>
                     @endguest
                         <!--<div class="right-bar-icon rs-offcanvas-link text-right">
                                     <a class="hidden-xs rs-search" data-target=".search-modal" data-toggle="modal"

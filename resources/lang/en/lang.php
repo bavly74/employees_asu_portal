@@ -63,6 +63,7 @@ return [
     'with experts to learn about the best career opportunities in various fields.'=>'your achievements, career moves, promotions, and personal and community recognition.' ,
     'Join Now'=>'Join Now' ,
     'Welcome to ASU alumni Portal'=> 'Welcome to ASU alumni Portal' ,
-    'Login' => 'Login'
+    'Login' => 'Login' ,
+    'Dashboard'=>'Dashboard'
 
 ];
