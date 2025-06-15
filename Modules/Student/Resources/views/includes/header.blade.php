@@ -20,7 +20,7 @@
     </div>
     <!-- end: NAVBAR HEADER -->
     <!-- start: NAVBAR COLLAPSE -->
-    <div class="navbar-collapse collapse" style="background: #004e66 !important;">
+    <div class="navbar-collapse collapse" style="background: #354b9f !important;">
         <ul class="nav navbar-right">
 
             <!-- start: USER OPTIONS DROPDOWN -->

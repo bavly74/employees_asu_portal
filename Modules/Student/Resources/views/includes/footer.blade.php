@@ -1,4 +1,4 @@
-<footer style="background: #f3f3f3;border-top: 1px solid #0756a5;padding: 7px 0;">
+<footer style="background: #f3f3f3;border-top: 1px solid #354b9f;padding: 7px 0;">
     <div class="container">
         <div class="row" style="text-align: center;">
             <div class="col-md-12" style="padding-top: 10px;">

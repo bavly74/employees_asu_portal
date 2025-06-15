@@ -217,9 +217,11 @@
                         <!-- </div> -->
                     </div>
 
+                    @guest
                     <div class="col-lg-1 col-md-12 align-self-center">
                             <a href="{{route('student.login')}}" class="btn btn-primary" style="background-color:#354b9f">@lang('lang.Login')</a>
                     </div>
+                    @endguest
                         <!--<div class="right-bar-icon rs-offcanvas-link text-right">
                                     <a class="hidden-xs rs-search" data-target=".search-modal" data-toggle="modal"
                                         href="#">

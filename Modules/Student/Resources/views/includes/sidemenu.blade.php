@@ -2,7 +2,7 @@
     <div class="sidebar-container perfect-scrollbar">
         <nav>
             <div class="navbar-title"
-                style="background: #004e66;padding-bottom: 20px !important;color: #fff;font-size: 20px;">
+                style="background: #354b9f;padding-bottom: 20px !important;color: #fff;font-size: 20px;">
                 <span>Main Navigation</span>
             </div>
             <ul class="main-navigation-menu" style="margin-top: 0;">
@@ -41,7 +41,48 @@
                     </ul>
                 </li>
                 
+                <li>
+                    <a href="javascript:void(0)">
+                        <div class="item-content">
+                            <div class="item-media">
+                                <i class="fa fa-file" aria-hidden="true"></i>
+                            </div>
+                            <div class="item-inner" style="padding-left: 9px;">
+                                <span class="title"> Education </span><i class="icon-arrow"></i>
+                            </div>
+                        </div>
+                    </a>
+                    <ul class="sub-menu">
+                        
+                        <li>
+                            <a href="{{ route('student.show', ['student' => auth()->user()->student->id]) }}">
+                                View Profile
+                            </a>
+                        </li>
 
+                    </ul>
+                </li>
+                <li>
+                    <a href="javascript:void(0)">
+                        <div class="item-content">
+                            <div class="item-media">
+                                <i class="fa fa-file" aria-hidden="true"></i>
+                            </div>
+                            <div class="item-inner" style="padding-left: 9px;">
+                                <span class="title"> Working Experience </span><i class="icon-arrow"></i>
+                            </div>
+                        </div>
+                    </a>
+                    <ul class="sub-menu">
+                        
+                        <li>
+                            <a href="{{ route('student.show', ['student' => auth()->user()->student->id]) }}">
+                                View Profile
+                            </a>
+                        </li>
+
+                    </ul>
+                </li>
             </ul>
         </nav>
     </div>

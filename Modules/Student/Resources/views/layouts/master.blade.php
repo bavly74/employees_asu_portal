@@ -93,7 +93,7 @@
         }
 
         .breadcrumbs a:hover {
-            background: #004e66;
+            background: #354b9f;
             color: #fff;
         }
 
@@ -102,7 +102,11 @@
             background-color: #fafafa;
         }
 
-
+    .btn-primary {
+        background-color: #354b9f;
+        border-color: #354b9f;
+        color: #ffffff;
+    }
 
         .breadcrumbs a:before,
         .breadcrumbs a:after {
@@ -129,17 +133,17 @@
         }
 
         #first:after {
-            background-color: #004e66 !important;
-            border-left-color: #004e66 !important;
+            background-color: #354b9f !important;
+            border-left-color: #354b9f !important;
         }
 
         #first {
-            background-color: #004e66 !important;
+            background-color: #354b9f !important;
             color: #fff;
         }
 
         .breadcrumbs a:hover:after {
-            border-left-color: #004e66;
+            border-left-color: #354b9f;
         }
 
         .breadcrumbs a.active:after {
