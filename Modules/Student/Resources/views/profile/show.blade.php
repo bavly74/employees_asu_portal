@@ -50,7 +50,7 @@
 
                 <!-- Profile Info -->
                 <div class="col-md-6">
-                    <h4 class="mb-3 text-primary">Student Profile</h4>
+                    <h4 class="mb-3 text-primary">Alumni Profile</h4>
                     <ul class="list-group list-group-flush">
                         <li class="list-group-item"><strong>Email: </strong> {{ $student->user->email }}</li>
                         <li class="list-group-item"><strong>National ID: </strong> {{ $student->national_id }}</li>
