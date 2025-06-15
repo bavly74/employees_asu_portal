@@ -49,6 +49,8 @@ class StudentService {
                 'current_job' => $data['current_job'] ,
                 'organization' => $data['organization'] ,
                 'faculty_id' => $data['faculty'] ,
+                'grade' => $data['grade'] ,
+                'field' => $data['field'] ,
                 'national_id_pic'  =>   $national_id_path ?? $student->national_id_pic,
                 'profile_pic'      =>  $profile_pic_path ?? $student->profile_pic,
                 'cv'               => $cv_path ?? $student->cv,

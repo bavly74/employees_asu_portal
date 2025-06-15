@@ -25,14 +25,15 @@ Route::group(['prefix' => LaravelLocalization::setLocale(), 'middleware' => ['lo
     Route::view('/front', 'postgraduate-front');
 
     Route::get('CareerEducation',function(){return view('CareerEducation');});
+    Route::prefix('student')->name('student.')->group(function () {
+        Auth::routes();
+    });
+
 });
 
 Route::prefix('dashboard')->group(function () {
     Auth::routes(['register' => false]);
 });
 
-Route::prefix('student')->name('student.')->group(function () {
-    Auth::routes();
-});
 
 // Route::get('/home', 'HomeController@index')->name('home');

@@ -100,6 +100,35 @@
                             </div>
 
                             <div class="row">
+                                <div class="form-group">
+                                    <label>Grade</label>
+                                            <select name="grade" class="form-control">
+                                                <option value="{{ $student->grade }}">{{ $student->grade }}</option>
+                                                <option value="Excellent">Excellent</option>
+                                                <option value="Very Good">Very Good</option>
+                                                <option value="Good">Good</option>
+                                                <option value="Fair">Fair</option>
+                                            </select>
+                                            @error('grade')
+                                                <span class="invalid-feedback" role="alert">
+                                                    <strong>{{ $message }}</strong>
+                                                </span>
+                                            @enderror
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Field</label>
+                                    <input class="form-control" type="text" name="field" required
+                                        value="{{ $student->field }}">
+                                            @error('field')
+                                                <span class="invalid-feedback" role="alert">
+                                                    <strong>{{ $message }}</strong>
+                                                </span>
+                                            @enderror
+                                </div>
+                            </div>
+
+                            <div class="row">
 
                                 <div class="form-group">
                                     <label>Current Job</label>
@@ -119,15 +148,12 @@
                             </div>
 
                             <div class="row">
-
                                 <div class="form-group">
                                     <label>Graduation Year</label>
                                     <input class="form-control" type="number" name="graduation_year" required
                                         value="{{ $student->graduation_year }}">
                                     <x-has-error error="graduation_year" />
                                 </div>
-
-
 
                             </div>
 

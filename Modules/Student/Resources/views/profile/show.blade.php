@@ -55,6 +55,9 @@
                         <li class="list-group-item"><strong>Email: </strong> {{ $student->user->email }}</li>
                         <li class="list-group-item"><strong>National ID: </strong> {{ $student->national_id }}</li>
                         <li class="list-group-item"><strong>Faculty: </strong> {{ $student->faculty->name }}</li>
+                        <li class="list-group-item"><strong>Grade: </strong> {{ $student->grade }}</li>
+                        <li class="list-group-item"><strong>Field: </strong> {{ $student->field }}</li>
+
                         <li class="list-group-item"><strong>Graduation Year: </strong> {{ $student->graduation_year }}</li>
                         <li class="list-group-item"><strong>Current Job: </strong> {{ $student->current_job }}</li>
                         <li class="list-group-item"><strong>Organization: </strong> {{ $student->organization }}</li>

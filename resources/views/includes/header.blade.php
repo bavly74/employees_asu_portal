@@ -93,7 +93,7 @@
 
                     </div>
 
-                    <div class="col-lg-7 col-md-12 align-self-center ar:text-right">
+                    <div class="col-lg-6 col-md-12 align-self-center ar:text-right">
                         {{-- <div class="main-menu">
                             <div class="row">
                                 <div class="col-sm-12"> --}}
@@ -178,7 +178,7 @@
                         </div> --}}
                     </div>
 
-                    <div class="col-lg-3 col-md-12 align-self-center">
+                    <div class="col-lg-2 col-md-12 align-self-center">
                         <!-- <div class="row " style="justify-content:space-around;"> -->
 
                             <!--
@@ -198,7 +198,7 @@
                                                         -->
 
                             <!-- <div class="col-sm-4"> -->
-                            <a href="{{route('student.login')}}" class="btn btn-primary" style="background-color:#354b9f">Login</a>
+
 
                                 <div class="header-contact">
                                     <div id="info-details" class="widget-text">
@@ -215,6 +215,10 @@
                             <!-- </div> -->
 
                         <!-- </div> -->
+                    </div>
+
+                    <div class="col-lg-1 col-md-12 align-self-center">
+                            <a href="{{route('student.login')}}" class="btn btn-primary" style="background-color:#354b9f">@lang('lang.Login')</a>
                     </div>
                         <!--<div class="right-bar-icon rs-offcanvas-link text-right">
                                     <a class="hidden-xs rs-search" data-target=".search-modal" data-toggle="modal"

@@ -51,5 +51,18 @@ return [
     'about_unit' => 'About The Unit',
     'OUR OBJECTIVES' => 'OUR OBJECTIVES',
     'activities' => 'Activities',
-    'visitors' => 'Visitors'
+    'visitors' => 'Visitors' ,
+    'Join Alumni' => 'Join ASU Alumni Portal' ,
+    'Sharing' => 'Sharing' ,
+    'your achievements, career moves, promotions, and personal and community recognition.'=> 'your achievements, career moves, promotions, and personal and community recognition.' ,
+    'Benefit' => 'Benefit' ,
+    'from various university services, such as knowledge dissemination activities and various training services.'=> 'from various university services, such as knowledge dissemination activities and various training services.' ,
+    'Contributing' => 'Contributing' ,
+    'Communication'=>'Communication' ,
+    'to create a sustainable society by providing career advice to ensure career development and encourage continuous learning.'=> 'to create a sustainable society by providing career advice to ensure career development and encourage continuous learning.',
+    'with experts to learn about the best career opportunities in various fields.'=>'your achievements, career moves, promotions, and personal and community recognition.' ,
+    'Join Now'=>'Join Now' ,
+    'Welcome to ASU alumni Portal'=> 'Welcome to ASU alumni Portal' ,
+    'Login' => 'Login'
+
 ];

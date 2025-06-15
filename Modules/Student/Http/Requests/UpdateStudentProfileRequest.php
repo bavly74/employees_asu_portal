@@ -22,6 +22,8 @@ class UpdateStudentProfileRequest extends FormRequest
             'graduation_year' => ['required', 'digits:4'],
             'current_job' => ['required', 'string'] ,
             'organization' => ['required', 'string'] ,
+            'grade'=>['required' ,'string'] ,
+            'field'=>['required' ,'string'] ,
             'national_id_pic' => ['file', 'mimes:jpg,jpeg,png'] ,
             'profile_pic' => ['file', 'mimes:jpg,jpeg,png'] ,
             'cv'=> ['file', 'mimes:pdf,jpg,jpeg,png'] ,

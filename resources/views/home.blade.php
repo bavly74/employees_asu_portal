@@ -34,6 +34,7 @@
 @include('includes.home.achievements')
 @endif
 
+@include('includes.home.register-now')
 
 @if($team->count() > 0)
 @include('includes.home.testmonials')

@@ -24,6 +24,8 @@ class CreateStudentsTable extends Migration
             $table->string('national_id_pic')->nullable();
             $table->string('profile_pic')->nullable();
             $table->string('cv')->nullable();
+            $table->string('grade')->nullable();
+            $table->string('field')->nullable();
             $table->timestamps();
         });
     }

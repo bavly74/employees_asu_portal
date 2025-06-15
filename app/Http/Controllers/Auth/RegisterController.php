@@ -71,6 +71,8 @@ class RegisterController extends Controller
             'profile_pic' => ['file', 'mimes:jpg,jpeg,png'] ,
             'cv'=> ['file', 'mimes:pdf'] ,
             'password' => ['required', 'string', 'min:8', 'confirmed'],
+            'grade'=>['required','string'] ,
+            'field'=>['required','string']
         ]);
 
     }
@@ -113,6 +115,8 @@ class RegisterController extends Controller
                 'national_id' => $data['national_id'] ,
                 'current_job' => $data['current_job'] ,
                 'organization' => $data['organization'] ,
+                'grade' => $data['grade'] ,
+                'field' => $data['field'] ,
                 'national_id_pic' => $national_id_pic_path ,
                 'profile_pic'=> $profile_pic_path ,
                 'cv'=> $cv_path ,
