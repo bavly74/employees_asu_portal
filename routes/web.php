@@ -14,6 +14,7 @@ use Mcamara\LaravelLocalization\Facades\LaravelLocalization;
 | contains the "web" middleware group. Now create something great!
 |
  */
+
 Route::group(['prefix' => LaravelLocalization::setLocale(), 'middleware' => ['localizationRedirect', 'localeViewPath', 'locale']], function () {
     Route::get('/', 'AppController@index')->name('homePage');
     Route::get('/events', 'AppController@events')->name('events');
@@ -21,7 +22,18 @@ Route::group(['prefix' => LaravelLocalization::setLocale(), 'middleware' => ['lo
     Route::get('/page/{id}/{slug?}', 'AppController@page')->name('page');
     Route::get('/unit/{slug}', 'AppController@unit')->name('unit');
     Route::get('/activity/{id}', 'AppController@activity')->name('activity');
+
+    Route::view('/front', 'postgraduate-front');
+    
+    Route::get('CareerEducation',function(){return view('CareerEducation');});
+    
 });
+
+
+
+
+
+
 
 Route::prefix('dashboard')->group(function () {
     Auth::routes(['register' => 'false']);

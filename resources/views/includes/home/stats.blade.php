@@ -3,15 +3,18 @@
     <div class="container">
         <div class="row">
             @if($stats->units)
+			
+			
             <div class="col-lg-3 col-md-6">
-                <div class="rs-counter-list">
+                <div class="rs-counter-list h-auto lg:h-44">
                     <div class="count-icon">
                         <i class="fa fa-sitemap"></i>
-                    </div>
-                    <h2 class="counter-number plus">{{ $stats->units }}</h2>
+                    </div>					
+                    <h2 class="counter-number plus">{{ $stats->units }}</h2>					
                     <h4 class="counter-desc">@lang('lang.units')</h4>
                 </div>
             </div>
+			
             @endif
             @if($stats->members)
             <div class="col-lg-3 col-md-6">

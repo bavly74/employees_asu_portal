@@ -49,7 +49,7 @@
                                 <div class="form-group">
                                     <label>Name (English)</label>
                                     <input type="text" min="0" class="form-control" name="name_en"
-                                        value="{{ old('name_en') ?? ''}}">
+                                        value="{{ old('name_en') ?? ''}}" required>
                                     <x-has-error error="name_en" />
                                 </div>
                                 @endhasLocale
@@ -57,7 +57,7 @@
                                 <div class="form-group">
                                     <label>Name (Arabic)</label>
                                     <input type="text" min="0" class="form-control" name="name_ar"
-                                        value="{{ old('name_ar') ?? '' }}">
+                                        value="{{ old('name_ar') ?? '' }}" required>
                                     <x-has-error error="name_ar" />
                                 </div>
                                 @endhasLocale
@@ -94,7 +94,7 @@
                                 <div class="form-group">
                                     <label>Body (Arabic)</label>
                                     <textarea class="form-control ckeditor" cols="10" rows="10" name="body_ar"
-                                        required="required">
+                                        >
                            {!! old('body_ar') ?? '' !!}   
                                 </textarea>
                                     <x-has-error error="body_ar" />
@@ -130,7 +130,7 @@
                             </div>
                             <div class="form-group">
                                 <label>Image (352 * 325)</label>
-                                <input type="file" name="image" class="dropify" accept=".png,.jpeg,.jpg">
+                                <input type="file" name="image" class="dropify" accept=".png,.jpeg,.jpg" required>
                                 <x-has-error error="image" />
                             </div>
                             <div class="form-group col-lg-12">

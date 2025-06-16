@@ -67,38 +67,40 @@ class AppServiceProvider extends ServiceProvider
 
         View::composer(['includes.header'], function ($view) {
             $view->with('menu', Menu::with(['getChildrenItems', 'getSubMenuChildren'])
-                    ->where('parent_id', 0)
-                    ->where('type', 1)
-                    ->orderBy('sort', 'ASC')->get());
+                ->where('parent_id', 0)
+                ->where('type', 1)
+                ->orderBy('sort', 'ASC')->get());
         });
 
         View::composer(['includes.stdheader'], function ($view) {
             $view->with('menu', Menu::with(['getChildrenItems', 'getSubMenuChildren'])
-                    ->where('parent_id', 0)
-                    ->where('type', 2)
-                    ->orderBy('sort', 'ASC')->get());
+                ->where('parent_id', 0)
+                ->where('type', 2)
+                ->orderBy('sort', 'ASC')->get());
         });
 
         View::composer(['includes.pstdheader'], function ($view) {
             $view->with('menu', Menu::with(['getChildrenItems', 'getSubMenuChildren'])
-                    ->where('parent_id', 0)
-                    ->where('type', 3)
-                    ->orderBy('sort', 'ASC')->get());
+                ->where('parent_id', 0)
+                ->where('type', 3)
+                ->orderBy('sort', 'ASC')->get());
         });
 
         View::composer(['includes.ceheader'], function ($view) {
             $view->with('menu', Menu::with(['getChildrenItems', 'getSubMenuChildren'])
-                    ->where('parent_id', 0)
-                    ->where('type', 4)
-                    ->orderBy('sort', 'ASC')->get());
+                ->where('parent_id', 0)
+                ->where('type', 4)
+                ->orderBy('sort', 'ASC')->get());
         });
 
         View::composer(['home', 'studentsSectors.index', 'postgraduateSectors.index', 'CESectors.index'], function ($view) {
             $view->with('gallery', Gallery::get());
         });
 
-        View::composer(['layouts.master'], function ($view) {
-            $view->with('visits', Visits::IsNewvisitor());
-        });
+        // View::composer(['layouts.master'], function ($view) {
+        //     $view->with('visits', Visits::IsNewvisitor());
+        // });
+
+
     }
 }

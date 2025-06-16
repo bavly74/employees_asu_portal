@@ -5,6 +5,7 @@
 @section('metaDesc'){{ $unit->{localized('desc_seo')} }}@endsection
 @section('tags'){{ $unit->{localized('tags')} }}@endsection
 @section('css')
+<link rel="stylesheet" href="{{ asset(mix('/css/app.css')) }}">
 <link rel="stylesheet" href="{{ asset(mix('/css/custom.css')) }}">
 @endsection
 @section('content')

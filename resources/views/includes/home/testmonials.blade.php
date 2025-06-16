@@ -15,7 +15,7 @@
                     <div class="testimonial-item">
                         <a href="#" data-target="#teamModal-{{ $row->id }}" data-toggle="modal">
                             <div
-                                class="img w-52 h-52 rounded-full border-8 border-white shadow-lg overflow-hidden mx-auto">
+                                class="img w-52 h-52  border-8 border-white shadow-lg overflow-hidden mx-auto">
                                 <img src="{{ asset('/storage/' . $row->image) }}" alt="Team-{{ $row->id }}"
                                     loading="lazy">
                             </div>

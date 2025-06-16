@@ -3,20 +3,8 @@
     <div class="footer-top">
         <div class="container">
             <div class="row">
-                <div class="col-lg-2 col-md-12">
-                    <h5 class="footer-title">@lang('lang.visitors')</h5>
-                    <div class="visits-progress relative en:-left-4 ar:float-right ar:-right-4 w-4/12 lg:w-full">
-                        <svg viewbox="0 0 100 100" id="workingLoad" data-total="">
-                            <circle cx="50" cy="50" stroke="#eee" fill-opacity="0" stroke-width="2" fill="transparent"
-                                r="35" />
-                            <circle cx="50" cy="50" stroke-width="3" fill-opacity="0" fill="transparent" stroke="red"
-                                r="35" class="transition-all" />
-                        </svg>
-                        <span class="text-3xl absolute top-2/4 left-2/4 transform -translate-x-2/4 -translate-y-2/4
-                                    select-none textCount" data-number="{{ $visits }}">{{ $visits }}</span>
-                    </div>
-                </div>
-                <div class="col-lg-4 col-md-12">
+               
+                <div class="col-lg-6 col-md-12">
                     <h5 class="footer-title">
                         @lang('lang.sitemap')
                     </h5>
@@ -30,7 +18,7 @@
                         @endforeach
                     </ul>
                 </div>
-                <div class="col-lg-4 col-md-12">
+                <div class="col-lg-6 col-md-12">
                     <h5 class="footer-title">
                         @lang('lang.important_links')
                     </h5>
