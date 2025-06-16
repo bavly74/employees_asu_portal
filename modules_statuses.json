@@ -2,5 +2,6 @@
     "Basicdata": true,
     "StudentsAffairs": true,
     "PostgraduateAffairs": true,
-    "CommunitySector": true
+    "CommunitySector": true,
+    "Student": true
 }

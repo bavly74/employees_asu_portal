@@ -23,8 +23,8 @@
                     style="display: flex;justify-content:center;position:absolute;left:50%;top:50%;transform:translate(-50% , -50%)">
                     <div class="card card-signin my-5 col-lg-4">
                         <div class="card-body">
-                            <img src="{{ asset('images/logo.png') }}" style="margin: auto;display:block">
-                            <h2 class="card-title text-center">Welcome Back</h2>
+                            <img src="{{ asset('/storage/' . app('settings')->logo) }}" style="margin: auto;display:block;width:50%">
+                            <h2 style="margin-bottom: 22px" class="text-center">@lang('lang.Welcome to ASU alumni Portal')</h2>
                             <form class="form-signin" method="POST" action="{{ route('login') }}">
                                 @csrf
                                 <div class="form-label-group">
@@ -46,6 +46,7 @@
                                 </div>
                                 <button class="btn btn-lg btn-primary btn-block text-uppercase" type="submit">Log
                                     in</button>
+                                <span>If You don't have an account <a href="{{ route('student.register') }}">Register</a></span>
                                 <hr class="my-4">
                             </form>
                         </div>

@@ -23,10 +23,20 @@ Route::group(['prefix' => LaravelLocalization::setLocale(), 'middleware' => ['lo
     Route::get('/unit/{slug}', 'AppController@unit')->name('unit');
     Route::get('/activity/{id}', 'AppController@activity')->name('activity');
 
+
     Route::view('/front', 'postgraduate-front');
     
     Route::get('CareerEducation',function(){return view('CareerEducation');});
     
+
+    Route::view('/front', 'postgraduate-front');
+
+    Route::get('CareerEducation',function(){return view('CareerEducation');});
+    
+    Route::prefix('student')->name('student.')->group(function () {
+        Auth::routes();
+    });
+
 });
 
 
@@ -36,5 +46,8 @@ Route::group(['prefix' => LaravelLocalization::setLocale(), 'middleware' => ['lo
 
 
 Route::prefix('dashboard')->group(function () {
-    Auth::routes(['register' => 'false']);
+    Auth::routes(['register' => false]);
 });
+
+
+// Route::get('/home', 'HomeController@index')->name('home');

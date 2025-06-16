@@ -50,5 +50,17 @@ return [
     'about_unit' => 'عن الوحدة',
     'OUR OBJECTIVES' => 'اهداف الوحدة',
     'activities'=> 'انشطة الوحدة',
-    'visitors' => 'الزائرين'
+    'visitors' => 'الزائرين' ,
+    'Join Alumni' => 'انضم الي بوابة خريجي جامعة عين شمس' ,
+    'Sharing' => 'مشاركة' ,
+    'your achievements, career moves, promotions, and personal and community recognition.'=> 'إنجازاتك، تنقلاتك الوظيفية، ترقياتك، والتقديرات الشخصية والمجتمعية.' ,
+    'Benefit' => 'الاستفادة' ,
+    'from various university services, such as knowledge dissemination activities and various training services.'=> 'من مختلف خدمات الجامعة كأنشطة نشر المعرفة وخدمات التدريب المختلفة.' ,
+    'Contributing'=> 'المساهمة' ,
+    'to create a sustainable society by providing career advice to ensure career development and encourage continuous learning.'=> 'في خلق مجتمع مستدام من خلال تقديم مشورة مهنية لضمان التطور الوظيفي والتشجيع علي استمرار التعلم' ,
+    'Communication'=>'التواصل' ,
+    'with experts to learn about the best career opportunities in various fields.'=>'مع الخبراء للتعرف على أفضل الفرص الوظيفية في مختلف المجالات.',
+    'Join Now'=>'انضم الأن' ,
+    'Welcome to ASU alumni Portal'=> 'مرحبا بك في بوابة خريجي جامعة عين شمس' ,
+    'Login' => 'تسجيل الدخول'
 ];

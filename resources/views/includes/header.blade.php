@@ -46,7 +46,8 @@
                                     @if(App::getLocale() == 'en')
                                     <a id="language-url" title="ar"
                                         href="{{ LaravelLocalization::getLocalizedURL('ar') }}">عربي</a>
-                                        
+
+
                                     @else
                                     <a id="language-url" title="en"
                                         href="{{ LaravelLocalization::getLocalizedURL('en') }}">English</a>
@@ -66,7 +67,9 @@
     <header id="rs-header" class="rs-header">
         <!-- Header Top Start -->
         <div class="rs-header-top">
-            <div class="container">
+
+            <div class="container-fluid">
+
                 <div class="row" style="justify-content: center;">
                     <div class="col-lg-1 col-md-12 align-self-center ar:text-right">
 
@@ -93,7 +96,8 @@
 
                     </div>
 
-                    <div class="col-lg-10 col-md-12 align-self-center ar:text-right">
+                    <div class="col-lg-6 col-md-12 align-self-center ar:text-right">
+
                         {{-- <div class="main-menu">
                             <div class="row">
                                 <div class="col-sm-12"> --}}
@@ -117,13 +121,15 @@
                                                 @foreach ($row->getChildrenItems as $link)
                                                     @if ($link->getSubMenuChildren()->count() > 0)
                                                         <li class="menu-item-has-children">
-                                                            <a 
+
+                                                            <a
                                                                 href="{{ $link->{localized('link')} }}"
                                                                 target="{{ $link->link_target }}">{{ $link->{localized('title')} }}</a>
                                                             <ul class="sub-menu">
                                                                 @foreach ($link->getSubMenuChildren as $v)
                                                                     <li>
-                                                                        <a 
+
+                                                                        <a
                                                                             href="{{ $v->{localized('link')} }}"
                                                                             target="{{ $v->link_target }}">{{ $v->{localized('title')} }}</a>
                                                                     </li>
@@ -131,7 +137,7 @@
                                                             </ul>
                                                         </li>
                                                     @else
-                                                        <li><a 
+                                                        <li><a
                                                                 href="{{ $link->{localized('link')} }}"
                                                                 target="{{ $link->link_target }}">{{ $link->{localized('title')} }}</a>
                                                         </li>
@@ -154,7 +160,9 @@
                                                                 <ul class="sub-menu">
                                                                     @foreach ($value as $key)
                                                                         <li>
-                                                                            <a 
+
+                                                                            <a
+
                                                                                 href="{{ $key->{localized('link')} }}"
                                                                                 target="{{ $key->link_target }}">
                                                                                 {{ $key->{localized('title')} }}
@@ -178,7 +186,8 @@
                         </div> --}}
                     </div>
 
-                    <div class="col-lg-1 col-md-12 align-self-center">
+
+                    <div class="col-lg-2 col-md-12 align-self-center">
                         <!-- <div class="row " style="justify-content:space-around;"> -->
 
                             <!--
@@ -198,6 +207,8 @@
                                                         -->
 
                             <!-- <div class="col-sm-4"> -->
+
+
                                 <div class="header-contact">
                                     <div id="info-details" class="widget-text">
                                         <i class="fa fa-envelope"></i>
@@ -213,13 +224,19 @@
 
                         <!-- </div> -->
                     </div>
+
+                    @guest
+                    <div class="col-lg-1 col-md-12 align-self-center">
+                            <a href="{{route('student.login')}}" class="btn btn-primary" style="background-color:#354b9f">@lang('lang.Login')</a>
+                    </div>
+                    @endguest
                         <!--<div class="right-bar-icon rs-offcanvas-link text-right">
                                     <a class="hidden-xs rs-search" data-target=".search-modal" data-toggle="modal"
                                         href="#">
                                         <i class="fa fa-search"></i>
                                     </a>
                         </div>-->
-                    
+
                 </div>
 
             </div>

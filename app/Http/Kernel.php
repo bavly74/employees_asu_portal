@@ -70,5 +70,6 @@ class Kernel extends HttpKernel
         'locale' => \App\Http\Middleware\locale::class,
         'permission' => \App\Http\Middleware\permissions::class,
         'shared' => \App\Http\Middleware\sharedPermissions::class,
+        'role' => \App\Http\Middleware\CheckRole::class,
     ];
 }
