@@ -31,8 +31,10 @@ class LoginController extends Controller
     {
         if (auth()->user()->role == 2) {
             return RouteServiceProvider::STUDENT;
+        }else{
+            return RouteServiceProvider::HOME;
         }
-        return RouteServiceProvider::HOME;
+        
     }
     /**
      * Create a new controller instance.

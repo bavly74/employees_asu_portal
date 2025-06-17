@@ -13,7 +13,7 @@ use Illuminate\Support\Facades\Route;
 |
  */
 
-Route::get('/dashboard', 'BasicdataController@index')->name('dashboard')->middleware('auth', 'permission');
+Route::get('/dashboard', 'BasicdataController@index')->name('dashboard')->middleware('auth','role:0,1');
 
 Route::group(['prefix' => 'dashboard', 'middleware' => ['auth', 'permission']], function () {
     Route::prefix('slider')->group(function () {
