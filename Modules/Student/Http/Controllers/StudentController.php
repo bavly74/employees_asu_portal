@@ -90,8 +90,12 @@ class StudentController extends Controller
      * @param int $id
      * @return Renderable
      */
-    public function destroy($id)
+    public function updateProfileStatus()
     {
-        //
+        $status = auth()->user()->student->is_profile_published ;
+        Student::findOrFail(auth()->user()->student->id)->update([
+            'is_profile_published' => !$status 
+        ]);
+        return redirect()->back()->with('success','status updated') ;
     }
 }

@@ -20,4 +20,17 @@ class Student extends Model
     public function workingExperiences(){
         return $this->hasMany(WorkingExperience::class,'student_id') ;
     }
+    
+    public function scopeListActiveProfiles($query, $filters) {
+        return $query->where('is_profile_published', 1)
+            ->when($filters['faculty'] ?? null, function ($q, $faculty) {
+                $q->where('faculty_id', $faculty);
+            })
+            ->when($filters['graduation_year'] ?? null, function ($q, $year) {
+                $q->where('graduation_year', $year);
+            })
+            ->when($filters['current_job'] ?? null, function ($q, $job) {
+                $q->where('current_job', 'like', "%$job%");
+            });
+    }
 }

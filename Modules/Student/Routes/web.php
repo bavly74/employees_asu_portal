@@ -15,6 +15,6 @@ Route::group(['prefix' => 'student', 'middleware' => ['auth','role:2']  ], funct
     Route::get('show/{student}', 'StudentController@show')->name('student.show');
     Route::get('edit/{student}', 'StudentController@edit')->name('student.edit');
     Route::put('update/{student}', 'StudentController@update')->name('student.update');
-
+    Route::get('update-profile-status', 'StudentController@updateProfileStatus')->name('student.updateProfileStatus');
 });
 // Auth::routes() ;

@@ -76,6 +76,12 @@
                         class="ml-2 btn btn-primary" >
                             Edit Profile
                         </a>
+
+                        <a href="{{ route('student.updateProfileStatus') }}"
+                        class="ml-2 btn {{ auth()->user()->student->is_profile_published == 0 ? "btn-primary" : "btn-warning" }} " >
+                            {{ auth()->user()->student->is_profile_published == 0 ? "publish profile" : "unpublish profile" }}
+                        </a>
+
                     </div>
                 </div>
             <!-- </div> -->
