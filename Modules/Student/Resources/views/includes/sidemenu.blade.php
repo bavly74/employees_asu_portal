@@ -41,6 +41,32 @@
                     </ul>
                 </li>
                 
+                <li>
+                    <a href="javascript:void(0)">
+                        <div class="item-content">
+                            <div class="item-media">
+                                <i class="fa fa-file" aria-hidden="true"></i>
+                            </div>
+                            <div class="item-inner" style="padding-left: 9px;">
+                                <span class="title"> Working Experience </span><i class="icon-arrow"></i>
+                            </div>
+                        </div>
+                    </a>
+                    <ul class="sub-menu">
+                        
+                        <li>
+                            <a href="{{ route('working-experience.index',['student' => auth()->user()->student->id]) }}">
+                                View Working Experience
+                            </a>
+                        </li>
+                        
+                        <li>
+                            <a href="{{ route('working-experience.create',['student' => auth()->user()->student->id]) }}">
+                                Add Working Experience
+                            </a>
+                        </li>
+                    </ul>
+                </li>
 
             </ul>
         </nav>

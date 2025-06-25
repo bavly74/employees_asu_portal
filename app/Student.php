@@ -21,7 +21,8 @@ class Student extends Model
         return $this->hasMany(WorkingExperience::class,'student_id') ;
     }
     
-    public function scopeListActiveProfiles($query, $filters) {
+    public function scopeListActiveProfiles($query, $filters)
+    {
         return $query->where('is_profile_published', 1)
             ->when($filters['faculty'] ?? null, function ($q, $faculty) {
                 $q->where('faculty_id', $faculty);
@@ -31,6 +32,11 @@ class Student extends Model
             })
             ->when($filters['current_job'] ?? null, function ($q, $job) {
                 $q->where('current_job', 'like', "%$job%");
+            })
+            ->when($filters['name'] ?? null, function ($q, $name) {
+                $q->whereHas('user', function ($query) use ($name) {
+                    $query->where('name', 'like', "%$name%");
+                });
             });
     }
 }

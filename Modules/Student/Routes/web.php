@@ -16,5 +16,12 @@ Route::group(['prefix' => 'student', 'middleware' => ['auth','role:2']  ], funct
     Route::get('edit/{student}', 'StudentController@edit')->name('student.edit');
     Route::put('update/{student}', 'StudentController@update')->name('student.update');
     Route::get('update-profile-status', 'StudentController@updateProfileStatus')->name('student.updateProfileStatus');
+
+    Route::group(['prefix' => 'working-experience' , 'as' => 'working-experience.'],function(){
+        Route::get('/{student}', 'StudentWorkingExperienceController@index')->name('index');
+        Route::get('create/{student}', 'StudentWorkingExperienceController@create')->name('create');
+        Route::post('store/{student}', 'StudentWorkingExperienceController@store')->name('store');
+    });
 });
+
 // Auth::routes() ;

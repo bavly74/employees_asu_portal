@@ -9,7 +9,12 @@ class AlumniController extends Controller
 {
     public function index(Request $request) {
         $faculties = Faculty::all() ;
-     $data = Student::with('user')->listActiveProfiles($request)->paginate() ;
+        $data = Student::with('user','faculty')->listActiveProfiles($request)->paginate() ;
         return view('alumni.index',compact('data','faculties')) ;
+    }
+
+    public function show($id) {
+        $data = Student::with('user','faculty','workingExperiences')->findOrFail($id) ;
+        return view('alumni.view-profile',compact('data')) ;
     }
 }

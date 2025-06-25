@@ -37,7 +37,11 @@ Route::group(['prefix' => LaravelLocalization::setLocale(), 'middleware' => ['lo
         Auth::routes();
     });
 
-    Route::get('/alumni', 'AlumniController@index')->name('alumni.index');
+    Route::prefix('alumni')->name('alumni.')->group(function(){
+        Route::get('/', 'AlumniController@index')->name('index');
+        Route::get('show/{id}', 'AlumniController@show')->name('show');
+    }) ;
+
 });
 
 

@@ -7,14 +7,37 @@ Alumni Profiles
 @endsection
 
 @section('content')
+<div class="rs-breadcrumbs bg7 breadcrumbs-overlay">
+    <div class="breadcrumbs-inner">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12 text-center">
+                    <h1 class="page-title">Profiles</h1>
+                    <ul>
+                        <li>
+                            <a class="active" href="{{ route('homePage') }}">@lang('lang.home')</a>
+                        </li>
+                        <li>Profiles</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
 <div class="container py-4">
     {{-- Filter Form --}}
     <div class="row mb-4">
         <div class="col-md-12">
             <form action="{{ route('alumni.index') }}" method="get" class="form-row">
+                {{-- Graduation Year --}}
+                <div class="form-group col-md-3">
+                    <label for="graduation_year">الاسم</label>
+                    <input type="text" name="name" id="name" class="form-control"
+                          value="{{ request('name') }}">
+                </div>
 
                 {{-- Faculty --}}
-                <div class="form-group col-md-4">
+                <div class="form-group col-md-3">
                     <label for="faculty">الكلية</label>
                     <select name="faculty" id="faculty" class="form-control">
                         <option value="">اختر الكلية ...</option>
@@ -27,21 +50,21 @@ Alumni Profiles
                 </div>
 
                 {{-- Graduation Year --}}
-                <div class="form-group col-md-4">
+                <div class="form-group col-md-3">
                     <label for="graduation_year">سنة التخرج</label>
                     <input type="number" name="graduation_year" id="graduation_year" class="form-control"
                            placeholder="مثال: 2020" value="{{ request('graduation_year') }}">
                 </div>
 
                 {{-- Current Job --}}
-                <div class="form-group col-md-4">
+                <div class="form-group col-md-3">
                     <label for="current_job">الوظيفة الحالية</label>
                     <input type="text" name="current_job" id="current_job" class="form-control"
                            placeholder="أدخل المسمى الوظيفي" value="{{ request('current_job') }}">
                 </div>
 
                 {{-- Submit --}}
-                <div class="form-group col-md-12 mt-2">
+                <div class="form-group col-md-3">
                     <button type="submit" class="btn btn-primary">بحث</button>
                     <a href="{{ route('alumni.index') }}" class="btn btn-secondary">إعادة تعيين</a>
                 </div>
@@ -56,9 +79,11 @@ Alumni Profiles
                 <table class="table table-bordered table-striped">
                     <thead class="thead-dark">
                         <tr>
-                            <th>الاسم</th>
-                            <th>سنة التخرج</th>
-                            <th>الوظيفة الحالية</th>
+                            <th>Name</th>
+                            <th>Graduation Year</th>
+                            <th>Faculty</th>
+                            <th>Current Job</th>
+                            <th>Profile</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -66,11 +91,13 @@ Alumni Profiles
                             <tr>
                                 <td>{{ $row->user->name }}</td>
                                 <td>{{ $row->graduation_year }}</td>
+                                <td>{{ $row->faculty->name }}</td>
                                 <td>{{ $row->current_job }}</td>
+                                <td> <a href="{{ route('alumni.show',['id'=>$row->id]) }}">View Profile</a> </td>
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="3" class="text-center">لا توجد بيانات مطابقة</td>
+                                <td colspan="5" class="text-center">No records</td>
                             </tr>
                         @endforelse
                     </tbody>
