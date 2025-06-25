@@ -96,7 +96,7 @@
 
                     </div>
 
-                    <div class="col-lg-6 col-md-12 align-self-center ar:text-right">
+                    <div class="col-lg-7 col-md-12 align-self-center ar:text-right">
 
                         {{-- <div class="main-menu">
                             <div class="row">

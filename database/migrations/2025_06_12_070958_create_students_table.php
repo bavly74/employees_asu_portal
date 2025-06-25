@@ -17,8 +17,8 @@ class CreateStudentsTable extends Migration
             $table->id();
             $table->foreignId('user_id')->constrained('users');
             $table->integer('faculty_id');
-            $table->integer('graduation_year');
-            $table->string('national_id');
+            $table->integer('graduation_year')->nullable();
+            $table->string('national_id')->nullable();
             $table->string('current_job')->nullable();
             $table->string('organization')->nullable();
             $table->string('national_id_pic')->nullable();

@@ -62,17 +62,17 @@ class RegisterController extends Controller
         return Validator::make($data, [
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
-            'national_id' => ['required', 'max:14','unique:students'],
+            'national_id' => ['nullable', 'max:14','unique:students'],
             'faculty' => ['required', 'numeric'] ,
-            'graduation_year' => ['required', 'digits:4'],
-            'current_job' => ['required', 'string'] ,
-            'organization' => ['required', 'string'] ,
-            'national_id_pic' => ['file', 'mimes:jpg,jpeg,png'] ,
+            'graduation_year' => ['nullable', 'digits:4'],
+            'current_job' => ['nullable','string'] ,
+            'organization' => ['nullable','string'] ,
+            'national_id_pic' => ['mimes:jpg,jpeg,png'] ,
             'profile_pic' => ['file', 'mimes:jpg,jpeg,png'] ,
             'cv'=> ['file', 'mimes:pdf'] ,
             'password' => ['required', 'string', 'min:8', 'confirmed'],
-            'grade'=>['required','string'] ,
-            'field'=>['required','string']
+            'grade'=>['nullable','string'] ,
+            'field'=>['nullable','string']
         ]);
 
     }
@@ -94,17 +94,17 @@ class RegisterController extends Controller
                 'password' => Hash::make($data['password']),
             ]);
 
-            if ($data['national_id_pic']) {
+            if (isset($data['national_id_pic'])) {
 
                 $national_id_pic_path = $this->uploadStudentImage($data['national_id_pic'], $data['national_id'], 'national_id') ;
             }
 
-            if ($data['profile_pic']) {
+            if (isset($data['profile_pic'])) {
 
                 $profile_pic_path = $this->uploadStudentImage($data['profile_pic'], $data['national_id'], 'profile_pic') ;
             }
 
-            if ($data['cv']) {
+            if (isset($data['cv'])) {
 
                 $cv_path = $this->uploadStudentImage($data['cv'], $data['national_id'], 'cv') ;
             }
@@ -117,9 +117,9 @@ class RegisterController extends Controller
                 'organization' => $data['organization'] ,
                 'grade' => $data['grade'] ,
                 'field' => $data['field'] ,
-                'national_id_pic' => $national_id_pic_path ,
-                'profile_pic'=> $profile_pic_path ,
-                'cv'=> $cv_path ,
+                'national_id_pic' => $national_id_pic_path ?? NULL ,
+                'profile_pic'=> $profile_pic_path ?? NULL,
+                'cv'=> $cv_path ?? NULL ,
             ]);
             DB::commit();
             return $user;

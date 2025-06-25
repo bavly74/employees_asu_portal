@@ -81,7 +81,7 @@
 
                                 <div class="form-group">
                                     <label>National ID</label>
-                                    <input class="form-control" type="number" name="national_id" required
+                                    <input class="form-control" type="number" name="national_id"   
                                         value="{{ $student->national_id }}">
                                     <x-has-error error="national_id" />
                                 </div>
@@ -118,7 +118,7 @@
 
                                 <div class="form-group">
                                     <label>Field</label>
-                                    <input class="form-control" type="text" name="field" required
+                                    <input class="form-control" type="text" name="field" 
                                         value="{{ $student->field }}">
                                             @error('field')
                                                 <span class="invalid-feedback" role="alert">
@@ -132,7 +132,7 @@
 
                                 <div class="form-group">
                                     <label>Current Job</label>
-                                    <input class="form-control" type="text" name="current_job" required
+                                    <input class="form-control" type="text" name="current_job" 
                                         value="{{ $student->current_job }}">
                                     <x-has-error error="current_job" />
                                 </div>
@@ -140,7 +140,7 @@
 
                                 <div class="form-group">
                                     <label>Organization</label>
-                                    <input class="form-control" type="text" name="organization" required
+                                    <input class="form-control" type="text" name="organization" 
                                         value="{{ $student->organization }}">
                                     <x-has-error error="organization" />
                                 </div>
@@ -150,7 +150,7 @@
                             <div class="row">
                                 <div class="form-group">
                                     <label>Graduation Year</label>
-                                    <input class="form-control" type="number" name="graduation_year" required
+                                    <input class="form-control" type="number" name="graduation_year" 
                                         value="{{ $student->graduation_year }}">
                                     <x-has-error error="graduation_year" />
                                 </div>
