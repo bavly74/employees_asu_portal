@@ -18,7 +18,7 @@ class StudentAddWorkingExperienceRequest extends FormRequest
             'job_title' => 'required|string' ,
             'job_description'=> 'required|string',
             'from' => 'required|date',
-            'to' => 'nullable|date|after_or_equal:start_date',
+            'to' => 'nullable|date|after_or_equal:from',
         ];
     }
 

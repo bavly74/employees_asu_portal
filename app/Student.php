@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 use App\Faculty ;
 use App\User;
 use App\WorkingExperience ;
+use App\Education ;
 class Student extends Model
 {
     protected $guarded =[] ;
@@ -19,6 +20,10 @@ class Student extends Model
 
     public function workingExperiences(){
         return $this->hasMany(WorkingExperience::class,'student_id') ;
+    }
+
+    public function Education(){
+        return $this->hasMany(Education::class,'student_id') ;
     }
     
     public function scopeListActiveProfiles($query, $filters)

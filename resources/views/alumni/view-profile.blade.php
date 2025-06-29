@@ -39,6 +39,8 @@ Alumni Profiles
                     <div class="nav flex-column nav-pills" id="v-pills-tab" role="tablist" aria-orientation="vertical">
                         <button  class="nav-link active" id="v-pills-home-tab" data-toggle="pill" data-target="#v-pills-home" type="button" role="tab" aria-controls="v-pills-home" aria-selected="true">Personal Information</button>
                         <button class="nav-link" id="v-pills-profile-tab" data-toggle="pill" data-target="#v-pills-profile" type="button" role="tab" aria-controls="v-pills-profile" aria-selected="false">Working Experience</button>
+                        <button class="nav-link" id="v-pills-education-tab" data-toggle="pill" data-target="#v-pills-education" type="button" role="tab" aria-controls="v-pills-education" aria-selected="false">Education</button>
+
                     </div>
                 </div>
                 <div class="col-9">
@@ -50,7 +52,6 @@ Alumni Profiles
                                     <div class="col-md-4 text-center">
                                         <img src="{{ asset( 'storage/' . $data->profile_pic )  }}" alt="الصورة الشخصية" class="img-fluid rounded-circle mb-3" style="max-width: 200px;">
                                     </div>
-
                                     {{-- المعلومات --}}
                                     <div class="col-md-8">
                                         <h4>Personal Info</h4>
@@ -76,12 +77,16 @@ Alumni Profiles
                                 </div>
                             </div>
                         </div>
+
                         <div class="tab-pane fade" id="v-pills-profile" role="tabpanel" aria-labelledby="v-pills-profile-tab">
                             <table class="table table-bordered">
                                 <thead>
                                     <th>Organization</th>
                                     <th>Job Title</th>
                                     <th>Job Description</th>
+                                    <th>From</th>
+                                    <th>To</th>
+
                                 </thead>
 
                                 <tbody>
@@ -90,6 +95,9 @@ Alumni Profiles
                                         <td>{{ $exp->organization }}</td>
                                         <td>{{ $exp->job_title }}</td>
                                         <td>{{ $exp->job_description }}</td>
+                                        <td>{{ $exp->from }}</td>
+                                        <td>{{ $exp->to }}</td>
+
                                      </tr>
                                      @empty
                                          <td>No Working Experiences</td>
@@ -98,6 +106,35 @@ Alumni Profiles
 
                             </table>
                         </div>
+
+
+                        <div class="tab-pane fade" id="v-pills-education" role="tabpanel" aria-labelledby="v-pills-education-tab">
+                            <table class="table table-bordered">
+                                <thead>
+                                    <th>Organization</th>
+                                    <th>Field</th>
+                                    <th>From</th>
+                                    <th>To</th>
+
+                                </thead>
+
+                                <tbody>
+                                    @forelse($data->Education as $education)
+                                     <tr>
+                                        <td>{{ $education->organization }}</td>
+                                        <td>{{ $education->field }}</td>
+                                        <td>{{ $education->from }}</td>
+                                        <td>{{ $education->to }}</td>
+
+                                     </tr>
+                                     @empty
+                                         <td>No Education</td>
+                                    @endforelse
+                                </tbody>
+
+                            </table>
+                        </div>
+
                     </div>
                 </div>
         
