@@ -20,6 +20,7 @@ class RedirectIfAuthenticated
     {
          if (Auth::guard($guard)->check()) {
             if(Auth::user()->role==2){
+                
                 return redirect(RouteServiceProvider::STUDENT);
             }
             return redirect(RouteServiceProvider::HOME);

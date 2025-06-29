@@ -63,5 +63,5 @@ return [
     'Join Now'=>'انضم الأن' ,
     'Welcome to ASU alumni Portal'=> 'مرحبا بك في بوابة خريجي جامعة عين شمس' ,
     'Login' => 'تسجيل الدخول' ,
-    'Dashboard'=>'لوحة التحكم'
+    'My Profile'=>'الصفحة الشخصية'
 ];

@@ -64,19 +64,27 @@
                     </ul>
 
                     <div class="mt-4">
+                        @if(isset($student->national_id_pic))
                         <a href="{{ asset('storage/' . $student->national_id_pic) }}"
                         class="btn btn-primary me-2" target="_blank">
                         View National ID
                         </a>
+                    
+                        @endif
+
+                        @if(isset($student->cv))
                         <a href="{{ asset('storage/' . $student->cv) }}"
                         class="ml-2 btn btn-primary" target="_blank">
                         View CV
                         </a>
+
+                        @endif
+                        
                         <a href="{{ route('student.edit',['student'=>auth()->user()->student->id]) }}"
                         class="ml-2 btn btn-primary" >
                             Edit Profile
                         </a>
-
+                        
                         <a href="{{ route('student.updateProfileStatus') }}"
                         class="ml-2 btn {{ auth()->user()->student->is_profile_published == 0 ? "btn-primary" : "btn-warning" }} " >
                             {{ auth()->user()->student->is_profile_published == 0 ? "publish profile" : "unpublish profile" }}

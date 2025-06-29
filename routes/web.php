@@ -32,6 +32,7 @@ Route::group(['prefix' => LaravelLocalization::setLocale(), 'middleware' => ['lo
     Route::view('/front', 'postgraduate-front');
 
     Route::get('CareerEducation',function(){return view('CareerEducation');});
+    Route::get('registration-success',function(){return view('registration-success');});
     
     Route::prefix('student')->name('student.')->group(function () {
         Auth::routes();

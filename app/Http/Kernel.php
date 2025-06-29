@@ -71,5 +71,6 @@ class Kernel extends HttpKernel
         'permission' => \App\Http\Middleware\permissions::class,
         'shared' => \App\Http\Middleware\sharedPermissions::class,
         'role' => \App\Http\Middleware\CheckRole::class,
+        'approved' =>  \App\Http\Middleware\EnsureApprovedUser::class,
     ];
 }

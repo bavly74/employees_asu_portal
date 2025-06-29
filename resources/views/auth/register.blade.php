@@ -20,9 +20,13 @@
         <div class="container">
                 <img src="{{ asset('/storage/' . app('settings')->logo) }}" style="margin: auto;display:block;width: 13%;">
                 <h2 style="margin-bottom: 22px" class="text-center">@lang('lang.Welcome to ASU alumni Portal')</h2>
+                    @if (session('success'))
+                        <div class="alert alert-success">
+                            {{ session('success') }}
+                        </div>
+                    @endif
             <div class="row">
             
-
                             <form method="POST" action="{{ route('student.register') }}" enctype="multipart/form-data" >
                                 @csrf
                                 <div class="card">
@@ -41,7 +45,7 @@
                                         </div>
                                         <div class="col-md-6">
                                                 <label for="national_id" class="col-md-4 col-form-label text-md-right">national ID</label>
-                                                <input id="national_id" type="text" class="form-control @error('national_id') is-invalid @enderror" name="national_id" value="{{ old('national_id') }}"  autocomplete="national_id" autofocus>
+                                                <input id="national_id" type="text" class="form-control @error('national_id') is-invalid @enderror" required name="national_id" value="{{ old('national_id') }}"  autocomplete="national_id" autofocus>
                                                 @error('national_id')
                                                     <span class="invalid-feedback text-danger" role="alert">
                                                         <strong>* {{ $message }}</strong>
@@ -63,7 +67,7 @@
 
                                         <div class="col-md-6">
                                             <label for="national_id_pic" class="col-md-4 col-form-label text-md-right">National ID Image</label>
-                                            <input accept="image/*" id="national_id_pic" type="file" class="form-control @error('national_id_pic') is-invalid @enderror" name="national_id_pic" value="{{ old('national_id_pic') }}" >
+                                            <input accept="image/*" id="national_id_pic" type="file" class="form-control @error('national_id_pic') is-invalid @enderror" name="national_id_pic" value="{{ old('national_id_pic') }}" required>
                                             @error('national_id_pic')
                                                 <span class="invalid-feedback text-danger" role="alert">
                                                     <strong>* {{ $message }}</strong>
@@ -95,6 +99,7 @@
                                         <div class="col-md-6">
                                         <label for="faculty" class="col-md-4 col-form-label text-md-right">faculty</label>
                                             <select name="faculty" class="form-control" required >
+                                                <option value="">Choose Faculty...</option>
                                                 @foreach ($faculties as $faculty)
                                                     <option value="{{ $faculty->id }}">{{ $faculty->name }}</option>
                                                 @endforeach
@@ -120,7 +125,7 @@
                                     <div class="form-group row">
                                         <div class="col-md-6">
                                             <label for="graduation_year" class="col-md-4 col-form-label text-md-right">Graduation Year</label>
-                                            <input id="graduation_year" type="number" class="form-control @error('graduation_year') is-invalid @enderror" name="graduation_year" value="{{ old('graduation_year') }}" autocomplete="graduation_year">
+                                            <input id="graduation_year" type="number" class="form-control @error('graduation_year') is-invalid @enderror" name="graduation_year" value="{{ old('graduation_year') }}" required autocomplete="graduation_year">
                                             @error('graduation_year')
                                                 <span class="invalid-feedback text-danger" role="alert">
                                                     <strong>* {{ $message }}</strong>
@@ -131,6 +136,7 @@
                                         <div class="col-md-6">
                                         <label for="grade" class="col-md-4 col-form-label text-md-right">Grade</label>
                                             <select name="grade" class="form-control">
+                                                <option value="">Choose Grade</option>
                                                 <option value="Excellent">Excellent</option>
                                                 <option value="Very Good">Very Good</option>
                                                 <option value="Good">Good</option>

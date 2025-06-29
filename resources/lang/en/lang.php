@@ -64,6 +64,6 @@ return [
     'Join Now'=>'Join Now' ,
     'Welcome to ASU alumni Portal'=> 'Welcome to ASU alumni Portal' ,
     'Login' => 'Login' ,
-    'Dashboard'=>'Dashboard'
+    'My Profile'=>'My Profile'
 
 ];

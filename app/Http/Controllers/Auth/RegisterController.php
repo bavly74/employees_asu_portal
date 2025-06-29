@@ -1,7 +1,7 @@
 <?php
 
 namespace App\Http\Controllers\Auth;
-
+use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use App\Providers\RouteServiceProvider;
 use App\Student;
@@ -42,14 +42,24 @@ class RegisterController extends Controller
     {
         $this->middleware('guest');
     }
-
+   
     protected function redirectTo()
     {
         if (auth()->user()->role == 2) {
-            return RouteServiceProvider::STUDENT;
+             return '/registration-success';
         }
         return RouteServiceProvider::HOME;
     }
+
+    // protected function registered(Request $request, $user)
+    // {
+    //     if ($user->role == 2) {
+    //         return redirect()->route('student.register') 
+    //                         ->with('success', 'تم تسجيل طلبك و سيتم مراجعته');
+    //     }
+
+    //     return redirect(RouteServiceProvider::HOME);
+    // }
 
     /**
      * Get a validator for an incoming registration request.
@@ -62,12 +72,12 @@ class RegisterController extends Controller
         return Validator::make($data, [
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
-            'national_id' => ['nullable', 'max:14','unique:students'],
+            'national_id' => ['required', 'max:14','unique:students'],
             'faculty' => ['required', 'numeric'] ,
-            'graduation_year' => ['nullable', 'digits:4'],
+            'graduation_year' => ['required', 'digits:4'],
             'current_job' => ['nullable','string'] ,
             'organization' => ['nullable','string'] ,
-            'national_id_pic' => ['mimes:jpg,jpeg,png'] ,
+            'national_id_pic' => ['required','mimes:jpg,jpeg,png'] ,
             'profile_pic' => ['file', 'mimes:jpg,jpeg,png'] ,
             'cv'=> ['file', 'mimes:pdf'] ,
             'password' => ['required', 'string', 'min:8', 'confirmed'],
@@ -108,6 +118,7 @@ class RegisterController extends Controller
 
                 $cv_path = $this->uploadStudentImage($data['cv'], $data['national_id'], 'cv') ;
             }
+
             Student::create([
                 'user_id' => $user->id ,
                 'faculty_id' => $data['faculty'] ,
@@ -120,12 +131,13 @@ class RegisterController extends Controller
                 'national_id_pic' => $national_id_pic_path ?? NULL ,
                 'profile_pic'=> $profile_pic_path ?? NULL,
                 'cv'=> $cv_path ?? NULL ,
+                
             ]);
             DB::commit();
             return $user;
         }catch(\Exception $e){
             DB::rollBack() ;
-           throw $e ;
+            throw $e ;
         }
     }
 }

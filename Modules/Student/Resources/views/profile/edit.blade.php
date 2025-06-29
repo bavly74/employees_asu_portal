@@ -82,16 +82,17 @@
                                 <div class="form-group">
                                     <label>National ID</label>
                                     <input class="form-control" type="number" name="national_id"   
-                                        value="{{ $student->national_id }}">
+                                        value="{{ $student->national_id }}" required>
                                     <x-has-error error="national_id" />
                                 </div>
 
 
                                 <div class="form-group">
                                     <label>Faculty</label>
-                                    <select class="form-control" name="faculty">
+                                    <select class="form-control" name="faculty" required>
                                          <option value="{{ $student->faculty->id }}">{{ $student->faculty->name }}</option>
                                         @foreach ($faculties as $faculty )
+                                            
                                             <option value="{{ $faculty->id }}">{{ $faculty->name }}</option>
                                         @endforeach
                                     </select>
@@ -151,7 +152,7 @@
                                 <div class="form-group">
                                     <label>Graduation Year</label>
                                     <input class="form-control" type="number" name="graduation_year" 
-                                        value="{{ $student->graduation_year }}">
+                                        value="{{ $student->graduation_year }}" required>
                                     <x-has-error error="graduation_year" />
                                 </div>
 
@@ -161,14 +162,14 @@
                                 <div class="form-group col-4">
                                     <label>National ID Image</label>
                                     <input type="file" name="national_id_pic" class="dropify" accept=".png,.jpeg,.jpg"><br>
-                                    <img src="{{ asset('storage/'.$student->national_id_pic) }}" style="width:100%;height:200px">
+                                    @if(isset($student->national_id_pic))<img src="{{ asset('storage/'.$student->national_id_pic) }}" style="width:100%;height:200px">@endif
                                     <x-has-error error="national_id_pic" />
                                 </div>
 
                                 <div class="form-group col-4">
                                     <label>Profile Image</label>
                                     <input type="file" name="profile_pic" class="dropify" accept=".png,.jpeg,.jpg"><br>
-                                    <img src="{{ asset('storage/'.$student->profile_pic) }}" style="width:100%;height:400px">
+                                    @if(isset($student->profile_pic))<img src="{{ asset('storage/'.$student->profile_pic) }}" style="width:100%;height:400px">@endif
                                     <x-has-error error="profile_pic" />
                                 </div>
 
@@ -176,7 +177,7 @@
                                     <label>CV</label>
                                     <input type="file" name="cv" class="dropify" accept=".pdf"><br>
 
-                                    <a href="{{  asset('storage/'.$student->cv)  }}" class="btn btn-primary">View CV </a>
+                                     @if(isset($student->cv))<a href="{{  asset('storage/'.$student->cv)  }}" class="btn btn-primary">View CV </a>@endif
                                     <x-has-error error="cv" />
                                 </div>
                             </div>

@@ -13,7 +13,7 @@
 
 // use Modules\Student\Http\Controllers\StudentEducationController;
 
-Route::group(['prefix' => 'student', 'middleware' => ['auth','role:2']  ], function () {
+Route::group(['prefix' => 'student', 'middleware' => ['auth','role:2','approved']  ], function () {
     Route::get('/', 'StudentController@index')->name('student.index');
     Route::get('show/{student}', 'StudentController@show')->name('student.show');
     Route::get('edit/{student}', 'StudentController@edit')->name('student.edit');

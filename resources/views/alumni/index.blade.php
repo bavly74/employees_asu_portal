@@ -7,7 +7,7 @@ Alumni Profiles
 @endsection
 
 @section('content')
-<div class="rs-breadcrumbs bg7 breadcrumbs-overlay">
+<div class="rs-breadcrumbs bg16 breadcrumbs-overlay">
     <div class="breadcrumbs-inner">
         <div class="container">
             <div class="row">
@@ -73,39 +73,40 @@ Alumni Profiles
     </div>
 
     {{-- Results Table --}}
-    <div class="row">
-        <div class="col">
-            <div class="table-responsive">
-                <table class="table table-bordered table-striped">
-                    <thead class="thead-dark">
+    @if(collect(request()->query())->filter()->isNotEmpty())
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped">
+                <thead class="thead-dark">
+                    <tr>
+                        <th>Name</th>
+                        <th>Graduation Year</th>
+                        <th>Faculty</th>
+                        <th>Current Job</th>
+                        <th>Profile</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @forelse($data as $row)
                         <tr>
-                            <th>Name</th>
-                            <th>Graduation Year</th>
-                            <th>Faculty</th>
-                            <th>Current Job</th>
-                            <th>Profile</th>
+                            <td>{{ $row->user->name }}</td>
+                            <td>{{ $row->graduation_year }}</td>
+                            <td>{{ $row->faculty->name }}</td>
+                            <td>{{ $row->current_job }}</td>
+                            <td> 
+                                <a href="{{ route('alumni.show',['id'=>$row->id]) }}">View Profile</a> 
+                            </td>
                         </tr>
-                    </thead>
-                    <tbody>
-                        @forelse($data as $row)
-                            <tr>
-                                <td>{{ $row->user->name }}</td>
-                                <td>{{ $row->graduation_year }}</td>
-                                <td>{{ $row->faculty->name }}</td>
-                                <td>{{ $row->current_job }}</td>
-                                <td> <a href="{{ route('alumni.show',['id'=>$row->id]) }}">View Profile</a> </td>
-                            </tr>
-                        @empty
-                            <tr>
-                                <td colspan="5" class="text-center">No records</td>
-                            </tr>
-                        @endforelse
-                    </tbody>
-                </table>
-                {{ $data->appends(request()->query())->links() }}
-            </div>
+                    @empty
+                        <tr>
+                            <td colspan="5" class="text-center">No records</td>
+                        </tr>
+                    @endforelse
+                </tbody>
+            </table>
+            {{ $data->appends(request()->query())->links() }}
         </div>
-    </div>
+    @endif
+
 </div>
 
 

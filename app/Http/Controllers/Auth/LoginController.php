@@ -29,7 +29,7 @@ class LoginController extends Controller
     // protected $redirectTo = RouteServiceProvider::HOME;
     protected function redirectTo()
     {
-        if (auth()->user()->role == 2) {
+        if (auth()->user()->role == 2 ) {   
             return RouteServiceProvider::STUDENT;
         }else{
             return RouteServiceProvider::HOME;

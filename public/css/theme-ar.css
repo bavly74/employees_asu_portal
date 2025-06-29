@@ -15813,6 +15813,13 @@ ul {
   padding-top: 100px;
   padding-bottom: 100px;
 }
+
+.bg16 {
+  background-image: url(../pic/alumni-banner.jpeg);
+  background-size: cover;
+  background-position: center;
+  background-position: center top;
+}
 .uppercase {
   text-transform: uppercase;
 }
