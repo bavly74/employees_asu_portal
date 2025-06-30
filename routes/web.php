@@ -39,7 +39,7 @@ Route::group(['prefix' => LaravelLocalization::setLocale(), 'middleware' => ['lo
     });
 
     Route::prefix('alumni')->name('alumni.')->group(function(){
-        Route::get('/', 'AlumniController@index')->name('index');
+        Route::get('/', 'AlumniController@index')->name('front.index');
         Route::get('show/{id}', 'AlumniController@show')->name('show');
     }) ;
 

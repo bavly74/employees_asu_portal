@@ -322,4 +322,16 @@ Route::group(['prefix' => 'dashboard', 'middleware' => ['auth', 'permission']], 
             Route::post('/update/{id}', 'BlocksController@update')->where('id', '[0-9]+')->name('blocks.update');
         });
     });
+
+
+        Route::prefix('alumni')->group(function () {
+            // alumni CRUD
+            Route::group(['has' => ['root', 'alumni_view']], function () {
+                Route::get('/', 'AlumniController@index')->name('alumni.index');
+                Route::get('approve/{id}', 'AlumniController@approve')->name('alumni.approve');
+
+            });
+        });
+
+
 });

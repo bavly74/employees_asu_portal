@@ -33,7 +33,7 @@
 
         <div class="mt-1 row justify-content-center">
             <div class="col-1">
-                <a href="{{ route('student.login') }}" style="background: #384a9c;border: none;" class="btn btn-primary">@lang('lang.Join Now')</a>
+                <a href="{{ route('alumni.front.index') }}" style="background: #384a9c;border: none;" class="btn btn-primary">@lang('lang.Join Now')</a>
             </div>
         </div>
     </div>

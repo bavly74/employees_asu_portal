@@ -18,6 +18,29 @@
                         </div>
                     </a>
                 </li>
+                @checkfor(['root' , 'alumni_view'])
+                <li>
+                    <a href="javascript:void(0)">
+                        <div class="item-content">
+                            <div class="item-media">
+                                <i class="fa fa-file" aria-hidden="true"></i>
+                            </div>
+                            <div class="item-inner" style="padding-left: 9px;">
+                                <span class="title"> Alumni </span><i class="icon-arrow"></i>
+                            </div>
+                        </div>
+                    </a>
+                    <ul class="sub-menu">
+
+                        <li>
+                            <a href="{{ route('alumni.index') }}">
+                                View Alumni Register Requests
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+                @endcheckfor
+
                 @checkfor(['root' , 'slider_view'])
                 <li>
                     <a href="javascript:void(0)">

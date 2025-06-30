@@ -25,6 +25,10 @@ class Student extends Model
     public function Education(){
         return $this->hasMany(Education::class,'student_id') ;
     }
+
+    public function scopeListRegisterRequests($query) {
+        return $query->where('approved',0) ;
+    }
     
     public function scopeListActiveProfiles($query, $filters)
     {

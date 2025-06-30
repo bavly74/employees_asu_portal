@@ -178,7 +178,6 @@
                                         </li>
                                     @endif
                                 @endforeach
-                                <li><a href="{{ route('alumni.index') }}">Profiles</a></li>
                             </ul>
 
                         </nav>

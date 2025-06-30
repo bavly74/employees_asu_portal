@@ -12,7 +12,8 @@ Alumni Profiles
         <div class="container">
             <div class="row">
                 <div class="col-md-12 text-center">
-                    <h1 class="page-title">Profiles</h1>
+                    <h1 class="page-title" style="margin: 80px 0 62px;">Profiles</h1>
+                    <a href="{{ Route('student.login') }}" class="btn btn-primary">Register Now</a>
                     <ul>
                         <li>
                             <a class="active" href="{{ route('homePage') }}">@lang('lang.home')</a>
