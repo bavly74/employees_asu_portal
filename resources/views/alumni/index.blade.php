@@ -29,7 +29,7 @@ Alumni Profiles
     {{-- Filter Form --}}
     <div class="row mb-4">
         <div class="col-md-12">
-            <form action="{{ route('alumni.index') }}" method="get" class="form-row">
+            <form action="{{ route('alumni.front.index') }}" method="get" class="form-row">
                 {{-- Graduation Year --}}
                 <div class="form-group col-md-3">
                     <label for="graduation_year">الاسم</label>
