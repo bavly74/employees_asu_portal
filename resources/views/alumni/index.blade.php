@@ -25,10 +25,7 @@ Alumni Profiles
         </div>
     </div>
 </div>
-<div class="container py-4" style="padding: 18px;
-    box-shadow: 1px 2px 7px 0px;
-    margin-top: 22px;
-    border-radius: 17px;">
+<div class="container py-4" style="padding: 18px;box-shadow: 1px 2px 7px 0px;margin-top: 22px;border-radius: 17px;">
     {{-- Filter Form --}}
     <div class="row mb-4">
         <div class="col-md-12">
