@@ -12,8 +12,8 @@ Alumni Profiles
         <div class="container">
             <div class="row">
                 <div class="col-md-12 text-center">
-                    <h1 class="page-title" style="margin: 80px 0 62px;">Profiles</h1>
-                    <a href="{{ Route('student.login') }}" class="btn btn-primary">Register Now</a>
+                    <h1 class="page-title" style="margin: 80px 0 15px;">Profiles</h1>
+                    <a href="{{ Route('student.login') }}" style="margin: 30px;padding: 16px;font-size: 20px;font-weight: bold;background: #384a9c;border: none;" class="btn btn-primary">Register Now</a>
                     <ul>
                         <li>
                             <a class="active" href="{{ route('homePage') }}">@lang('lang.home')</a>
@@ -25,7 +25,10 @@ Alumni Profiles
         </div>
     </div>
 </div>
-<div class="container py-4">
+<div class="container py-4" style="padding: 18px;
+    box-shadow: 1px 2px 7px 0px;
+    margin-top: 22px;
+    border-radius: 17px;">
     {{-- Filter Form --}}
     <div class="row mb-4">
         <div class="col-md-12">
