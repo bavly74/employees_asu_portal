@@ -33,6 +33,7 @@ class Student extends Model
     public function scopeListActiveProfiles($query, $filters)
     {
         return $query->where('is_profile_published', 1)
+            ->where('approved', 1)
             ->when($filters['faculty'] ?? null, function ($q, $faculty) {
                 $q->where('faculty_id', $faculty);
             })
