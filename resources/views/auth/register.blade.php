@@ -25,7 +25,9 @@
                             {{ session('success') }}
                         </div>
                     @endif
-            <div class="row">
+            <div class="row" style="box-shadow: 0px 1px 5px 1px;
+    padding: 15px;
+    border-radius: 12px;">
             
                             <form method="POST" action="{{ route('student.register') }}" enctype="multipart/form-data" >
                                 @csrf
