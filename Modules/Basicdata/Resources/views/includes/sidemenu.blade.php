@@ -37,6 +37,12 @@
                                 View Alumni Register Requests
                             </a>
                         </li>
+
+                        <li>
+                            <a href="{{ route('alumni.import') }}">
+                                Import Alumni Data
+                            </a>
+                        </li>
                     </ul>
                 </li>
                 @endcheckfor
