@@ -6,6 +6,8 @@ use App\Student;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Maatwebsite\Excel\Facades\Excel;
+use App\Imports\StudentsImport ;
 
 class AlumniController extends Controller
 {
@@ -26,6 +28,23 @@ class AlumniController extends Controller
         return redirect()->back()->with('success','student Approved') ;
     }
 
+    public function import() {
+        return view('basicdata::alumni.import-alumni-data') ;
+    }
+
+    public function importExcel(Request $request)
+    {
+        $request->validate([
+            'excel' => 'required|file|mimes:xlsx,xls',
+        ]);
+
+        try {
+            Excel::import(new StudentsImport, $request->file('excel'));
+            return back()->with('success', 'تم الاستيراد بنجاح!');
+        } catch (\Exception $e) {
+            return back()->with('error', $e->getMessage());
+        }
+    }
     /**
      * Show the form for creating a new resource.
      * @return Renderable

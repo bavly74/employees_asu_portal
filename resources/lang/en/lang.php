@@ -64,6 +64,24 @@ return [
     'Join Now'=>'Join Now' ,
     'Welcome to ASU alumni Portal'=> 'Welcome to ASU alumni Portal' ,
     'Login' => 'Login' ,
-    'My Profile'=>'My Profile'
+    'My Profile'=>'My Profile' ,
+    'Search Alumni'=>'Search Alumni' ,
+    'Services provided to Graduates'=>'Services provided to Graduates',
+    'Employment and career development services'=>'Employment and career development services' ,
+    'Consulting Services'=> 'Consulting Services' ,
+    'Association activity'=> 'Association activity',
+    'Organizing workshops for Graduates'=>'Organizing workshops for Graduates' ,
+    'Other Services'=>'Other Services',
+    'Name'=>'Name',
+    'Faculty'=>'Faculty' ,
+    'Graduation year'=>'Graduation Year' ,
+    'Current Job'=>'Current Job',
+    'Search'=>'Search' ,
+    'Reset' =>'Reset',
+    'Profile'=>'Profile' ,
+    'View Profile'=>'View Profile',
+    'No records'=>'No records',
+
+    'ASU Alumni Portal'=>'ASU Alumni Portal'
 
 ];

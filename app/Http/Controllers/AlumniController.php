@@ -17,4 +17,6 @@ class AlumniController extends Controller
         $data = Student::with('user','faculty','workingExperiences','Education')->findOrFail($id) ;
         return view('alumni.view-profile',compact('data')) ;
     }
+
+
 }

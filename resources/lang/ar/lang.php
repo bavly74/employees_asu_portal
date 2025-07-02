@@ -63,5 +63,22 @@ return [
     'Join Now'=>'انضم الأن' ,
     'Welcome to ASU alumni Portal'=> 'مرحبا بك في بوابة خريجي جامعة عين شمس' ,
     'Login' => 'تسجيل الدخول' ,
-    'My Profile'=>'الصفحة الشخصية'
+    'My Profile'=>'الصفحة الشخصية' ,
+    'Search Alumni'=>'البحث عن خريجي جامعة عين شمس' ,
+    'Services provided to Graduates'=>'الخدمات المقدمة للخريجين' ,
+    'Employment and career development services'=>'خدمات التوظيف والتطوير المهني' ,
+    'Consulting Services'=> 'خدمات إستشارية' ,
+    'Association activity'=> 'النشاط بالرابطة' ,
+    'Organizing workshops for Graduates'=>'تنظيم ورش عمل للخريجين',
+    'Other Services'=>'خدمات اخري' ,
+    'Name'=>'الاسم',
+    'Faculty'=>'الكلية' ,
+    'Graduation year'=>'سنة التخرج' ,
+    'Current Job'=>'الوظيفة الحالية',
+    'Search'=>'بحث' ,
+    'Reset' =>'اعادة تعيين',    
+    'Profile'=>'الصفحة الشخصية' ,
+    'View Profile'=>'عرض الصفحة الشخصية',
+    'No records'=>'لا يوجد نتائج',
+    'ASU Alumni Portal'=>'بوابة خريجي جامعة عين شمس'
 ];
