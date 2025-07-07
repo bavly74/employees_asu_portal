@@ -77,6 +77,8 @@
 
                             <td class="text-center">
                                 <a href="{{ route('alumni.approve',['id'=>$row->id]) }}" class="btn btn-primary">Approve </a>
+                                <a href="{{ route('alumni.approve',['id'=>$row->id]) }}" class="ml-4 btn btn-danger">Reject </a>
+
                             </td>
                         </tr>
                         @endforeach

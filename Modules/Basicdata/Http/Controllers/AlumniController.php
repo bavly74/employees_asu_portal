@@ -8,6 +8,8 @@ use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Maatwebsite\Excel\Facades\Excel;
 use App\Imports\StudentsImport ;
+use App\Mail\AlumniMail;
+use Illuminate\Support\Facades\Mail;
 
 class AlumniController extends Controller
 {
@@ -22,9 +24,11 @@ class AlumniController extends Controller
     }
 
     public function approve($id)  {
-        Student::findOrFail($id)->update([
+        $data = Student::with('user','faculty')->findOrFail($id);
+        $data->update([
             'approved'=> 1
         ]);
+        Mail::to($data->user->email)->send(new AlumniMail('your account has been approved' , $data)) ;
         return redirect()->back()->with('success','student Approved') ;
     }
 
