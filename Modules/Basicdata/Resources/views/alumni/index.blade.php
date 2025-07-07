@@ -83,7 +83,16 @@
                             </button>
                             </td>
                         </tr>
-                            <!-- Modal -->
+
+
+
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+                        <!-- Modal -->
                         <div class="modal fade" id="rejectModal" tabindex="-1" role="dialog" aria-labelledby="rejectModalLabel" aria-hidden="true">
                             <div class="modal-dialog" role="document">
                                 <form method="POST" action="{{ route('alumni.reject',['id'=>$row->id]) }}">
@@ -113,13 +122,6 @@
                                 </form>
                             </div>
                         </div>
-                        @endforeach
-                    </tbody>
-                </table>
-            </div>
-        </div>
-    </div>
-
 
 </div>
 @endsection
