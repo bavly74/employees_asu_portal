@@ -24,7 +24,6 @@ class UpdateStudentProfileRequest extends FormRequest
             'organization' => ['nullable', 'string'] ,
             'grade'=>['nullable' ,'string'] ,
             'field'=>['nullable' ,'string'] ,
-            'national_id_pic' => ['required','file', 'mimes:jpg,jpeg,png'] ,
             'profile_pic' => ['file', 'mimes:jpg,jpeg,png'] ,
             'cv'=> ['file', 'mimes:pdf,jpg,jpeg,png'] ,
 

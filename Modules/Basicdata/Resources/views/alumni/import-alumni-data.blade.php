@@ -50,7 +50,7 @@
                             </legend>
                             <div class="row">
                                 <div class="form-group">
-                                    <label>Excel File</label>
+                                    <label>Excel File</label><a href="{{ asset('Alumni Template.xlsx') }}" download class="btn btn-outline-primary"><i class="fas fa-file-excel"></i> تحميل قالب Excel</a>
                                     <input type="file" name="excel" class="dropify" accept=".xlsx">
                                 </div>
 

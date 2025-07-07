@@ -35,7 +35,7 @@ class AlumniController extends Controller
     public function reject(Request $request, $id)  {
         $data = Student::with('user','faculty')->findOrFail($id);
         $data->update([
-            'approved'=> 0 ,
+            'approved'=> 2 ,
             'rejection_message' => $request->message
         ]);
         Mail::to($data->user->email)->send(new AlumniMail($request->message , $data)) ;
@@ -59,10 +59,31 @@ class AlumniController extends Controller
             return back()->with('error', $e->getMessage());
         }
     }
+
+    public function showInfo($id)
+    {
+        $student = Student::with('user','faculty')->findOrFail($id);
+        return view('basicdata::alumni.show',['student'=>$student]);
+    }
+
     /**
      * Show the form for creating a new resource.
      * @return Renderable
      */
+
+    public function viewAll()
+    {
+        $data = Student::with('user','faculty')->get() ;
+        return view('basicdata::alumni.viewAll',compact('data'));
+    }
+
+    public function viewRejectedRequests()
+    {
+        $data = Student::with('user','faculty')->whereApproved(2)->get() ;
+        return view('basicdata::alumni.viewRejectedRequests',compact('data'));
+    }
+    
+
     public function create()
     {
         return view('basicdata::create');
@@ -83,10 +104,7 @@ class AlumniController extends Controller
      * @param int $id
      * @return Renderable
      */
-    public function show($id)
-    {
-        return view('basicdata::show');
-    }
+
 
     /**
      * Show the form for editing the specified resource.

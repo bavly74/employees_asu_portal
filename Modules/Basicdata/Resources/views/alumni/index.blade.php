@@ -50,7 +50,7 @@
                             <th class="text-center">Name</th>
                             <th class="text-center">Email</th>
                             <th class="text-center">Faculty</th>
-                            <th class="text-center">National ID Image</th>
+                            <th class="text-center">Show</th>
                             <th class="text-center">Actions</th>
                         </tr>
                     </thead>
@@ -72,7 +72,8 @@
                             </td>
 
                             <td class="text-center">
-                                <a href="{{ asset('storage/'.$row->national_id_pic) }}" target="_blank" class="btn btn-primary">View </a>
+                                
+                                <a href="{{ route('alumni.showInfo',['id'=>$row->id]) }}" class="btn btn-primary">View </a>
                             </td>
 
                             <td class="text-center">
@@ -82,42 +83,43 @@
                             </button>
                             </td>
                         </tr>
+                            <!-- Modal -->
+                        <div class="modal fade" id="rejectModal" tabindex="-1" role="dialog" aria-labelledby="rejectModalLabel" aria-hidden="true">
+                            <div class="modal-dialog" role="document">
+                                <form method="POST" action="{{ route('alumni.reject',['id'=>$row->id]) }}">
+                                    @csrf
+                                    <input type="hidden" name="id" id="student-id">
+                                    
+                                    <div class="modal-content">
+                                    <div class="modal-header">
+                                        <h5 class="modal-title" id="rejectModalLabel">Reject Student</h5>
+                                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                        <span aria-hidden="true">&times;</span>
+                                        </button>
+                                    </div>
+
+                                    <div class="modal-body">
+                                        <div class="form-group">
+                                            <label for="message">Rejection Message:</label>
+                                            <textarea name="message" class="form-control" required></textarea>
+                                        </div>
+                                    </div>
+
+                                    <div class="modal-footer">
+                                        <button type="submit" class="btn btn-danger">Reject</button>
+                                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                                    </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
                         @endforeach
                     </tbody>
                 </table>
             </div>
         </div>
     </div>
-    <!-- Modal -->
-    <div class="modal fade" id="rejectModal" tabindex="-1" role="dialog" aria-labelledby="rejectModalLabel" aria-hidden="true">
-        <div class="modal-dialog" role="document">
-            <form method="POST" action="{{ route('alumni.reject',['id'=>$row->id]) }}">
-                @csrf
-                <input type="hidden" name="id" id="student-id">
-                
-                <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="rejectModalLabel">Reject Student</h5>
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">&times;</span>
-                    </button>
-                </div>
 
-                <div class="modal-body">
-                    <div class="form-group">
-                        <label for="message">Rejection Message:</label>
-                        <textarea name="message" class="form-control" required></textarea>
-                    </div>
-                </div>
-
-                <div class="modal-footer">
-                    <button type="submit" class="btn btn-danger">Reject</button>
-                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
-                </div>
-                </div>
-            </form>
-        </div>
-    </div>
 
 </div>
 @endsection

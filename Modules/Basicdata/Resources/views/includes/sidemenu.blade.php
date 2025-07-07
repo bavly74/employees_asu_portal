@@ -31,10 +31,21 @@
                         </div>
                     </a>
                     <ul class="sub-menu">
+                        <li>
+                            <a href="{{ route('alumni.viewAll') }}">
+                                View All
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="{{ route('alumni.viewRejectedRequests') }}">
+                                View Alumni Rejected Requests
+                            </a>
+                        </li>
 
                         <li>
                             <a href="{{ route('alumni.index') }}">
-                                View Alumni Register Requests
+                                View Alumni Pending Requests
                             </a>
                         </li>
 
@@ -43,6 +54,7 @@
                                 Import Alumni Data
                             </a>
                         </li>
+
                     </ul>
                 </li>
                 @endcheckfor

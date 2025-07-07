@@ -328,10 +328,15 @@ Route::group(['prefix' => 'dashboard', 'middleware' => ['auth', 'permission']], 
             // alumni CRUD
             Route::group(['has' => ['root', 'alumni_view']], function () {
                 Route::get('/', 'AlumniController@index')->name('alumni.index');
+                Route::get('viewRejectedRequests', 'AlumniController@viewRejectedRequests')->name('alumni.viewRejectedRequests');
+                Route::get('viewAll', 'AlumniController@viewAll')->name('alumni.viewAll');
                 Route::get('approve/{id}', 'AlumniController@approve')->name('alumni.approve');
                 Route::post('reject/{id}', 'AlumniController@reject')->name('alumni.reject');
                 Route::get('import', 'AlumniController@import')->name('alumni.import');
                 Route::post('import', 'AlumniController@importExcel')->name('alumni.import');
+                Route::get('showInfo/{id}', 'AlumniController@showInfo')->name('alumni.showInfo');
+
+                
             });
         });
 

@@ -9,14 +9,6 @@ class StudentService {
  use UploadStudentImageTrait ;
  public function updateStudent(Student $student , $request , $data)  {
 
-        if ($request->file('national_id_pic')) {
-            $national_id_path = $this->uploadStudentImage(
-                $request->file('national_id_pic'),
-                $request->national_id,
-                'national_id'
-            );
-        }
-
 
         if ($request->file('profile_pic')) {
             $profile_pic_path = $this->uploadStudentImage(

@@ -159,12 +159,6 @@
                             </div>
 
                             <div class="row">
-                                <div class="form-group col-4">
-                                    <label>National ID Image</label>
-                                    <input type="file" name="national_id_pic" class="dropify" accept=".png,.jpeg,.jpg"><br>
-                                    @if(isset($student->national_id_pic))<img src="{{ asset('storage/'.$student->national_id_pic) }}" style="width:100%;height:200px">@endif
-                                    <x-has-error error="national_id_pic" />
-                                </div>
 
                                 <div class="form-group col-4">
                                     <label>Profile Image</label>
