@@ -38,16 +38,18 @@
                         </li>
 
                         <li>
+                            <a href="{{ route('alumni.index') }}">
+                                View Alumni Pending Requests
+                            </a>
+                        </li>
+                        
+                        <li>
                             <a href="{{ route('alumni.viewRejectedRequests') }}">
                                 View Alumni Rejected Requests
                             </a>
                         </li>
 
-                        <li>
-                            <a href="{{ route('alumni.index') }}">
-                                View Alumni Pending Requests
-                            </a>
-                        </li>
+
 
                         <li>
                             <a href="{{ route('alumni.import') }}">

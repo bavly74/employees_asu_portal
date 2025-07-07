@@ -65,6 +65,9 @@
                         <li class="list-group-item"><strong>Graduation Year: </strong> {{ $student->graduation_year }}</li>
                         <li class="list-group-item"><strong>Current Job: </strong> {{ $student->current_job }}</li>
                         <li class="list-group-item"><strong>Organization: </strong> {{ $student->organization }}</li>
+
+                        <li class="list-group-item"><strong>Published: </strong> {{ $student->is_profile_published==1?'Yes':'No' }}</li>
+
                     </ul>
 
                     <div class="mt-4">
