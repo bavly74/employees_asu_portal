@@ -34,7 +34,7 @@ class AlumniMail extends Mailable
     public function build()
     {
         return $this->view('basicdata::alumni.mail',[
-            'message'=>$this->mailMessage ,
+            'messageMail'=>$this->mailMessage ,
             'data'=>$this->data
         ]);
     }

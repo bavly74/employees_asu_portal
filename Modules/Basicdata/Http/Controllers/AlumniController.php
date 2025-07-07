@@ -32,6 +32,16 @@ class AlumniController extends Controller
         return redirect()->back()->with('success','student Approved') ;
     }
 
+    public function reject(Request $request, $id)  {
+        $data = Student::with('user','faculty')->findOrFail($id);
+        $data->update([
+            'approved'=> 0 ,
+            'rejection_message' => $request->message
+        ]);
+        Mail::to($data->user->email)->send(new AlumniMail($request->message , $data)) ;
+        return redirect()->back()->with('success','student rejected') ;
+    }
+
     public function import() {
         return view('basicdata::alumni.import-alumni-data') ;
     }

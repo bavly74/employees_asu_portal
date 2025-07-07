@@ -329,6 +329,7 @@ Route::group(['prefix' => 'dashboard', 'middleware' => ['auth', 'permission']], 
             Route::group(['has' => ['root', 'alumni_view']], function () {
                 Route::get('/', 'AlumniController@index')->name('alumni.index');
                 Route::get('approve/{id}', 'AlumniController@approve')->name('alumni.approve');
+                Route::post('reject/{id}', 'AlumniController@reject')->name('alumni.reject');
                 Route::get('import', 'AlumniController@import')->name('alumni.import');
                 Route::post('import', 'AlumniController@importExcel')->name('alumni.import');
             });

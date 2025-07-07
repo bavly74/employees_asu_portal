@@ -77,8 +77,9 @@
 
                             <td class="text-center">
                                 <a href="{{ route('alumni.approve',['id'=>$row->id]) }}" class="btn btn-primary">Approve </a>
-                                <a href="{{ route('alumni.approve',['id'=>$row->id]) }}" class="ml-4 btn btn-danger">Reject </a>
-
+                            <button type="button" class="btn btn-danger ml-4" data-toggle="modal" data-target="#rejectModal" data-id="{{ $row->id }}">
+                                Reject
+                            </button>
                             </td>
                         </tr>
                         @endforeach
@@ -87,5 +88,46 @@
             </div>
         </div>
     </div>
+    <!-- Modal -->
+    <div class="modal fade" id="rejectModal" tabindex="-1" role="dialog" aria-labelledby="rejectModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <form method="POST" action="{{ route('alumni.reject',['id'=>$row->id]) }}">
+                @csrf
+                <input type="hidden" name="id" id="student-id">
+                
+                <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="rejectModalLabel">Reject Student</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="message">Rejection Message:</label>
+                        <textarea name="message" class="form-control" required></textarea>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-danger">Reject</button>
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
 </div>
+@endsection
+
+@section('js')
+<script>
+    $('#rejectModal').on('show.bs.modal', function (event) {
+        var button = $(event.relatedTarget);
+        var studentId = button.data('id');
+        $(this).find('#student-id').val(studentId);
+    });
+</script>
 @endsection
