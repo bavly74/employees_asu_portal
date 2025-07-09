@@ -28,7 +28,7 @@ class AlumniController extends Controller
         $data->update([
             'approved'=> 1
         ]);
-        Mail::to($data->user->email)->send(new AlumniMail('your account has been approved' , $data)) ;
+        Mail::to($data->user->email)->send(new AlumniMail($data)) ;
         return redirect()->back()->with('success','student Approved') ;
     }
 
@@ -38,7 +38,7 @@ class AlumniController extends Controller
             'approved'=> 2 ,
             'rejection_message' => $request->message
         ]);
-        Mail::to($data->user->email)->send(new AlumniMail($request->message , $data)) ;
+        Mail::to($data->user->email)->send(new AlumniMail($data)) ;
         return redirect()->back()->with('success','student rejected') ;
     }
 

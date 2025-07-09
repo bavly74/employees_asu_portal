@@ -16,12 +16,12 @@ class AlumniMail extends Mailable
      *
      * @return void
      */
-    protected $mailMessage ;
+
     protected $data ;
 
-    public function __construct($mailMessage , $data)
+    public function __construct($data)
     {
-        $this->mailMessage = $mailMessage ;
+
         $this->data = $data ;
    
     }
@@ -34,7 +34,7 @@ class AlumniMail extends Mailable
     public function build()
     {
         return $this->view('basicdata::alumni.mail',[
-            'messageMail'=>$this->mailMessage ,
+
             'data'=>$this->data
         ]);
     }
