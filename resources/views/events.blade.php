@@ -46,10 +46,6 @@
                                         <i class="fa fa-calendar"></i>
                                         <span>{{ $event->created_at }}</span>
                                     </div>
-                                    <div class="event-location d-block">
-                                        <i class="fas fa-map-marker-alt"></i>
-                                        <span>{{ $event->{localized('location')} }}</span>
-                                    </div>
                                 </div>
                                 <h3 class="event-title"><a
                                         href="{{ route('event' , ['id' => $event->id ,'slug' => $event->{localized('slug')}]) }}">

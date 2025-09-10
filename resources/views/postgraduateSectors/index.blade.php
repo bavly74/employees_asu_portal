@@ -6,7 +6,8 @@
 @endsection
 @section('title' , __('lang.postgraduateAffairs'))
 @section('content')
-<div class="rs-breadcrumbs bg7 breadcrumbs-overlay" style="background-image: url({{ asset('/pic/internal_bg.jpg') }})">
+<div class="rs-breadcrumbs bg7 breadcrumbs-overlay"
+    style="background-image: url({{ asset('/storage' . app('settings')->pstd_banner) }})">
     <div class="breadcrumbs-inner">
         <div class="container">
             <div class="row">
@@ -108,7 +109,7 @@
                                 <small style="font-size: 12px;">{{ $leader->{localized('position')} }}</small>
                             </h4>
                             <p>
-                                {{ $leader->{localized('body')} }}
+                                {!! $leader->{localized('body')} !!}
                             </p>
                         </div>
                     </div>

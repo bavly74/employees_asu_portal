@@ -3,10 +3,9 @@
 namespace Modules\Basicdata\Http\Controllers;
 
 use App\statistics;
+use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
-use Illuminate\Support\Facades\Storage;
-use Illuminate\Contracts\Support\Renderable;
 
 class StatsController extends Controller
 {
@@ -34,26 +33,26 @@ class StatsController extends Controller
      */
     public function store(Request $request)
     {
-        $data = $request->validate([
-            'units' => 'nullable|numeric',
-            'members' => 'nullable|numeric',
-            'image' => 'nullable|image|max:5000|dimensions:max_width=1920,max_height=1080',
-            'events' => 'nullable|numeric',
-            'training' => 'nullable|numeric',
+        $request->validate([
+            'students_count' => 'nullable|numeric',
+            'postgraduate_count' => 'nullable|numeric',
+            'international_count' => 'nullable|numeric',
+            'employees_count' => 'nullable|numeric',
             'centers_count' => 'nullable|numeric',
             'staff_count' => 'nullable|numeric',
         ]);
 
-        if ($request->has('image')) {
-            $stat = $this->stat->first();
+        $this->stat->find(1)->update([
+            'students_count' => $request->get('students_count'),
+            'postgraduate_count' => $request->get('postgraduate_count'),
+            'international_count' => $request->get('international_count'),
+            'employees_count' => $request->get('employees_count'),
+            'centers_count' => $request->get('centers_count'),
+            'staff_count' => $request->get('staff_count'),
+        ]);
 
-            $data['image'] = image_upload($request->file('image'), 'statistics');
+        return redirect()->route('stats.index')->with('success', 'Data has been added successfully');
 
-            Storage::delete('/public' . $stat->image);
-        }
-
-        $this->stat->find(1)->update($data);
-
-        return redirect()->route('stats.index')->with('success', 'Data has been Updated successfully');
     }
+
 }

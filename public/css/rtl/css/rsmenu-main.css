@@ -245,21 +245,14 @@ Haitham
 } */
 
 .home2 .rs-menu > ul > li:first-child > a {
-    padding-left: 45px;
+  padding-left: 40px;
 }
-
-.home2 .rs-menu > ul > li:first-child {
-    padding-right: 45px;
-}
-
 .home2 .rs-menu > ul > li {
-    padding-right: 45px;
+  padding-right: 40px;
 }
-
 .home2 .rs-menu > ul > li > a {
-	padding: 0px;
+  padding: 0px;
 }
-
 
 /* Sub-menus - font size and text alignment*/
 .rs-menu ul ul a {

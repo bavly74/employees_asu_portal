@@ -29,10 +29,7 @@
 <div class="rs-history sec-spacer">
     <div class="container">
         <div class="row">
-            <div class="col-lg-6 col-md-12 rs-vertical-bottom mobile-mb-50">
-                <img src="{{ asset('/storage' .$announcement->image) }}" alt="History Image" class="w-full h-full">
-            </div>
-            <div class="col-lg-6 col-md-12">
+            <div class="col-lg-12 col-md-12">
                 <div class="abt-title">
                     <h2>{{ $announcement->{localized('title')} }}</h2>
                 </div>

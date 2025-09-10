@@ -21,6 +21,9 @@ class CreateSettingsTable extends Migration
             $table->string('email');
             $table->string('phone');
             $table->string('logo');
+            $table->string('std_banner')->default('/uploads/default/internal_bg.jpg');
+            $table->string('pstd_banner')->default('/uploads/default/internal_bg.jpg');
+            $table->string('ce_banner')->default('/uploads/default/internal_bg.jpg');
             $table->timestamps();
         });
     }

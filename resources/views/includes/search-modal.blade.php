@@ -5,9 +5,10 @@
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
             <div class="search-block clearfix">
-                <form>
+                <form method="GET" action="{{ route('search') }}" dir="{{ lang() == 'en' ? 'ltr' : 'rtl' }}">
                     <div class="form-group">
-                        <input class="form-control" placeholder="eg: Computer Technology" type="text">
+                        <input class="form-control" value="{{ request('query') ?? '' }}" name="query" required
+                            placeholder="eg: Computer Technology" type="text">
                     </div>
                 </form>
             </div>

@@ -42,4 +42,11 @@ class announcement extends Model
 
         return $this->findORFail($id);
     }
+
+    public function searchResult($lang, $term)
+    {
+        return $this->query()
+            ->select(DB::raw("title_en , title_ar , id , 'announcement' AS type , created_at"))
+            ->where('title_' . lang(), 'like', '%' . $term . '%');
+    }
 }

@@ -1,51 +1,66 @@
-<div class="rs-counter rs-counter-style2 pt-100 pb-70 bg3 mb-50"
-    style="background-image: url({{ str_contains($stats->image  , 'pic') ? asset($stats->image) : asset('/storage/' . $stats->image) }})">
+<div class="rs-counter pt-100 mt-70 pb-70 bg3">
     <div class="container">
+        <div class="sec-title white-text mb-50 text-center">
+            <h2 class="uppercase">@lang('lang.stats')</h2>
+        </div>
         <div class="row">
-            @if($stats->units)
-			
-			
-            <div class="col-lg-3 col-md-6">
+            @if($stats->students_count)
+            <div class="col-lg-4 col-md-6">
                 <div class="rs-counter-list h-auto lg:h-44">
-                    <div class="count-icon">
-                        <i class="fa fa-sitemap"></i>
-                    </div>					
-                    <h2 class="counter-number plus">{{ $stats->units }}</h2>					
-                    <h4 class="counter-desc">@lang('lang.units')</h4>
-                </div>
-            </div>
-			
-            @endif
-            @if($stats->members)
-            <div class="col-lg-3 col-md-6">
-                <div class="rs-counter-list">
-                    <div class="count-icon">
-                        <i class="fa fa-users"></i>
-                    </div>
-                    <h2 class="counter-number plus">{{ $stats->members }}</h2>
-                    <h4 class="counter-desc">@lang('lang.members')</h4>
+                    <h2 class="counter-number plus">{{ $stats->students_count }}</h2>
+                    <h6 class="counter-desc uppercase">
+                        @lang('lang.students_count')
+                    </h6>
                 </div>
             </div>
             @endif
-            @if($stats->training)
-            <div class="col-lg-3 col-md-6">
-                <div class="rs-counter-list">
-                    <div class="count-icon">
-                        <i class="fa fa-clipboard"></i>
-                    </div>
-                    <h2 class="counter-number plus">{{ $stats->training }}</h2>
-                    <h4 class="counter-desc">@lang('lang.training')</h4>
+            @if($stats->postgraduate_count)
+            <div class="col-lg-4 col-md-6">
+                <div class="rs-counter-list h-auto lg:h-44">
+                    <h2 class="counter-number plus">{{ $stats->postgraduate_count }}</h2>
+                    <h6 class="counter-desc uppercase">
+                        @lang('lang.postgraduate_count')
+                    </h6>
                 </div>
             </div>
             @endif
-            @if($stats->events)
-            <div class="col-lg-3 col-md-6">
-                <div class="rs-counter-list">
-                    <div class="count-icon">
-                        <i class="fa fa-calendar-check-o"></i>
-                    </div>
-                    <h2 class="counter-number plus">{{ $stats->events }}</h2>
-                    <h4 class="counter-desc">@lang('lang.events')</h4>
+            @if($stats->international_count)
+            <div class="col-lg-4 col-md-6">
+                <div class="rs-counter-list h-auto lg:h-44">
+                    <h2 class="counter-number plus">{{ $stats->international_count }}</h2>
+                    <h6 class="counter-desc uppercase">
+                        @lang('lang.international_stu_count')
+                    </h6>
+                </div>
+            </div>
+            @endif
+            @if($stats->employees_count)
+            <div class="col-lg-4 col-md-6">
+                <div class="rs-counter-list h-auto lg:h-44">
+                    <h2 class="counter-number plus">{{ $stats->employees_count }}</h2>
+                    <h6 class="counter-desc uppercase">
+                        @lang('lang.employees_count')
+                    </h6>
+                </div>
+            </div>
+            @endif
+            @if($stats->centers_count)
+            <div class="col-lg-4 col-md-6">
+                <div class="rs-counter-list h-auto lg:h-44">
+                    <h2 class="counter-number plus">{{ $stats->centers_count }}</h2>
+                    <h6 class="counter-desc uppercase">
+                        @lang('lang.centers&units')
+                    </h6>
+                </div>
+            </div>
+            @endif
+            @if($stats->staff_count)
+            <div class="col-lg-4 col-md-6">
+                <div class="rs-counter-list h-auto lg:h-44">
+                    <h2 class="counter-number plus">{{ $stats->staff_count }}</h2>
+                    <h6 class="counter-desc uppercase">
+                        @lang('lang.staff_count')
+                    </h6>
                 </div>
             </div>
             @endif

@@ -18,49 +18,6 @@
                         </div>
                     </a>
                 </li>
-                @checkfor(['root' , 'alumni_view'])
-                <li>
-                    <a href="javascript:void(0)">
-                        <div class="item-content">
-                            <div class="item-media">
-                                <i class="fa fa-file" aria-hidden="true"></i>
-                            </div>
-                            <div class="item-inner" style="padding-left: 9px;">
-                                <span class="title"> Alumni </span><i class="icon-arrow"></i>
-                            </div>
-                        </div>
-                    </a>
-                    <ul class="sub-menu">
-                        <li>
-                            <a href="{{ route('alumni.viewAll') }}">
-                                View All
-                            </a>
-                        </li>
-
-                        <li>
-                            <a href="{{ route('alumni.index') }}">
-                                View Alumni Pending Requests
-                            </a>
-                        </li>
-                        
-                        <li>
-                            <a href="{{ route('alumni.viewRejectedRequests') }}">
-                                View Alumni Rejected Requests
-                            </a>
-                        </li>
-
-
-
-                        <li>
-                            <a href="{{ route('alumni.import') }}">
-                                Import Alumni Data
-                            </a>
-                        </li>
-
-                    </ul>
-                </li>
-                @endcheckfor
-
                 @checkfor(['root' , 'slider_view'])
                 <li>
                     <a href="javascript:void(0)">
@@ -217,27 +174,6 @@
                         <li>
                             <a href="{{ route('gallery.create') }}">
                                 View Gallery
-                            </a>
-                        </li>
-                    </ul>
-                </li>
-                @endcheckfor
-                @checkfor(['root' , 'achievements_view'])
-                <li>
-                    <a href="javascript:void(0)">
-                        <div class="item-content">
-                            <div class="item-media">
-                                <i class="fa fa-photo" aria-hidden="true"></i>
-                            </div>
-                            <div class="item-inner" style="padding-left: 9px;">
-                                <span class="title"> Achievements </span><i class="icon-arrow"></i>
-                            </div>
-                        </div>
-                    </a>
-                    <ul class="sub-menu">
-                        <li>
-                            <a href="{{ route('achievements.create') }}">
-                                View Achievements
                             </a>
                         </li>
                     </ul>
@@ -468,30 +404,6 @@
                     </ul>
                 </li>
                 @endcheckfor
-                @checkfor(['root' , 'units_view'])
-                <li>
-                    <a href="javascript:void(0)">
-                        <div class="item-content">
-                            <div class="item-media">
-                                <i class="fa fa-cubes" aria-hidden="true"></i>
-                            </div>
-                            <div class="item-inner" style="padding-left: 9px;">
-                                <span class="title">Units <i class="icon-arrow"></i></span>
-                            </div>
-                        </div>
-                    </a>
-                    <ul class="sub-menu">
-                        <li>
-                            <a href="{{ route('units.index') }}">
-                                View
-                            </a>
-                            <a href="{{ route('units.create') }}">
-                                Add
-                            </a>
-                        </li>
-                    </ul>
-                </li>
-                @endcheckfor
                 @checkfor(['root' , 'leaders_view'])
                 <li>
                     <a href="javascript:void(0)">
@@ -500,17 +412,14 @@
                                 <i class="fa fa-cubes" aria-hidden="true"></i>
                             </div>
                             <div class="item-inner" style="padding-left: 9px;">
-                                <span class="title">ESA Team <i class="icon-arrow"></i></span>
+                                <span class="title">Leaders Speech <i class="icon-arrow"></i></span>
                             </div>
                         </div>
                     </a>
                     <ul class="sub-menu">
                         <li>
-                            <a href="{{ route('testmonial.index') }}">
+                            <a href="{{ route('testmonial.index' , ['type' => 'main']) }}">
                                 View
-                            </a>
-                            <a href="{{ route('testmonial.create') }}">
-                                Add
                             </a>
                         </li>
                     </ul>
@@ -583,6 +492,43 @@
                         </li>
                     </ul>
                 </li>
+                @endcheckfor
+
+                @checkfor(['root', 'task_view'])
+                <li>
+                        <a href="javascript:void(0)">
+                            <div class="item-content">
+                                <div class="item-media">
+                                    <i class="fa fa-file" aria-hidden="true"></i>
+                                </div>
+                                <div class="item-inner" style="padding-left: 9px;">
+                                    <span class="title"> Forms </span><i class="icon-arrow"></i>
+                                </div>
+                            </div>
+                        </a>
+                        <ul class="sub-menu">
+                                <!-- <li>
+                                    <a href="{{ route('task.create') }}">
+                                        Add new Data
+                                    </a>
+                                </li> -->
+                                <li>
+                                    <a href="{{ route('task.index') }}">
+                                        Show All Data
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="{{ route('task.index2') }}">
+                                        Show Approved Data
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="{{ route('task.index3') }}">
+                                        Show Resfused Data
+                                    </a>
+                                </li>
+                            </ul>
+                        </li>
                 @endcheckfor
             </ul>
         </nav>

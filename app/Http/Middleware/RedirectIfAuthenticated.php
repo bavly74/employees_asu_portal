@@ -18,11 +18,7 @@ class RedirectIfAuthenticated
      */
     public function handle($request, Closure $next, $guard = null)
     {
-         if (Auth::guard($guard)->check()) {
-            if(Auth::user()->role==2){
-                
-                return redirect(RouteServiceProvider::STUDENT);
-            }
+        if (Auth::guard($guard)->check()) {
             return redirect(RouteServiceProvider::HOME);
         }
 

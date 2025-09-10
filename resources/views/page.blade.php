@@ -6,6 +6,7 @@
 @section('tags'){{ $page->{localized('tags')} }}@endsection
 @section('css')
 <link rel="stylesheet" href="{{ asset(mix('/css/custom.css')) }}">
+<link rel="stylesheet" href="{{ asset(mix('/css/app.css')) }}">
 @endsection
 @section('content')
 <div class="rs-breadcrumbs bg7 breadcrumbs-overlay"

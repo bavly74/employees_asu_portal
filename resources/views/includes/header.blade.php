@@ -20,39 +20,31 @@
                         <div class="toolbar-share-icon">
                             <ul>
                                 @foreach (app('social') as $row)
-                                    @if ($row->social_platform == 1)
-                                        <li><a href="{{ $row->{localized('link')} }}"><i class="fa fa-facebook"></i></a>
-                                        </li>
-                                    @elseif($row->social_platform == 2)
-                                        <li><a class="ar:mr-1" href="{{ $row->{localized('link')} }}"><i
-                                                    class="fa fa-instagram"></i></a></li>
-                                    @elseif($row->social_platform == 3)
-                                        <li><a href="{{ $row->{localized('link')} }}"><i class="fa fa-youtube"></i></a>
-                                        </li>
-                                    @elseif($row->social_platform == 4)
-                                        <li><a href="{{ $row->{localized('link')} }}"><i class="fa fa-twitter"></i></a>
-                                        </li>
-                                    @elseif($row->social_platform == 5)
-                                        <li><a href="{{ $row->{localized('link')} }}"><i class="fa fa-linkedin"></i></a>
-                                        </li>
-                                    @else
-                                        <li><a href="{{ $row->{localized('link')} }}"><i
-                                                    class="fab fa-telegram"></i></a></li>
-                                    @endif
+                                @if($row->social_platform == 1)
+                                <li><a href="{{ $row->{localized('link')} }}"><i class="fa fa-facebook"></i></a></li>
+                                @elseif($row->social_platform == 2)
+                                <li><a class="ar:mr-1" href="{{ $row->{localized('link')} }}"><i
+                                            class="fa fa-instagram"></i></a></li>
+                                @elseif($row->social_platform == 3)
+                                <li><a href="{{ $row->{localized('link')} }}"><i class="fa fa-youtube"></i></a></li>
+                                @elseif($row->social_platform == 4)
+                                <li><a href="{{ $row->{localized('link')} }}"><i class="fa fa-twitter"></i></a></li>
+                                @elseif($row->social_platform == 5)
+                                <li><a href="{{ $row->{localized('link')} }}"><i class="fa fa-linkedin"></i></a></li>
+                                @else
+                                <li><a href="{{ $row->{localized('link')} }}"><i class="fab fa-telegram"></i></a></li>
+                                @endif
                                 @endforeach
-                                @if (count(config('supported.langs')) > 1)
-                                    <li>
-
+                                @if(count(config('supported.langs')) > 1)
+                                <li>
                                     @if(App::getLocale() == 'en')
                                     <a id="language-url" title="ar"
-                                        href="{{ LaravelLocalization::getLocalizedURL('ar') }}">عربي</a>
-
-
+                                        href="{{ replace_locale_proxy(url()->full()) }}">عربي</a>
                                     @else
                                     <a id="language-url" title="en"
-                                        href="{{ LaravelLocalization::getLocalizedURL('en') }}">English</a>
+                                        href="{{ replace_locale_proxy(url()->full()) }}">English</a>
                                     @endif
-                                    </li>
+                                </li>
                                 @endif
                             </ul>
                         </div>
@@ -67,132 +59,28 @@
     <header id="rs-header" class="rs-header">
         <!-- Header Top Start -->
         <div class="rs-header-top">
-
-            <div class="container-fluid">
-
-                <div class="row" style="justify-content: center;">
-                    <div class="col-lg-1 col-md-12 align-self-center ar:text-right">
-
-                        <div class="logo-area" style="width: 88px;">
-                            @if (App::getLocale() == 'ar')
-                                <span class="font-bold ar:pr-4">
-                                    {{ app('settings')->{localized('name')} }}
-                                </span>
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-4 col-md-12 align-self-center ar:text-right">
+                        <div class="logo-area">
+                            @if(App::getLocale() == 'ar')
+                            <span class="font-bold ar:pr-4 text-lg">
+                                {{ app('settings')->{localized('name')} }}
+                            </span>
                             @endif
                             <a href="{{ route('homePage') }}">
                                 <img src="{{ asset('/storage/' . app('settings')->logo) }}" alt="logo"
-                                    class="inline-block" style="width: 90px;height: 90px;"></a>
-                            @if (App::getLocale() == 'en')
-                                <span class="font-bold en:pl-4">
-                                    {{ app('settings')->{localized('name')} }}
-                                </span>
+                                    class="inline-block" style="width:90px;height:90px"></a>
+                            @if(App::getLocale() == 'en')
+                            <span class="font-bold en:pl-4">
+                                {{ app('settings')->{localized('name')} }}
+                            </span>
                             @endif
-
                         </div>
-
-
-
-
-
                     </div>
-
-                    <div class="col-lg-7 col-md-12 align-self-center ar:text-right">
-
-                        {{-- <div class="main-menu">
-                            <div class="row">
-                                <div class="col-sm-12"> --}}
-                        <a class="rs-menu-toggle rs-menu-toggle-close"><i class="fa fa-bars"></i>
-                            @lang('lang.menu')
-                        </a>
-                        <nav class="rs-menu rs-menu-close" style="height: 0px;">
-                            <ul class="nav-menu">
-                                @foreach ($menu as $row)
-                                    @if ($row->getChildrenItems->count() == 0)
-                                        <li>
-                                            <a  href="{{ $row->{localized('link')} }}"
-                                                target="{{ $row->link_target }}">{{ $row->{localized('title')} }}</a>
-
-                                        </li>
-                                    @elseif($row->getChildrenItems->count() > 0 && $row->getChildrenItems->count() <= 7)
-                                        <li class="menu-item-has-children">
-                                            <a  href="{{ $row->{localized('link')} }}"
-                                                target="{{ $row->link_target }}">{{ $row->{localized('title')} }}</a>
-                                            <ul class="sub-menu">
-                                                @foreach ($row->getChildrenItems as $link)
-                                                    @if ($link->getSubMenuChildren()->count() > 0)
-                                                        <li class="menu-item-has-children">
-
-                                                            <a
-                                                                href="{{ $link->{localized('link')} }}"
-                                                                target="{{ $link->link_target }}">{{ $link->{localized('title')} }}</a>
-                                                            <ul class="sub-menu">
-                                                                @foreach ($link->getSubMenuChildren as $v)
-                                                                    <li>
-
-                                                                        <a
-                                                                            href="{{ $v->{localized('link')} }}"
-                                                                            target="{{ $v->link_target }}">{{ $v->{localized('title')} }}</a>
-                                                                    </li>
-                                                                @endforeach
-                                                            </ul>
-                                                        </li>
-                                                    @else
-                                                        <li><a
-                                                                href="{{ $link->{localized('link')} }}"
-                                                                target="{{ $link->link_target }}">{{ $link->{localized('title')} }}</a>
-                                                        </li>
-                                                    @endif
-                                                @endforeach
-                                            </ul>
-                                        </li>
-                                    @else
-                                        <li class="rs-mega-menu mega-rs">
-                                            <a  href="{{ $row->{localized('link')} }}"
-                                                target="{{ $row->link_target }}">
-                                                {{ $row->{localized('title')} }}
-                                            </a>
-                                            @php $chunk_length = ceil($row->getChildrenItems->count()/4) @endphp
-                                            <ul class="mega-menu">
-                                                <li class="mega-menu-container">
-                                                    <div class="mega-menu-innner">
-                                                        @foreach ($row->getChildrenItems->chunk($chunk_length) as $value)
-                                                            <div class="single-magemenu">
-                                                                <ul class="sub-menu">
-                                                                    @foreach ($value as $key)
-                                                                        <li>
-
-                                                                            <a
-
-                                                                                href="{{ $key->{localized('link')} }}"
-                                                                                target="{{ $key->link_target }}">
-                                                                                {{ $key->{localized('title')} }}
-                                                                            </a>
-                                                                        </li>
-                                                                    @endforeach
-                                                                </ul>
-                                                            </div>
-                                                        @endforeach
-                                                    </div>
-                                                </li>
-                                            </ul>
-                                        </li>
-                                    @endif
-                                @endforeach
-                            </ul>
-
-                        </nav>
-
-                        {{-- </div>
-                            </div>
-                        </div> --}}
-                    </div>
-
-
-                    <div class="col-lg-2 col-md-12 align-self-center">
-                        <!-- <div class="row " style="justify-content:space-around;"> -->
-
-                            <!--
-                             <div class="col-sm-4">
+                    <div class="col-lg-8 col-md-12 align-self-center">
+                        <div class="row justify-content-end">
+                            <div class="col-sm-4">
                                 <div class="header-contact">
                                     <div id="phone-details" class="widget-text">
                                         <i class="fa fa-phone"></i>
@@ -204,12 +92,8 @@
                                         </div>
                                     </div>
                                 </div>
-                             </div>
-                                                        -->
-
-                            <!-- <div class="col-sm-4"> -->
-
-
+                            </div>
+                            <div class="col-sm-4">
                                 <div class="header-contact">
                                     <div id="info-details" class="widget-text">
                                         <i class="fa fa-envelope"></i>
@@ -221,50 +105,16 @@
                                         </div>
                                     </div>
                                 </div>
-                            <!-- </div> -->
-
-                        <!-- </div> -->
-                    </div>
-
-                 
-                    @auth
-                    @if(auth()->user()->role == 2 && auth()->user()->student->approved == 1)
-                    <div class="col-lg-1 col-md-12 align-self-center">
-                            <a href="{{route('student.index')}}" class="btn btn-primary" style="background-color:#354b9f">@lang('lang.My Profile')</a>
-                    </div>
-
-                    <div class="col-lg-1 col-md-12 align-self-center">
-                                            <form action="{{ route('logout') }}" method="POST">
-                                            {{ csrf_field() }}
-                                            <input type="submit" style="background-color:#354b9f;color: #fff;border:none;text-decoration:none" class="btn btn-link" value="Log Out" />
-                                            </form>
+                            </div>
                         </div>
-                    {{-- <div class="col-lg-1 col-md-12 align-self-center">
-                            <form action="{{ route('logout') }}" method="POST">
-                            {{ csrf_field() }}
-                            <input type="submit" style="background-color:#354b9f;color: #fff;border:none;text-decoration:none" class="btn btn-link" value="Log Out" />
-                            </form>
-                    </div> --}}
-                    @endif
-                    @endauth
-
-                        <!--<div class="right-bar-icon rs-offcanvas-link text-right">
-                                    <a class="hidden-xs rs-search" data-target=".search-modal" data-toggle="modal"
-                                        href="#">
-                                        <i class="fa fa-search"></i>
-                                    </a>
-                        </div>-->
-
+                    </div>
                 </div>
-
             </div>
-
         </div>
-
         <!-- Header Top End -->
 
         <!-- Menu Start -->
-        {{-- <div class="menu-area menu-sticky">
+        <div class="menu-area menu-sticky">
             <div class="container">
                 <div class="main-menu">
                     <div class="row">
@@ -274,8 +124,8 @@
                             </a>
                             <nav class="rs-menu rs-menu-close" style="height: 0px;">
                                 <ul class="nav-menu">
-                                    @foreach ($menu as $row)
-                                    @if ($row->getChildrenItems->count() == 0)
+                                    @foreach($menu as $row)
+                                    @if($row->getChildrenItems->count() == 0)
                                     <li>
                                         <a href="{{ $row->{localized('link')} }}" target="{{ $row->link_target }}">{{
                                             $row->{localized('title')} }}</a>
@@ -285,8 +135,8 @@
                                         <a href="{{ $row->{localized('link')} }}" target="{{ $row->link_target }}">{{
                                             $row->{localized('title')} }}</a>
                                         <ul class="sub-menu">
-                                            @foreach ($row->getChildrenItems as $link)
-                                            @if ($link->getSubMenuChildren()->count() > 0)
+                                            @foreach($row->getChildrenItems as $link)
+                                            @if($link->getSubMenuChildren()->count() > 0)
                                             <li class="menu-item-has-children">
                                                 <a href="{{ $link->{localized('link')} }}"
                                                     target="{{ $link->link_target }}">{{ $link->{localized('title')}
@@ -319,10 +169,10 @@
                                             <ul class="mega-menu">
                                                 <li class="mega-menu-container">
                                                     <div class="mega-menu-innner">
-                                                        @foreach ($row->getChildrenItems->chunk($chunk_length) as $value)
+                                                        @foreach($row->getChildrenItems->chunk($chunk_length) as $value)
                                                         <div class="single-magemenu">
                                                             <ul class="sub-menu">
-                                                                @foreach ($value as $key)
+                                                                @foreach($value as $key)
                                                                 <li>
                                                                     <a href="{{ $key->{localized('link')} }}"
                                                                         target="{{ $key->link_target }}">
@@ -350,7 +200,7 @@
                     </div>
                 </div>
             </div>
-        </div> --}}
+        </div>
         <!-- Menu End -->
     </header>
     <!--Header End-->

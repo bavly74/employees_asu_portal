@@ -45,46 +45,37 @@
     <div class="container-fluid container-fullw bg-white">
         <div class="row">
             <div class="col-md-12">
-                <form action="{{ route('stats.store') }}" method="POST" enctype="multipart/form-data">
+                <form action="{{ route('stats.store') }}" method="POST">
                     @csrf
                     <div class="row">
                         <div class="form-group col-lg-6">
-                            <label>Units</label>
-                            <input type="number" min="0" class="form-control" name="units" value="{{ $stats->units }}">
-                            <x-has-error error="units" />
+                            <label>Students</label>
+                            <input type="number" min="0" class="form-control" name="students_count"
+                                value="{{ $stats->students_count }}">
+                            <x-has-error error="students_count" />
                         </div>
                         <div class="form-group col-lg-6">
-                            <label>Events</label>
-                            <input type="number" min="0" class="form-control" name="events"
-                                value="{{ $stats->events }}">
+                            <label>Postgraduate Students</label>
+                            <input type="number" min="0" class="form-control" name="postgraduate_count"
+                                value="{{ $stats->postgraduate_count }}">
                         </div>
-                        <x-has-error error="events" />
+                        <x-has-error error="postgraduate_count" />
                     </div>
                     <div class="row">
                         <div class="form-group col-lg-6">
-                            <label>Members</label>
-                            <input type="number" min="0" class="form-control" name="members"
-                                value="{{ $stats->members }}">
-                            <x-has-error error="members" />
+                            <label>International Students Count</label>
+                            <input type="number" min="0" class="form-control" name="international_count"
+                                value="{{ $stats->international_count }}">
+                            <x-has-error error="international_count" />
                         </div>
                         <div class="form-group col-lg-6">
-                            <label>Training</label>
-                            <input type="number" min="0" class="form-control" name="training"
-                                value="{{ $stats->training }}">
-                            <x-has-error error="training" />
+                            <label>Employees</label>
+                            <input type="number" min="0" class="form-control" name="employees_count"
+                                value="{{ $stats->employees_count }}">
+                            <x-has-error error="employees_count" />
                         </div>
                     </div>
                     <div class="row">
-                        <div class="form-group col-lg-12">
-                            <x-image-modal image="{{ $stats->image  ?? ''}}" />
-                        </div>
-                        <div class="form-group col-lg-12">
-                            <label>Image (1920 * 1080)</label>
-                            <input type="file" class="dropify" accept=".png,.jpg,.jpeg" name="image">
-                            <x-has-error error="image" />
-                        </div>
-                    </div>
-                    {{-- <div class="row">
                         <div class="form-group col-lg-6">
                             <label>Centers & Units</label>
                             <input type="number" min="0" class="form-control" name="centers_count"
@@ -97,7 +88,7 @@
                                 value="{{ $stats->staff_count }}">
                             <x-has-error error="staff_count" />
                         </div>
-                    </div> --}}
+                    </div>
                     <div class="form-group col-lg-12">
                         <button class="btn btn-success">Save <i class="fa fa-save"></i></button>
                     </div>

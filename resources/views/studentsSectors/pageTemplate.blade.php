@@ -4,6 +4,7 @@
 @section('tags', $page->{localized('tags')})
 @section('css')
 <link rel="stylesheet" href="{{ asset(mix('/css/app.css')) }}">
+<link rel="stylesheet" href="{{ asset(mix('/css/custom.css')) }}">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
 @endsection
 @section('content')

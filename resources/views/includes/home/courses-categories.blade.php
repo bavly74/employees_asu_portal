@@ -1,7 +1,7 @@
 <div id="rs-courses-2" class="rs-courses-2 {{ $banner ? " sec-color" : "" }} sec-spacer">
     <div class="container">
         <div class="sec-title-2 text-center">
-            <h2 class="mb-30">@lang('lang.centers&units')</h2>
+            <h2 class="mb-30 text-center">@lang('lang.centers&units')</h2>
         </div>
         <div class="slider-container group">
             <div class="swiper-container centersSlider pb-5" dir="{{ lang() == 'en' ? 'ltr' : 'rtl' }}">

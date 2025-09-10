@@ -3,8 +3,12 @@
     <div class="footer-top">
         <div class="container">
             <div class="row">
-               
-                <div class="col-lg-6 col-md-12">
+                <div class="col-lg-3 col-md-12">
+                    <div class="about-widget">
+                        <img src="{{ asset('/storage/' . app('settings')->logo) }}" alt="Footer Logo" class="inline-block">
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-12">
                     <h5 class="footer-title">
                         @lang('lang.sitemap')
                     </h5>
@@ -18,7 +22,7 @@
                         @endforeach
                     </ul>
                 </div>
-                <div class="col-lg-6 col-md-12">
+                <div class="col-lg-4 col-md-12">
                     <h5 class="footer-title">
                         @lang('lang.important_links')
                     </h5>

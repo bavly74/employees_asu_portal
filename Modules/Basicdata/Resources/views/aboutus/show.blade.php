@@ -67,12 +67,6 @@
                                 About Us
                             </legend>
                             <div class="row">
-                                <div class="col-lg-12">
-                                    <strong>Updated By: {{ $about->updatedBy ? $about->updatedBy->name : 'N/A'
-                                        }}</strong>
-                                </div>
-                            </div>
-                            <div class="row">
                                 @hasLocale('en')
                                 <div class="form-group">
                                     <label>Title (English)</label>

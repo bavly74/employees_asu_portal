@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 use Mcamara\LaravelLocalization\Facades\LaravelLocalization;
+use Illuminate\Support\Str;
 
 /*
 |--------------------------------------------------------------------------
@@ -14,46 +15,67 @@ use Mcamara\LaravelLocalization\Facades\LaravelLocalization;
 | contains the "web" middleware group. Now create something great!
 |
  */
-
 Route::group(['prefix' => LaravelLocalization::setLocale(), 'middleware' => ['localizationRedirect', 'localeViewPath', 'locale']], function () {
     Route::get('/', 'AppController@index')->name('homePage');
     Route::get('/events', 'AppController@events')->name('events');
     Route::get('/event/{id}/{slug?}', 'AppController@event')->name('event');
+    Route::get('/news', 'AppController@news')->name('news');
+    Route::get('/news-details/{id}/{slug?}', 'AppController@newsDetails')->name('news-details');
+    Route::get('/announcements', 'AppController@announcements')->name('announcements');
+    Route::get('announcement/{id}/{slug?}', 'AppController@announcement')->name('announcement');
     Route::get('/page/{id}/{slug?}', 'AppController@page')->name('page');
-    Route::get('/unit/{slug}', 'AppController@unit')->name('unit');
-    Route::get('/activity/{id}', 'AppController@activity')->name('activity');
+    Route::get('/search', 'AppController@search')->name('search');
 
-
-    Route::view('/front', 'postgraduate-front');
-    
-    Route::get('CareerEducation',function(){return view('CareerEducation');});
-    
-
-    Route::view('/front', 'postgraduate-front');
-
-    Route::get('CareerEducation',function(){return view('CareerEducation');});
-    Route::get('registration-success',function(){return view('registration-success');});
-    
-    Route::prefix('student')->name('student.')->group(function () {
-        Auth::routes();
+    Route::prefix('student-affairs')->group(function () {
+        Route::get('/', 'StudentAffairsController@index');
+        Route::get('/services', 'StudentAffairsController@services')->name('std.services');
+        Route::get('/news', 'StudentAffairsController@news')->name('std.news');
+        Route::get('/news-details/{id}/{slug?}', 'StudentAffairsController@newsDetails')->name('std.news-details');
+        Route::get('/page/{id}/{slug?}', 'StudentAffairsController@page')->name('std.page');
     });
 
-    Route::prefix('alumni')->name('alumni.')->group(function(){
-        Route::get('/', 'AlumniController@index')->name('front.index');
-        Route::get('show/{id}', 'AlumniController@show')->name('show');
-    }) ;
+    Route::prefix('postgraduate-affairs')->group(function () {
+        Route::get('/', 'PostgraduateAffairsController@index');
+        Route::get('/services', 'PostgraduateAffairsController@services')->name('pstd.services');
+        Route::get('/news', 'PostgraduateAffairsController@news')->name('pstd.news');
+        Route::get('/news-details/{id}/{slug?}', 'PostgraduateAffairsController@newsDetails')->name('pstd.news-details');
+        Route::get('/page/{id}/{slug?}', 'PostgraduateAffairsController@page')->name('pstd.page');
+    });
 
+    Route::prefix('environmental-sector')->group(function () {
+        Route::get('/', 'CommunitySectorController@index');
+        Route::get('/services', 'CommunitySectorController@services')->name('ce.services');
+        Route::get('/news', 'CommunitySectorController@news')->name('ce.news');
+        Route::get('/news-details/{id}/{slug?}', 'CommunitySectorController@newsDetails')->name('ce.news-details');
+        Route::get('/page/{id}/{slug?}', 'CommunitySectorController@page')->name('ce.page');
+    });
+
+    Route::get('/postgraduateResults', 'ResultController@index')->name('results.index');
+    Route::post('/postgraduateResults/result', 'ResultController@result')->name('results.result');
+    Route::get('/postgraduateResults/result', function () {
+        return redirect()->route('results.index');
+    });
 });
-
-
-
-
-
-
 
 Route::prefix('dashboard')->group(function () {
-    Auth::routes(['register' => false]);
+    Auth::routes(['register' => 'false']);
 });
 
 
-// Route::get('/home', 'HomeController@index')->name('home');
+
+
+Route::get("/ar/informedconsentdata", "TaskController@create")->name("task.create");
+Route::post("ar/informedconsentdata", "TaskController@store")->name("task.store");
+
+Route::get('/pdfViewer/{id}', function ($id) {
+
+    $file = \App\Upload::findOrFail($id)->file;
+
+    if (Str::contains($file, '.pdf')) {
+        return view('pdf', [
+            'file' => url()->to('/storage' . $file),
+        ]);
+    } else {
+        abort(404);
+    }
+})->name('pdfViewer');

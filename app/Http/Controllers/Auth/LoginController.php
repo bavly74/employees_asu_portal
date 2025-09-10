@@ -4,7 +4,9 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Providers\RouteServiceProvider;
+use App\User;
 use Illuminate\Foundation\Auth\AuthenticatesUsers;
+use Illuminate\Http\Request;
 
 class LoginController extends Controller
 {
@@ -17,25 +19,19 @@ class LoginController extends Controller
     | redirecting them to your home screen. The controller uses a trait
     | to conveniently provide its functionality to your applications.
     |
-    */
+     */
 
-    use AuthenticatesUsers;
+    use AuthenticatesUsers {
+        logout as performLogout;
+    }
 
     /**
      * Where to redirect users after login.
      *
      * @var string
      */
-    // protected $redirectTo = RouteServiceProvider::HOME;
-    protected function redirectTo()
-    {
-        if (auth()->user()->role == 2 ) {   
-            return RouteServiceProvider::STUDENT;
-        }else{
-            return RouteServiceProvider::HOME;
-        }
-        
-    }
+    protected $redirectTo = RouteServiceProvider::HOME;
+
     /**
      * Create a new controller instance.
      *
@@ -44,5 +40,27 @@ class LoginController extends Controller
     public function __construct()
     {
         $this->middleware('guest')->except('logout');
+    }
+
+    public function logout(Request $request)
+    {
+
+        $this->performLogout($request);
+
+        return redirect()->route('login');
+    }
+
+    protected function authenticated(Request $request, $user)
+    {
+        activity()
+            ->performedOn((new User()))
+            ->causedBy($user)
+            ->withProperties([
+                'email' => $request->email,
+                'ip' => request()->ip(),
+            ])->log('Login Attempt');
+
+            return redirect()->route('dashboard');
+
     }
 }

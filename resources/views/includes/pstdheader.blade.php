@@ -6,9 +6,12 @@
                 <div class="col-md-6">
                     <div class="rs-toolbar-left">
                         <div class="welcome-message">
-                            <i class="fa fa-bank"></i><span class="text-capitalize">
-                                {{ app('settings')->{localized('name')} }}
-                            </span>
+                            <i class="fa fa-bank"></i>
+                            <a href="https://www.asu.edu.eg">
+                                <span class="text-capitalize">
+                                    @lang('lang.asu')
+                                </span>
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -34,12 +37,12 @@
                                 @endforeach
                                 @if(count(config('supported.langs')) > 1)
                                 <li>
-                                    @if(App::getLocale() == 'en')
+                                   @if(App::getLocale() == 'en')
                                     <a id="language-url" title="ar"
-                                        href="{{ LaravelLocalization::getLocalizedURL('ar') }}">عربي</a>
+                                        href="{{ replace_locale_proxy(url()->full()) }}">عربي</a>
                                     @else
                                     <a id="language-url" title="en"
-                                        href="{{ LaravelLocalization::getLocalizedURL('en') }}">English</a>
+                                        href="{{ replace_locale_proxy(url()->full()) }}">English</a>
                                     @endif
                                 </li>
                                 @endif
@@ -60,13 +63,23 @@
                 <div class="row">
                     <div class="col-lg-4 col-md-12 align-self-center ar:text-right">
                         <div class="logo-area">
-                            <a href="{{ route('homePage') }}"><img
-                                    src="{{ asset('/storage/' . app('settings')->logo) }}" alt="logo"
+                            @if(App::getLocale() == 'ar')
+                            <span class="font-bold ar:pr-4">
+                                {{ app('settings')->{localized('name')} }}
+                            </span>
+                            @endif
+                            <a href="{{ route('homePage') }}">
+                                <img src="{{ asset('/storage/' . app('settings')->logo) }}" alt="logo"
                                     class="inline-block"></a>
+                            @if(App::getLocale() == 'en')
+                            <span class="font-bold en:pl-4">
+                                {{ app('settings')->{localized('name')} }}
+                            </span>
+                            @endif
                         </div>
                     </div>
                     <div class="col-lg-8 col-md-12 align-self-center">
-                        <div class="row ar:justify-end">
+                        <div class="row justify-content-end">
                             <div class="col-sm-4">
                                 <div class="header-contact">
                                     <div id="phone-details" class="widget-text">

@@ -4,15 +4,18 @@
 <link rel="stylesheet" href="{{ asset(mix('/css/app.css')) }}">
 <link rel="stylesheet" href="{{ asset('/css/swiper-bundle.min.css') }}">
 <style>
-    #home-slider img {
-        height: 800px !important;
-        object-fit: cover;
+    .se_icon {
+        border: 5px solid var(--main--color);
+        border-radius: 25px;
+        padding: 20px;
     }
 
-    @media (max-width:768px) {
-        #home-slider img {
-            height: auto !important;
-        }
+    .se_icon_3 {
+        padding: 20px 25px !important;
+    }
+
+    .e_services a:hover {
+        color: var(--main--color) !important;
     }
 </style>
 @endsection
@@ -24,43 +27,61 @@
 @if($sliders->count() > 0)
 @include('includes.home.slider')
 @endif
-@include('includes.home.units')
 @if($about)
+@if($about->{localized('about_mission')} && $about->{localized('about_vission')} && $about->image)
 @include('includes.home.about')
 @endif
-
-
-@if($achievements->count() > 0)
-@include('includes.home.achievements')
 @endif
 
+<div id="rs-calltoaction" class="rs-calltoaction pt-5 bg4 mt-50 mb-50 relative e_services"
+    style="background-image: url({{ asset('pic/download_20220313_124543.jpg') }})">
+    <div class="bg-black absolute left-0 top-0 w-full h-full opacity-50 z-0"></div>
+    <div class="container">
+        <div class="rs-cta-inner text-center">
+            <div class="sec-title mb-4 text-center">
+                <h2 class="white-color">@lang('lang.asu_services')</h2>
+            </div>
+            <p class="white-color relative my-5 font-bold">يمكنك الحصول على جميع الخدمات الالكترونية من خلال الروابط
+                التالية، حيث يمكنك اختيار البوابة المراد الدخول اليها</p>
+            <div class="row">
+                <div class="col-lg-4 text-white mb-5 lg:!mb-0">
+                    <a href="https://www.asu.edu.eg/Students/" class="text-white">
+                        <span class="block mb-3">
+                            <i class="fas fa-5x se_icon fa-book-reader"></i>
+                        </span>
+                        <span class="font-bold text-white text-lg">@lang('lang.students')</span>
+                    </a>
+                </div>
+                <div class="col-lg-4  mb-5 lg:!mb-0">
+                    <a href="https://www.asu.edu.eg/staff" class="text-white">
+                        <span class="block mb-3">
+                            <i class="fa fa-5x se_icon fa-users"></i>
+                        </span>
+                        <span class="font-bold text-white text-lg"> @lang('lang.staff')</span>
+                    </a>
+                </div>
+                <div class="col-lg-4 text-white mb-5 lg:!mb-0">
+                    <a href="https://www.asu.edu.eg/postgraduate" class="text-white">
+                        <span class="block mb-3">
+                            <i class="fas fa-5x se_icon_3 se_icon fa-user-graduate"></i>
+                        </span>
+                        <span class="font-bold text-white text-lg"> @lang('lang.pstd') </span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
 
-@include('includes.home.register-now')
-
-@if($team->count() > 0)
-@include('includes.home.testmonials')
-@endif
-
-@include('includes.home.membership')
-
-
-@if($stats)
-@include('includes.home.stats')
-@endif
-
-
-
-@if($events->count() > 0)
+@if($news->count() > 0 || $events->count() > 0 || $announcements->count() > 0)
 @include('includes.home.news&events')
 @endif
-
-
-
 @if($services->count() > 0)
 @include('includes.home.services')
 @endif
 
 @if($block)
+
 @if($block->{localized('title')} && $block->{localized('body')} && $block->image)
 @include('includes.home.block')
 @endif
@@ -75,6 +96,13 @@
 @if($banner->image && $banner->{localized('title')} && $banner->{localized('body')})
 @include('includes.home.banner')
 @endif
+
+@endif
+@if($stats)
+@include('includes.home.stats')
+@endif
+@if($testimonial->count() > 0)
+@include('includes.home.testmonials')
 @endif
 @if($gallery->count() > 0)
 @include('includes.home.gallery')

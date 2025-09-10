@@ -15,7 +15,7 @@ class sliderRequestUpdate extends FormRequest
     public function rules()
     {
         $rules = [
-            'image' => 'nullable|image|dimensions:max_width=1280,max_height=550|max:2000', // 1000 kb == 1MB
+            'image' => 'nullable|image|dimensions:max_width=1280,max_height=648|max:2000', // 1000 kb == 1MB
         ];
 
         $langs = config('supported.langs');

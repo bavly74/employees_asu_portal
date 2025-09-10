@@ -170,18 +170,6 @@
                                 <td class="text-center">----</td>
                             </tr>
                             <tr>
-                                <td class="text-center text-capitalize">Achievements</td>
-                                <td class="text-center">
-                                    <input type="checkbox" value="achievements_view" name="permissions[]" {{
-                                        $user->hasPermission('achievements_view') ? 'checked' : ''}}>
-                                </td>
-                                <td class="text-center">
-                                    ------
-                                </td>
-                                <td class="text-center">----</td>
-                                <td class="text-center">----</td>
-                            </tr>
-                            <tr>
                                 <td class="text-center text-capitalize">Menu</td>
                                 <td class="text-center">
                                     <input type="checkbox" value="menu_view" name="permissions[]" {{
@@ -255,6 +243,18 @@
                                 <td class="text-center">----</td>
                             </tr>
                             <tr>
+                                <td class="text-center text-capitalize">Banner Settings</td>
+                                <td class="text-center">
+                                    <input type="checkbox" value="banner_settings" name="permissions[]" {{
+                                        $user->hasPermission('banner_settings') ? 'checked' : ''}}>
+                                </td>
+                                <td class="text-center">
+                                    ------
+                                </td>
+                                <td class="text-center">----</td>
+                                <td class="text-center">----</td>
+                            </tr>
+                            <tr>
                                 <td class="text-center text-capitalize">Centers & Units</td>
                                 <td class="text-center">
                                     <input type="checkbox" value="centers_view" name="permissions[]" {{
@@ -318,18 +318,6 @@
                                 <td class="text-center">----</td>
                             </tr>
                             <tr>
-                                <td class="text-center text-capitalize">Units</td>
-                                <td class="text-center">
-                                    <input type="checkbox" value="units_view" name="permissions[]" {{
-                                        $user->hasPermission('units_view') ? 'checked' : ''}}>
-                                </td>
-                                <td class="text-center">----</td>
-                                <td class="text-center">
-                                    ----
-                                </td>
-                                <td class="text-center">----</td>
-                            </tr>
-                            <tr>
                                 <td class="text-center text-capitalize">Footer Links</td>
                                 <td class="text-center">
                                     <input type="checkbox" value="footer_view" name="permissions[]" {{
@@ -380,10 +368,10 @@
                                 <td class="text-center">----</td>
                             </tr>
                             <tr>
-                                <td class="text-center text-capitalize">Alumni</td>
+                                <td class="text-center text-capitalize">Task Form</td>
                                 <td class="text-center">
-                                    <input type="checkbox" value="alumni_view" name="permissions[]" {{
-                                        $user->hasPermission('alumni_view') ? 'checked' : ''}}>
+                                    <input type="checkbox" value="task_view" name="permissions[]" {{
+                                        $user->hasPermission('task_view') ? 'checked' : ''}}>
                                 </td>
                                 <td class="text-center">----</td>
                                 <td class="text-center">
@@ -393,7 +381,7 @@
                             </tr>
                         </tbody>
                     </table>
-                    {{-- <h2 class="text-xl text-center py-4">Students Affairs Permissions <input type="checkbox"
+                    <h2 class="text-xl text-center py-4">Students Affairs Permissions <input type="checkbox"
                             value="view_std" name="permissions[]" {{ $user->hasPermission('view_std') ? 'checked' :
                         ''}}> </h2>
                     <table class="table table-light  table-bordered">
@@ -689,7 +677,7 @@
                                 <td class="text-center">----</td>
                             </tr>
                         </tbody>
-                    </table> --}}
+                    </table>
                     <button class="btn btn-primary pull-right">Save</button>
                 </form>
             </div>

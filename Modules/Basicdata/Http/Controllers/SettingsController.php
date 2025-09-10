@@ -62,8 +62,8 @@ class SettingsController extends Controller
      */
     public function edit()
     {
-        return view('basicdata::settings.app' , [
-            'row' => Settings::find(1)
+        return view('basicdata::settings.app', [
+            'row' => Settings::find(1),
         ]);
     }
 
@@ -74,12 +74,12 @@ class SettingsController extends Controller
      * @return Renderable
      */
     public function update(SettingsRequest $request, $id)
-    {   
+    {
         $settings = $this->settings->findOrFail($id);
 
-        if($request->has('image')){
-            $image = image_upload($request->file('image') , 'app');
-        }else {
+        if ($request->has('image')) {
+            $image = image_upload($request->file('image'), 'app');
+        } else {
             $image = $settings->logo;
         }
 
@@ -89,9 +89,46 @@ class SettingsController extends Controller
             'theme_color' => $request->theme_color,
             'phone' => $request->phone,
             'email' => $request->email,
-            'logo' => $image
+            'logo' => $image,
         ]);
 
-        return redirect()->back()->with('success' , 'Website Settings Updated');
+        return redirect()->back()->with('success', 'Website Settings Updated');
+    }
+
+    public function editBanner($type)
+    {
+        $view = '';
+        if ($type == 'ce') {
+            $view = 'dashboard.community';
+        } else if ($type == 'pstd') {
+            $view = 'dashboard.postgraduate';
+        } else {
+            $view = 'dashboard.studentsaffairs';
+        }
+
+        return view('basicdata::settings.banner', [
+            'view' => $view,
+            'type' => $type,
+            'settings' => Settings::find(1),
+        ]);
+    }
+
+    public function updateBanner(Request $request, $id, $type)
+    {
+
+        $request->validate([
+            $type . '_banner' => 'required|image|dimensions:max_width=1920,max_height=390|dimensions:min_width=1920,min_height=390|max:1000',
+        ]);
+
+        $settings = $this->settings->findOrFail($id);
+
+        $image = image_upload($request->file($type . '_banner'), 'app');
+
+        $settings->update([
+            $type . '_banner' => $image,
+        ]);
+
+        return redirect()->back()->with('success', 'Banner Was Updated');
+
     }
 }

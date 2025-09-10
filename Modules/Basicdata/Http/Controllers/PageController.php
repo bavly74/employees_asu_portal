@@ -91,12 +91,12 @@ class PageController extends Controller
 
         }
 
-        // if ($request->has('tags_en')) {
-        //     $data['tags_en'] = tags($request->tags_en);
-        // }
-        // if ($request->has('tags_ar')) {
-        //     $data['tags_ar'] = tags($request->tags_ar);
-        // }
+        if ($request->has('tags_en')) {
+            $data['tags_en'] = tags($request->tags_en);
+        }
+        if ($request->has('tags_ar')) {
+            $data['tags_ar'] = tags($request->tags_ar);
+        }
 
         $data['created_by'] = Auth::user()->id;
 
@@ -156,12 +156,12 @@ class PageController extends Controller
 
         $data['slug_ar'] = slug($request->title_ar);
 
-        // if ($request->has('tags_en')) {
-        //     $data['tags_en'] = tags($request->tags_en);
-        // }
-        // if ($request->has('tags_ar')) {
-        //     $data['tags_ar'] = tags($request->tags_ar);
-        // }
+        if ($request->has('tags_en')) {
+            $data['tags_en'] = tags($request->tags_en);
+        }
+        if ($request->has('tags_ar')) {
+            $data['tags_ar'] = tags($request->tags_ar);
+        }
 
         $page->update($data);
 

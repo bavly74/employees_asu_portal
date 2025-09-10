@@ -362,8 +362,9 @@ export default {
                                           .querySelector(
                                               "#cke_content_en iframe"
                                           )
-                                          .document.querySelector("body")
-                                          .innerHTML
+                                          .contentWindow.document.querySelector(
+                                              "body"
+                                          ).innerHTML
                                     : "",
                                 content_ar: page.querySelector(
                                     "#cke_content_ar iframe"

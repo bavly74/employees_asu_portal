@@ -27,7 +27,6 @@ class eventRequest extends FormRequest
             $rules['body_en'] = 'required';
             $rules['tags_en'] = 'required';
             $rules['desc_seo_en'] = 'required';
-            $rules['location_en'] = 'required';
         }
 
         if ($langs->contains('ar')) {
@@ -35,7 +34,6 @@ class eventRequest extends FormRequest
             $rules['body_ar'] = 'required';
             $rules['tags_ar'] = 'required';
             $rules['desc_seo_ar'] = 'required';
-            $rules['location_ar'] = 'required';
         }
 
         return $rules;

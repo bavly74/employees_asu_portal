@@ -1,9 +1,8 @@
 <?php
 
-use Carbon\Carbon;
 use Illuminate\Support\Str;
+use Illuminate\Pagination\LengthAwarePaginator;
 use Mcamara\LaravelLocalization\Facades\LaravelLocalization;
-
 
 if (!function_exists('json')) {
     function json($data)
@@ -29,6 +28,7 @@ if (!function_exists('localized')) {
 if (!function_exists('slug')) {
     function slug($string, $separator = '-')
     {
+
         if (is_null($string)) {
             return "";
         }
@@ -47,13 +47,13 @@ if (!function_exists('slug')) {
     }
 }
 
-if (!function_exists('tags')) {
-    function tags($data)
-    {
+if (!function_exists('tags')){
+    function tags($data) {
         // create tags
         $tags = "";
         $tagsToArray = json_decode($data);
         foreach ($tagsToArray as $key => $tag) {
+
             if ($key + 1 !== count($tagsToArray)) {
                 $tags .= $tag->value . ',';
             } else {
@@ -65,9 +65,9 @@ if (!function_exists('tags')) {
     }
 }
 
-if (!function_exists('image_upload')) {
-    function image_upload($upload, $folder)
-    {
+if(!function_exists('image_upload')) {
+
+    function image_upload($upload , $folder) {
         $file = $upload;
 
         $extension = $file->getClientOriginalExtension();
@@ -84,21 +84,15 @@ if (!function_exists('image_upload')) {
     }
 }
 
-if (!function_exists('carbon')) {
-    function carbon($date)
-    {
-        return Carbon::parse($date);
-    }
-}
 
-if (!function_exists('replace_locale_proxy')) {
+if (!function_exists('replace_proxy')) {
     function replace_locale_proxy($url)
     {
         if (env('APP_ENV') != 'local') {
             if (app()->getLocale() == 'en') {
-                return str_replace('http://192.168.1.209/asucareercenter', env('MIX_PROXY_URL') . '/ar', $url);
+                return str_replace('http://192.168.1.206/nursing', env('MIX_PROXY_URL') . '/ar', $url);
             } else {
-                return str_replace('http://192.168.1.209/asucareercenter/ar', env('MIX_PROXY_URL') . '/en', $url);
+                return str_replace('http://192.168.1.206/nursing/ar', env('MIX_PROXY_URL') . '/en', $url);
             }
         } else {
             if (app()->getLocale() == 'en') {
@@ -109,3 +103,11 @@ if (!function_exists('replace_locale_proxy')) {
         }
     }
 }
+
+if (!function_exists('replace_proxy')) {
+    function replace_proxy()
+    {
+        return str_replace('http://192.168.1.206/nursing', env('MIX_PROXY_URL'), request()->url());
+    }
+}
+

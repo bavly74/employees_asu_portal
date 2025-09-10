@@ -2,19 +2,18 @@
 
 namespace App\Providers;
 
-use App\Menu;
-use App\langs;
-use App\Visits;
-use App\Gallery;
-use App\Settings;
 use App\FooterLink;
+use App\Gallery;
 use App\helpers\Modules;
+use App\langs;
+use App\Menu;
+use App\Settings;
 use App\SocialMediaLink;
-use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\View;
 use Illuminate\Support\Facades\Blade;
+use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
+use Illuminate\Support\Str;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -40,7 +39,7 @@ class AppServiceProvider extends ServiceProvider
             return SocialMediaLink::get();
         });
 
-        $this->app->bind('settings', function () {
+        $this->app->bind('settings' , function(){
             return Settings::find(1);
         });
     }
@@ -67,40 +66,37 @@ class AppServiceProvider extends ServiceProvider
 
         View::composer(['includes.header'], function ($view) {
             $view->with('menu', Menu::with(['getChildrenItems', 'getSubMenuChildren'])
-                ->where('parent_id', 0)
-                ->where('type', 1)
-                ->orderBy('sort', 'ASC')->get());
+                    ->where('parent_id', 0)
+                    ->where('type', 1)
+                    ->orderBy('sort', 'ASC')->get());
         });
 
         View::composer(['includes.stdheader'], function ($view) {
             $view->with('menu', Menu::with(['getChildrenItems', 'getSubMenuChildren'])
-                ->where('parent_id', 0)
-                ->where('type', 2)
-                ->orderBy('sort', 'ASC')->get());
+                    ->where('parent_id', 0)
+                    ->where('type', 2)
+                    ->orderBy('sort', 'ASC')->get());
         });
 
         View::composer(['includes.pstdheader'], function ($view) {
             $view->with('menu', Menu::with(['getChildrenItems', 'getSubMenuChildren'])
-                ->where('parent_id', 0)
-                ->where('type', 3)
-                ->orderBy('sort', 'ASC')->get());
+                    ->where('parent_id', 0)
+                    ->where('type', 3)
+                    ->orderBy('sort', 'ASC')->get());
         });
 
         View::composer(['includes.ceheader'], function ($view) {
             $view->with('menu', Menu::with(['getChildrenItems', 'getSubMenuChildren'])
-                ->where('parent_id', 0)
-                ->where('type', 4)
-                ->orderBy('sort', 'ASC')->get());
+                    ->where('parent_id', 0)
+                    ->where('type', 4)
+                    ->orderBy('sort', 'ASC')->get());
         });
 
         View::composer(['home', 'studentsSectors.index', 'postgraduateSectors.index', 'CESectors.index'], function ($view) {
             $view->with('gallery', Gallery::get());
         });
-
-        // View::composer(['layouts.master'], function ($view) {
-        //     $view->with('visits', Visits::IsNewvisitor());
-        // });
-
-
+		
+		\Illuminate\Support\Facades\URL::forceScheme('https');
+        \Illuminate\Support\Facades\URL::forceRootUrl('https://www.asu.edu.eg/nursing');
     }
 }

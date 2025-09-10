@@ -1,5 +1,4 @@
-<div id="rs-slider">
-    {{-- <div class="alumni-slider-overlay"></div> --}}
+<div id="rs-slider" class="slider-overlay-2">
     <div id="home-slider" class="owl-carousel owl-theme owl-loaded">
         @foreach($sliders as $key => $slider)
         <div class="item {{ $key == 0 ? 'active' : '' }}">

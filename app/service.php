@@ -31,7 +31,7 @@ class service extends Model
 
     public function getHomeService($type)
     {
-        return $this->where('type', $type)->take(4)->get();
+        return $this->where('type', $type)->get();
     }
 
     public function getServices($type)

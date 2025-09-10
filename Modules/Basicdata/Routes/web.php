@@ -13,7 +13,7 @@ use Illuminate\Support\Facades\Route;
 |
  */
 
-Route::get('/dashboard', 'BasicdataController@index')->name('dashboard')->middleware('auth','role:0,1');
+Route::get('/dashboard', 'BasicdataController@index')->name('dashboard')->middleware('auth');
 
 Route::group(['prefix' => 'dashboard', 'middleware' => ['auth', 'permission']], function () {
     Route::prefix('slider')->group(function () {
@@ -73,7 +73,7 @@ Route::group(['prefix' => 'dashboard', 'middleware' => ['auth', 'permission']], 
     // about-us
 
     Route::prefix('about-us')->group(function () {
-        Route::group(['has' => ['root', 'about_view']], function () {
+        Route::group(['has' => ['root', 'about_view', 'view_about_std', 'view_about_pstd', 'view_about_ce'], 'middleware' => ['shared']], function () {
             Route::get('/show/{type}', 'AboutUsController@show')->name('about-us.show');
             Route::post('/update/{type}', 'AboutUsController@update')->name('about-us.update');
         });
@@ -106,14 +106,6 @@ Route::group(['prefix' => 'dashboard', 'middleware' => ['auth', 'permission']], 
         });
     });
 
-    Route::prefix('achievements')->group(function () {
-        Route::group(['has' => ['root', 'gallery_view']], function () {
-            Route::get('/create', 'AchievementController@create')->name('achievements.create');
-            Route::post('/store', 'AchievementController@store')->name('achievements.store');
-            Route::get('/getImages', 'AchievementController@getImages')->name('achievements.getImages');
-        });
-    });
-
     Route::prefix('uploads')->group(function () {
         Route::group(['has' => ['root', 'uploads_view']], function () {
             Route::get('/create', 'UploadsController@create')->name('uploads.create');
@@ -128,27 +120,27 @@ Route::group(['prefix' => 'dashboard', 'middleware' => ['auth', 'permission']], 
     });
 
     Route::prefix('menu')->group(function () {
-        Route::group(['has' => ['root', 'menu_add']], function () {
+        Route::group(['has' => ['root', 'menu_add', 'add_menu_std', 'add_menu_pstd', 'add_menu_ce'], 'middleware' => ['shared']], function () {
             Route::get('/create/{type}', 'MenuController@create')->name('menu.create');
             Route::post('/store/{type}', 'MenuController@store')->name('menu.store');
         });
-        Route::group(['has' => ['root', 'menu_view']], function () {
+        Route::group(['has' => ['root', 'menu_view', 'view_menu_std', 'view_menu_pstd', 'view_menu_ce'], 'middleware' => ['shared']], function () {
             Route::get('/index/{type}', 'MenuController@index')->name('menu.index');
             Route::get('/getSubMenuElements/{id}/{type}', 'MenuController@getSubMenuElements')->name('subMenu');
         });
-        Route::group(['has' => ['root', 'menu_edit']], function () {
+        Route::group(['has' => ['root', 'menu_edit', 'edit_menu_ce', 'edit_menu_std', 'edit_menu_pstd'], 'middleware' => ['shared']], function () {
             Route::get('/edit/{id}/{type}', 'MenuController@edit')->where('id', '[0-9]+')->name('menu.edit');
             Route::post('/update/{id}/{type}', 'MenuController@update')->where('id', '[0-9]+')->name('menu.update');
             Route::get('/sorting/{type}/{parent}/{sub}', 'MenuController@sorting')->name('menu.sorting');
             Route::post('/sortingSave/', 'MenuController@sortingSave')->name('sorting.save');
         });
-        Route::group(['has' => ['root', 'menu_delete']], function () {
+        Route::group(['has' => ['root', 'menu_delete', 'delete_menu_ce', 'delete_menu_std', 'delete_menu_pstd'], 'middleware' => ['shared']], function () {
             Route::post('/delete/{id}/{type}', 'MenuController@destroy')->where('id', '[0-9]+')->name('menu.delete');
         });
     });
 
     Route::prefix('pages')->group(function () {
-        Route::group(['has' => ['root', 'page_add']], function () {
+        Route::group(['has' => ['root', 'page_add', 'add_page_ce', 'add_page_std', 'add_page_pstd'], 'middleware' => ['shared']], function () {
             Route::get('/create/{type}', 'PageController@create')->name('pages.create');
             Route::post('/store/{type}', 'PageController@store')->name('pages.store');
             Route::get('/sideMenu/create/{type}', 'PageController@sideMenuPage')->name('sidmenuPage');
@@ -157,17 +149,17 @@ Route::group(['prefix' => 'dashboard', 'middleware' => ['auth', 'permission']], 
             Route::post('/sideMenu/store/{type}', 'PageController@sideMenuPageStore')->name('sidmenuPage.store');
         });
 
-        Route::group(['has' => ['root', 'page_view']], function () {
+        Route::group(['has' => ['root', 'page_view', 'view_page_ce', 'view_page_std', 'view_page_pstd'], 'middleware' => ['shared']], function () {
             Route::get('/index/{type}', 'PageController@index')->name('pages.index');
             Route::get('/sideMenu/show/{id}/{type}', 'PageController@sideMenuPageView')->name('sidmenuPage.view');
         });
-        Route::group(['has' => ['root', 'page_edit']], function () {
+        Route::group(['has' => ['root', 'page_edit', 'edit_page_ce', 'edit_page_std', 'edit_page_pstd'], 'middleware' => ['shared']], function () {
             Route::get('/edit/{id}/{type}', 'PageController@edit')->name('pages.edit');
             Route::post('/update/{id}/{type}', 'PageController@update')->name('pages.update');
             Route::get('/sideMenu/edit/{id}/{type}', 'PageController@sideMenuPageEdit')->name('sidmenuPage.edit');
             Route::post('/sideMenu/update/{id}/{type}', 'PageController@sideMenuPageUpdate')->name('sidmenuPage.update');
         });
-        Route::group(['has' => ['root', 'page_delete']], function () {
+        Route::group(['has' => ['root', 'page_delete', 'delete_page_ce', 'delete_page_std', 'delete_page_pstd'], 'middleware' => ['shared']], function () {
             Route::post('/delete/{id}/{type}', 'PageController@destroy')->name('pages.delete');
             Route::post('/sideMenu/delete/{id}/{type}', 'PageController@sideMenuPageDelete')->name('sidmenuPageTab.delete');
         });
@@ -210,18 +202,18 @@ Route::group(['prefix' => 'dashboard', 'middleware' => ['auth', 'permission']], 
     });
 
     Route::prefix('services')->group(function () {
-        Route::group(['has' => ['root', 'services_add',]], function () {
+        Route::group(['has' => ['root', 'services_add', 'add_service_ce', 'add_service_pstd', 'add_service_std'], 'middleware' => ['shared']], function () {
             Route::get('/create/{type}', 'ServiceController@create')->name('services.create');
             Route::post('/store/{type}', 'ServiceController@store')->name('services.store');
         });
-        Route::group(['has' => ['root', 'services_view']], function () {
+        Route::group(['has' => ['root', 'services_view', 'view_service_ce', 'view_service_pstd', 'view_service_std'], 'middleware' => ['shared']], function () {
             Route::get('/index/{type}', 'ServiceController@index')->name('services.index');
         });
-        Route::group(['has' => ['root', 'services_edit']], function () {
+        Route::group(['has' => ['root', 'services_edit', 'edit_service_ce', 'edit_service_std', 'edit_service_pstd'], 'middleware' => ['shared']], function () {
             Route::get('/edit/{id}/{type}', 'ServiceController@edit')->name('services.edit');
             Route::post('/update/{id}/{type}', 'ServiceController@update')->name('services.update');
         });
-        Route::group(['has' => ['root', 'services_delete']], function () {
+        Route::group(['has' => ['root', 'services_delete', 'delete_service_ce', 'delete_service_std', 'delete_service_pstd'], 'middleware' => ['shared']], function () {
             Route::post('/delete/{id}/{type}', 'ServiceController@destroy')->name('services.delete');
         });
     });
@@ -240,6 +232,13 @@ Route::group(['prefix' => 'dashboard', 'middleware' => ['auth', 'permission']], 
         });
     });
 
+    Route::prefix('settings')->group(function () {
+        Route::group(['has' => ['root', 'banner_settings']], function () {
+            Route::post('/update/{id}/{type}', 'SettingsController@updateBanner')->name('banner.update');
+            Route::get('/banner/edit/1/{type}', 'SettingsController@editBanner')->name('banner.index');
+        });
+    });
+
     Route::prefix('statistics')->group(function () {
         Route::group(['has' => ['root', 'stats_add']], function () {
             Route::post('/store', 'StatsController@store')->name('stats.store');
@@ -248,33 +247,9 @@ Route::group(['prefix' => 'dashboard', 'middleware' => ['auth', 'permission']], 
     });
 
     Route::prefix('leaders')->group(function () {
-        Route::group(['has' => ['root', 'leaders_view']], function () {
-            Route::get('/index', 'TestmonialController@index')->name('testmonial.index');
-            Route::get('/edit/{id}', 'TestmonialController@edit')->name('testmonial.edit');
-            Route::get('/create', 'TestmonialController@create')->name('testmonial.create');
-            Route::post('/store', 'TestmonialController@store')->name('testmonial.store');
-            Route::post('/update/{id}', 'TestmonialController@update')->name('testmonial.update');
-            Route::post('/delete/{id}', 'TestmonialController@delete')->name('testmonial.delete');
-        });
-    });
-
-    Route::prefix('units')->group(function () {
-        Route::group(['has' => ['root', 'units_view']], function () {
-            Route::get('/index', 'UnitController@index')->name('units.index');
-            Route::get('/create/{id?}', 'UnitController@create')->name('units.create');
-            Route::post('/store', 'UnitController@store')->name('units.store');
-            Route::post('/delete/{id}', 'UnitController@delete')->name('units.delete');
-        });
-    });
-
-    Route::prefix('unitsActivity')->group(function () {
-        Route::group(['has' => ['root', 'leaders_view']], function () {
-            Route::get('/index/{id}', 'UnitActivityController@index')->name('activity.index');
-            Route::get('/edit/{id}/{unit}', 'UnitActivityController@edit')->name('activity.edit');
-            Route::get('/create/{id}', 'UnitActivityController@create')->name('activity.create');
-            Route::post('/store/{id}', 'UnitActivityController@store')->name('activity.store');
-            Route::post('/update/{id}/{unit}', 'UnitActivityController@update')->name('activity.update');
-            Route::post('/delete/{id}', 'UnitActivityController@delete')->name('activity.delete');
+        Route::group(['has' => ['root', 'leaders_view', 'view_leaders_std', 'view_leaders_ce', 'view_leaders_pstd'], 'middleware' => ['shared']], function () {
+            Route::get('/index/{type}', 'TestmonialController@index')->name('testmonial.index');
+            Route::post('/store/{type}', 'TestmonialController@store')->name('testmonial.store');
         });
     });
 
@@ -323,22 +298,21 @@ Route::group(['prefix' => 'dashboard', 'middleware' => ['auth', 'permission']], 
         });
     });
 
-
-        Route::prefix('alumni')->group(function () {
-            // alumni CRUD
-            Route::group(['has' => ['root', 'alumni_view']], function () {
-                Route::get('/', 'AlumniController@index')->name('alumni.index');
-                Route::get('viewRejectedRequests', 'AlumniController@viewRejectedRequests')->name('alumni.viewRejectedRequests');
-                Route::get('viewAll', 'AlumniController@viewAll')->name('alumni.viewAll');
-                Route::get('approve/{id}', 'AlumniController@approve')->name('alumni.approve');
-                Route::post('reject/{id}', 'AlumniController@reject')->name('alumni.reject');
-                Route::get('import', 'AlumniController@import')->name('alumni.import');
-                Route::post('import', 'AlumniController@importExcel')->name('alumni.import');
-                Route::get('showInfo/{id}', 'AlumniController@showInfo')->name('alumni.showInfo');
-
-                
-            });
-        });
-
-
+    Route::group(['has' => ['root', 'task_view']], function () {
+        Route::get("/allTasks", "\App\Http\Controllers\TaskController@index")->name("task.index");
+        Route::get("/allTasksApprove", "\App\Http\Controllers\TaskController@index2")->name("task.index2");
+        Route::get("/allTasksRefuse", "\App\Http\Controllers\TaskController@index3")->name("task.index3");
+        // =============================
+        Route::get("/task/show/{id}", "\App\Http\Controllers\TaskController@show")->name("task.show");
+        //==========================
+        Route::post("/task/delete/{id}", "\App\Http\Controllers\TaskController@destroy")->name("task.destroy");
+ 	Route::get("/task/edit/{id}", "\App\Http\Controllers\TaskController@edit")->name("task.edit");     
+    	Route::post("/task/update/{id}", "\App\Http\Controllers\TaskController@update")->name("task.update");	
+       	## =======
+        Route::post("/task/approve/{id}", "\App\Http\Controllers\TaskController@approve")->name("task.approve");
+        Route::post("/task/refuse/{id}", "\App\Http\Controllers\TaskController@refuse")->name("task.refuse");
+        Route::get("/task/refusePage/{id}", "\App\Http\Controllers\TaskController@refuseResult")->name("task.refuseResult");
+    
+        Route::get("/task/download/{status}", "\App\Http\Controllers\TaskController@exportToExcel")->name("task.exportToExcel");
+    });
 });

@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 
 use App\aboutUs;
-use App\Achievement;
 use App\Admission;
 use App\announcement;
 use App\Block;
@@ -18,8 +17,8 @@ use App\service;
 use App\Slider;
 use App\statistics;
 use App\testimonial;
-use App\Unit;
 use Illuminate\Http\Request;
+use Illuminate\Pagination\LengthAwarePaginator;
 
 class AppController extends Controller
 {
@@ -95,32 +94,24 @@ class AppController extends Controller
         $this->service = $service;
 
         $this->sideMenu = $pageSideMenu;
+
     }
 
     public function index()
     {
         return view('home', [
             'sliders' => $this->slider->getHomeSliders(),
+            'news' => $this->news->getHomeNews()->get(),
             'events' => $this->event->getHomeEvents()->get(),
             'about' => $this->aboutUs->find(1),
+            'announcements' => $this->announcements->getHomeAnnouncements()->get(),
+            'stats' => $this->statistics->find(1),
+            'testimonial' => $this->testimonial->get(),
             'centers' => $this->centerAndUnit->get(),
             'services' => $this->service->getHomeService(1),
             'block' => Block::where('type', 1)->where('published', 1)->first(),
             'banner' => Block::where('type', 2)->where('published', 1)->first(),
             'popUp' => Block::where('type', 3)->where('published', 1)->first(),
-            'stats' => $this->statistics->find(1),
-            'achievements' => Achievement::get(),
-            'team' => testimonial::with('SocialLinks')->get(),
-            'platforms' =>  [
-                1 => 'fa fa-facebook',
-                2 => 'fa fa-instagram',
-                3 => 'fa fa-youtube',
-                4 => 'fa fa-twitter',
-                5 => 'fa fa-linkedin',
-                6 => 'fab fa-telegram',
-                'mail' => 'fa fa-envelope'
-            ],
-            'units' => Unit::take(6)->get()
         ]);
     }
 
@@ -145,6 +136,7 @@ class AppController extends Controller
 
     public function event($id, $slug = null)
     {
+
         $event = $this->event->getEvent($id);
 
         if (!$event) {
@@ -239,14 +231,60 @@ class AppController extends Controller
         ]);
 
         return redirect()->back()->with('success', 'Message Submitted Successfully');
+
     }
 
-    public function unit($slug)
+    public function search(Request $request)
     {
-        $unit = Unit::with('activity')->where('small_name', $slug)->firstOrFail();
 
-        return view('unit', [
-            'unit' => $unit
+        $queryTerm = $request->get('query');
+
+        $regex = '/^[A-Za-z0-9_\-\'\"\@\,\،\%\s]+$/';
+
+        $regexResult = preg_match($regex, $queryTerm);
+        if (lang() == 'ar') {
+            if ($regexResult) {
+                return redirect()->route('homePage');
+            }
+        } else {
+            if (!$regexResult) {
+                return redirect()->route('homePage');
+            }
+        }
+
+        $result = [];
+
+        $news = (new News)->searchResult(lang(), $queryTerm);
+
+        $events = (new Event)->searchResult(lang(), $queryTerm);
+
+        $announcements = (new Announcement)->searchResult(lang(), $queryTerm);
+
+        $result = (new Page)->searchResult(lang(), $queryTerm)
+            ->union($news)
+            ->union($events)
+            ->union($announcements)
+            ->orderBy('created_at', 'DESC')
+            ->get()
+            ->toArray();
+
+        $total = count($result);
+
+        $per_page = 50;
+
+        $current_page = request()->query('page') ?? 1;
+
+        $starting_point = ($current_page - 1) * $per_page;
+
+        $results = array_slice($result, $starting_point, $per_page, true);
+
+        $results = new LengthAwarePaginator($results, $total, $per_page, $current_page, [
+            'path' => request()->url(),
+            'query' => request()->query(),
+        ]);
+
+        return view('search', [
+            'data' => $results,
         ]);
     }
 }

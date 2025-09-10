@@ -90,7 +90,7 @@
                                 </p>
                             </td>
                             <td class="text-center">
-                                {{ $row->is_published ? 'Published' : 'Not Published'  }}
+                                {{ $row->is_published ? 'Published' : 'Not Published' }}
                             </td>
                             <td class="text-center">
                                 {{ $row->createdBy->name ?? 'User Deleted' }}
@@ -108,14 +108,14 @@
                                 @endif
                                 @hasLocale('ar')
                                 <a class="text-blue-600" target="_blank"
-                                    href="{{ url()->to('/ar'. $sector .'/page/' . $row->id . '/' . $row->slug_ar) }}">
+                                    href="{{ url()->to('/ar'. $sector .'/page/' . $row->id) }}">
                                     Page Link (ar)
                                 </a>
                                 <br>
                                 @endhasLocale
                                 @hasLocale('en')
                                 <a class="text-blue-600" target="_blank"
-                                    href="{{ url()->to('/en'. $sector .'/page/' . '/' . $row->slug_ar) }}">
+                                    href="{{ url()->to(''. $sector .'/page' . '/' . $row->id) }}">
                                     Page Link (en)
                                 </a>
                                 @endhasLocale

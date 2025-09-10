@@ -63,7 +63,12 @@
                                 <p class="max-w-xs mx-auto overflow-ellipsis overflow-hidden">{{ $row->title }}</p>
                             </td>
                             <td class="text-center">
-                                <a href="{{ asset('/storage' . $row->file) }}"><i class="fa fa-file"></i> File</a></td>
+                             @if(\Illuminate\Support\Str::contains($row->file, '.pdf'))
+                                @php $link = route('pdfViewer' , ['id' => $row->id]); @endphp
+                                @else
+                                <?php $link = asset ('/storage' . $row->file); ?>
+                                @endif
+                                <a href="{{ $link }}" target="_blank"><i class="fa fa-file"></i> File</a></td>
                             </a>
                             <td class="text-center">
                                 {{ $row->createdBy->name ?? 'User Deleted' }}

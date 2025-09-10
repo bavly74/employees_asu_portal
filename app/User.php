@@ -90,9 +90,4 @@ class User extends Authenticatable
 
         return false;
     }
-
-    public function student(){
-        return $this->hasOne(Student::class,'user_id') ;
-    }
-
 }

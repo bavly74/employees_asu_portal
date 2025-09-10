@@ -5,7 +5,7 @@
             data-toggle-class="app-slide-off" data-toggle-target="#app" data-toggle-click-outside="#sidebar">
             <i class="ti-align-justify"></i>
         </a>
-        <a class="navbar-brand" href="/">
+        <a class="navbar-brand" href="{{ route('homePage') }}">
             <p><i class="fa fa-home"></i> Website</p>
         </a>
         <a href="#" class="sidebar-toggler pull-right visible-md visible-lg" data-toggle-class="app-sidebar-closed"

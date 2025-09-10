@@ -15,19 +15,42 @@ class testimonialRequest extends FormRequest
      */
     public function rules()
     {
+
         $rules = [
-            'image' => 'required|image|max:1000', // 1000 kb == 1MB
+            'image' => 'nullable|image|max:1000|dimensions:max_width=352,max_height=325', // 1000 kb == 1MB
         ];
 
         $langs = config('supported.langs');
 
+        $type = app('types')->getTypes(\request()->type);
+
+        $leader = testimonial::where('type', $type)->first();
+
         if ($langs->contains('en')) {
-           
-            $rules['name_en'] = 'required|unique:testimonials';
+            $rules['body_en'] = 'required';
+            $rules['position_en'] = 'required';
         }
 
         if ($langs->contains('ar')) {
-            $rules['name_ar'] = 'required|unique:testimonials';
+            $rules['body_ar'] = 'required';
+            $rules['position_ar'] = 'required';
+        }
+
+        if ($leader) {
+            if ($langs->contains('en')) {
+                $rules['name_en'] = ['required', Rule::unique('testimonials')->ignore($leader->id)->where('type', $type)];
+            }
+
+            if ($langs->contains('ar')) {
+                $rules['name_ar'] = ['required', Rule::unique('testimonials')->ignore($leader->id)->where('type', $type)];
+            }
+        } else {
+            if ($langs->contains('en')) {
+                $rules['name_en'] = ['required', Rule::unique('testimonials')->where('type', $type)];
+            }
+            if ($langs->contains('ar')) {
+                $rules['name_ar'] = ['required', Rule::unique('testimonials')->where('type', $type)];
+            }
         }
 
         return $rules;

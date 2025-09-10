@@ -176,8 +176,8 @@
 }
 
 .logo-area img {
-    width: 90px;
-    height: 90px;
+    width: 70px;
+    height: 70px;
 }
 .rs-products .product-item:hover {
     box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1),
@@ -254,17 +254,7 @@
     line-height: 1.7;
 }
 
-.e_services a:hover {
-    color: var(--main--color) !important;
-}
-.event-card .overlay {
-    transition: .3s;
-}
-.event-card:hover .overlay{
-    background-color: var(--main--color);
-    transition: .3s;
-}
-
-.events-slider .swiper-wrapper {
-    margin-bottom: 20px;
+.page_content img,
+#content .details .body img {
+    display: unset;
 }

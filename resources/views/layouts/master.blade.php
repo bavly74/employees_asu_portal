@@ -31,12 +31,17 @@
         .home2 .modal-backdrop {
             opacity: .8 !important;
         }
-
-        .rs-testimonial .owl-stage-outer {
-            padding-top: 0 !important;
-            padding-bottom: 0 !important;
-        }
     </style>
+    @production
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-KQMSQNH5QG"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-KQMSQNH5QG');
+    </script>
+    @endproduction
 </head>
 
 <body class="home2" style="--main--color: {{ app('settings')->theme_color }}">
@@ -94,7 +99,6 @@
     <script src="{{ asset('/js/rs-main.js') }}"></script>
     <script src="{{ asset('/js/plugins.js') }}"></script>
     <script src="{{ asset('/js/main.js') }}"></script>
-    <script src="{{ asset('js/counter.js') }}"></script>
     @yield('js')
 </body>
 

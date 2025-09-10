@@ -143,6 +143,27 @@
                     </ul>
                 </li>
                 @endcheckfor
+                @checkfor(['root' , 'banner_settings'])
+                <li>
+                    <a href="javascript:void(0)">
+                        <div class="item-content">
+                            <div class="item-media">
+                                <i class="fa fa-gears" aria-hidden="true"></i>
+                            </div>
+                            <div class="item-inner" style="padding-left: 9px;">
+                                <span class="title">Settings <i class="icon-arrow"></i></span>
+                            </div>
+                        </div>
+                    </a>
+                    <ul class="sub-menu">
+                        <li>
+                            <a href="{{ route('banner.index' , ['type' => 'pstd']) }}">
+                                View
+                            </a>
+                        </li>
+                    </ul>
+                </li>
+                @endcheckfor
             </ul>
         </nav>
     </div>

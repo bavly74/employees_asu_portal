@@ -4,6 +4,7 @@ namespace App;
 
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\DB;
 use Spatie\Activitylog\Traits\LogsActivity;
 
 class Event extends Model
@@ -20,9 +21,8 @@ class Event extends Model
 
     public function getHomeEvents()
     {
-        return $this->where('is_published', self::published)
-        ->orderBy('start_at', 'DESC')
-        ->take(4);
+
+        return $this->where('is_published', self::published)->orderBy('created_at', 'DESC')->take(4);
     }
 
     public function getCreatedAtAttribute($value)
@@ -32,6 +32,7 @@ class Event extends Model
 
     public function createdBy()
     {
+
         return $this->belongsTo(User::class, 'created_by', 'id');
     }
 
@@ -48,5 +49,14 @@ class Event extends Model
     public function getLatestEvents()
     {
         return $this->where('is_published', self::published)->orderBy('created_at', 'DESC')->take(3);
+    }
+
+    public function searchResult($lang, $term)
+    {
+        return $this->query()
+            ->select(DB::raw("title_en , title_ar , id , 'event' AS type , created_at"))
+            ->where('is_published', 1)
+            ->where('title_' . $lang, 'like', '%' . $term . '%')
+            ->orWhere('tags_' . $lang, 'like', '%' . $term . '%');
     }
 }

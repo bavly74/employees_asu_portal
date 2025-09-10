@@ -101,5 +101,40 @@
             </div>
         </div>
     </div>
+    <div class="col-lg-12 mb-3">
+        <div class="col-lg-10 float-none mx-auto">
+            <div class="row">
+                <div class="col-lg-4 ml-4">
+                    @checkfor(['root' , 'view_std'])
+                    <a href="{{ route('dashboard.studentsaffairs') }}" class="btn btn-info btn-lg btn-block">
+                        <i class="fas fa-book-reader"></i> Students Affairs
+                    </a>
+                    @endcheckfor
+                    @checkfor(['root' , 'view_pstd'])
+                    <a href="{{ route('dashboard.postgraduate') }}"
+                        class="btn btn-success btn-lg btn-block !mt-3 block">
+                        <i class="fas fa-user-graduate"></i> Postgraduate Affairs
+                    </a>
+                    @endcheckfor
+                    @checkfor(['root' , 'view_ce'])
+                    <a href="{{ route('dashboard.community') }}" class="btn btn-warning btn-lg btn-block !mt-3 block">
+                        <i class="fas fa-users"></i> Community Sector
+                    </a>
+                    @endcheckfor
+                </div>
+                <div class="col-lg-7">
+                    <div id="calendar" class="vanilla-calendar"></div>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>
+@endsection
+@section('js')
+<script src="{{ asset('/js/dashboard/vanilla-calendar-min.js') }}"></script>
+<script>
+    new VanillaCalendar({
+        selector: "#calendar"
+    });
+</script>
 @endsection

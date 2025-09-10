@@ -4,6 +4,7 @@ namespace App;
 
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\DB;
 use Spatie\Activitylog\Traits\LogsActivity;
 
 class News extends Model
@@ -56,7 +57,7 @@ class News extends Model
         return $this
             ->where('is_published', self::published)
             ->orderBy('created_at', 'DESC')
-            ->paginate(10);
+            ->paginate(10)->setPath(replace_proxy());
     }
 
     public function getNewsById(int $id)
@@ -64,5 +65,14 @@ class News extends Model
         return $this->where('id', $id)->
             where('is_published', self::published)
             ->first();
+    }
+
+    public function searchResult($lang, $term)
+    {
+        return $this->query()
+            ->select(DB::raw("title_en , title_ar , id , 'news' AS type , created_at"))
+            ->where('is_published', 1)
+            ->where('title_' . $lang, 'like', '%' . $term . '%')
+            ->orWhere('tags_' . $lang, 'like', '%' . $term . '%');
     }
 }
